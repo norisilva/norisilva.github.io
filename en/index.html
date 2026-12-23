@@ -69,15 +69,18 @@
 
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
-      <p class="eyebrow">Software engineering · Technical leadership · Agentic teams</p>
-      <h1 id="hero-title">Nori Silva</h1>
-      <p class="thesis">Writing code got cheap. The engineering work is forming good hypotheses, measuring and delivering value that lasts.</p>
-      <p class="intro">Software engineering specialist, passionate about technology and science. From Uberlândia, Brazil, I lead teams as Chapter Leader, design architectures that have to work every single day and research how to bring AI into engineering without losing control.</p>
-      <div class="actions">
-        <a class="button button--primary" href="https://www.linkedin.com/in/norisilva/">Message me on LinkedIn</a>
-        <a class="button" href="mailto:norivan.oliveira@gmail.com">Send an email</a>
-        <a class="button" href="https://github.com/norisilva">View my GitHub</a>
+      <div>
+        <p class="eyebrow">Software engineering · Technical leadership · Agentic teams</p>
+        <h1 id="hero-title">Nori Silva</h1>
+        <p class="thesis">Writing code got cheap. The engineering work is forming good hypotheses, measuring and delivering value that lasts.</p>
+        <p class="intro">Software engineering specialist, passionate about technology and science. From Uberlândia, Brazil, I lead teams as Chapter Leader, design architectures that have to work every single day and research how to bring AI into engineering without losing control.</p>
+        <div class="actions">
+          <a class="button button--primary" href="https://www.linkedin.com/in/norisilva/">Message me on LinkedIn</a>
+          <a class="button" href="mailto:norivan.oliveira@gmail.com">Send an email</a>
+          <a class="button" href="https://github.com/norisilva">View my GitHub</a>
+        </div>
       </div>
+      <img class="hero-art" src="/assets/track-suzuka.svg" alt="" width="800" height="436">
       <dl class="facts">
         <div>
           <dt>years in tech</dt>
@@ -203,55 +206,69 @@
         <div class="spotlight-body">
           <h3 id="sim-risk-title">sim-risk-engine</h3>
           <p class="tag">In progress · closed source</p>
-          <p class="spotlight-lead">Predictive risk engine that treats every meter of track as a decision. It brings vehicle physics, human behavior and statistics into the same paradigm used in credit risk.</p>
-          <p>It simulates thousands of laps with real variation in reaction, fatigue and alert channel, and answers with a confidence interval when an alert must fire so the driver brakes in time. Fully offline, deterministic and reproducible.</p>
-          <p>Friction ellipse, two-level Monte Carlo with common random numbers and exact Clopper-Pearson intervals. Risk approval always holds at the upper bound. AI agents consume the engine through a local MCP server, with no network.</p>
+          <p class="spotlight-lead">Mathematical engine that computes, meter by meter, how a vehicle should drive a track. Racing line, apexes, acceleration, braking and elevation become numbers that can be measured, compared and predicted.</p>
+          <p>It combines vehicle physics with probabilistic simulation to predict movement and measure the risk of every decision, always with a confidence interval and reproducible results. It runs on Linux, Windows and containers, with client and server modes and usage profiles.</p>
+          <p>Signed curvature per meter, quadratic grip envelope, friction ellipse, two-level Monte Carlo with common random numbers and exact Clopper-Pearson intervals. AI agents consume the engine through an MCP server.</p>
           <h4>Where it applies</h4>
           <ul class="uses">
-            <li>Virtual and real motorsport, from driver training to race strategy</li>
-            <li>Accessibility, calibrating voice and sound alerts for low vision drivers</li>
-            <li>Businesses that decide under uncertainty, such as fleet safety, logistics, insurance and operational risk</li>
+            <li>Design of real and virtual tracks, from layout to braking zones</li>
+            <li>Game and simulator development with consistent physics</li>
+            <li>Real and virtual motorsport engineering, from driver training to race strategy</li>
+            <li>Businesses that depend on movement and risk, such as logistics, fleets and insurance</li>
           </ul>
         </div>
-        <dl class="facts">
-          <div>
-            <dt>laps simulated in under 3 seconds</dt>
-            <dd>10k</dd>
-          </div>
-          <div>
-            <dt>real circuits modeled meter by meter</dt>
-            <dd>28</dd>
-          </div>
-          <div>
-            <dt>cataloged equations with explicit hypotheses</dt>
-            <dd>9</dd>
-          </div>
-          <div>
-            <dt>network or cloud dependencies</dt>
-            <dd>0</dd>
-          </div>
-        </dl>
+        <div class="spotlight-aside">
+          <figure class="speed-map">
+            <img src="/assets/speed-interlagos.svg" alt="Map of Interlagos colored by the speed the engine computed at every meter of the track" width="526" height="800" loading="lazy">
+            <figcaption>
+              <span class="legend" aria-hidden="true"><span>slow</span><span>fast</span></span>
+              Interlagos with simulated speed meter by meter, from 84 to 327 km/h. Dots mark the apexes.
+            </figcaption>
+          </figure>
+          <dl class="facts">
+            <div>
+              <dt>laps simulated in under 3 seconds</dt>
+              <dd>10k</dd>
+            </div>
+            <div>
+              <dt>real circuits modeled meter by meter</dt>
+              <dd>28</dd>
+            </div>
+            <div>
+              <dt>cataloged equations with explicit hypotheses</dt>
+              <dd>9</dd>
+            </div>
+            <div>
+              <dt>runtime environments, Linux, Windows and containers</dt>
+              <dd>3</dd>
+            </div>
+          </dl>
+        </div>
       </article>
       <ul class="grid grid--wide">
         <li class="card">
+          <img class="card-media" src="/assets/projects/kalmetra.jpg" alt="Home page of Kalmetra" width="1280" height="800" loading="lazy">
           <h3>Kalmetra</h3>
           <p class="tag">Open telemetry</p>
           <p>Open telemetry engineering platform for F1 25, with a REST API, Python and TypeScript SDKs and deterministic replay. A canonical model cuts integration from N times M down to N plus M adapters.</p>
           <p class="card-link"><a href="https://norisilva.github.io/kalmetra/">Explore Kalmetra</a></p>
         </li>
         <li class="card">
+          <img class="card-media" src="/assets/projects/openapex.jpg" alt="Home page of OpenApex" width="1280" height="800" loading="lazy">
           <h3>Ultimate Apex</h3>
           <p class="tag">AI race engineer</p>
           <p>Real-time telemetry with a voice race engineer, endurance features and accessibility. OpenApex is the open community edition.</p>
           <p class="card-link"><a href="https://norisilva.github.io/open-apex-ai/">Explore OpenApex</a></p>
         </li>
         <li class="card">
+          <img class="card-media" src="/assets/projects/vic.jpg" alt="Home page of Vic Squad Builder" width="1280" height="800" loading="lazy">
           <h3>Vic Squad Builder</h3>
           <p class="tag">Agentic team factory</p>
           <p>Designs, assembles and governs agentic engineering teams with a human in the loop. Brings together VicFramework, VicEngine and VicPilot.</p>
           <p class="card-link"><a href="https://norisilva.github.io/platform-vic-squad-builder/">Explore Vic Squad Builder</a></p>
         </li>
         <li class="card">
+          <img class="card-media" src="/assets/projects/squad.jpg" alt="Home page of squad-engine" width="1280" height="800" loading="lazy">
           <h3>squad-engine</h3>
           <p class="tag">Agentic team engine</p>
           <p>Domain-agnostic engine that brings agentic engineering teams to chat-based coding assistants.</p>

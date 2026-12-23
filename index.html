@@ -69,15 +69,18 @@
 
   <main id="principal">
     <section class="hero wrap" aria-labelledby="hero-titulo">
-      <p class="eyebrow">Engenharia de software · Liderança técnica · Times agênticos</p>
-      <h1 id="hero-titulo">Nori Silva</h1>
-      <p class="thesis">Escrever código ficou barato. O trabalho de engenharia é formular boas hipóteses, medir e entregar valor que se sustenta.</p>
-      <p class="intro">Especialista em engenharia de software, apaixonado por tecnologia e ciência. De Uberlândia MG, lidero times como Chapter Leader, desenho arquiteturas que precisam funcionar todo dia e pesquiso como colocar IA na engenharia sem perder o controle.</p>
-      <div class="actions">
-        <a class="button button--primary" href="https://www.linkedin.com/in/norisilva/">Conversar no LinkedIn</a>
-        <a class="button" href="mailto:norivan.oliveira@gmail.com">Enviar e-mail</a>
-        <a class="button" href="https://github.com/norisilva">Ver o GitHub</a>
+      <div>
+        <p class="eyebrow">Engenharia de software · Liderança técnica · Times agênticos</p>
+        <h1 id="hero-titulo">Nori Silva</h1>
+        <p class="thesis">Escrever código ficou barato. O trabalho de engenharia é formular boas hipóteses, medir e entregar valor que se sustenta.</p>
+        <p class="intro">Especialista em engenharia de software, apaixonado por tecnologia e ciência. De Uberlândia MG, lidero times como Chapter Leader, desenho arquiteturas que precisam funcionar todo dia e pesquiso como colocar IA na engenharia sem perder o controle.</p>
+        <div class="actions">
+          <a class="button button--primary" href="https://www.linkedin.com/in/norisilva/">Conversar no LinkedIn</a>
+          <a class="button" href="mailto:norivan.oliveira@gmail.com">Enviar e-mail</a>
+          <a class="button" href="https://github.com/norisilva">Ver o GitHub</a>
+        </div>
       </div>
+      <img class="hero-art" src="/assets/track-suzuka.svg" alt="" width="800" height="436">
       <dl class="facts">
         <div>
           <dt>anos em tecnologia</dt>
@@ -203,55 +206,69 @@
         <div class="spotlight-body">
           <h3 id="sim-risk-titulo">sim-risk-engine</h3>
           <p class="tag">Em construção · código fechado</p>
-          <p class="spotlight-lead">Motor preditivo de risco que trata cada metro de pista como uma decisão. Une física de veículos, comportamento humano e estatística no mesmo paradigma usado em risco de crédito.</p>
-          <p>Simula milhares de voltas com variação real de reação, fadiga e canal de aviso, e responde com intervalo de confiança quando um alerta precisa disparar para que o piloto freie a tempo. Tudo offline, determinístico e reproduzível.</p>
-          <p>Elipse de atrito, Monte Carlo em dois níveis com números aleatórios comuns e intervalos exatos de Clopper-Pearson. A aprovação de risco vale sempre pelo limite superior. Agentes de IA consomem o motor por um servidor MCP local, sem rede.</p>
+          <p class="spotlight-lead">Motor matemático que calcula, metro a metro, como um veículo deve percorrer uma pista. Trajetória, ápices, aceleração, frenagem e desníveis viram números que podem ser medidos, comparados e previstos.</p>
+          <p>Combina física de veículos com simulação probabilística para prever movimentos e medir o risco de cada decisão, sempre com intervalo de confiança e resultado reproduzível. Roda em Linux, Windows e container, com modos cliente e servidor e perfis de uso.</p>
+          <p>Curvatura assinada por metro, envelope de aderência quadrático, elipse de atrito, Monte Carlo em dois níveis com números aleatórios comuns e intervalos exatos de Clopper-Pearson. Agentes de IA consomem o motor por um servidor MCP.</p>
           <h4>Onde se aplica</h4>
           <ul class="uses">
-            <li>Automobilismo virtual e real, do treino de pilotos à estratégia de corrida</li>
-            <li>Acessibilidade, calibrando avisos por voz e som para pilotos com baixa visão</li>
-            <li>Negócios que decidem sob incerteza, como segurança de frotas, logística, seguros e risco operacional</li>
+            <li>Projeto de pistas reais e virtuais, do traçado às zonas de frenagem</li>
+            <li>Desenvolvimento de jogos e simuladores com física consistente</li>
+            <li>Engenharia de automobilismo real e virtual, do treino de pilotos à estratégia de corrida</li>
+            <li>Negócios que dependem de movimento e risco, como logística, frotas e seguros</li>
           </ul>
         </div>
-        <dl class="facts">
-          <div>
-            <dt>voltas simuladas em menos de 3 segundos</dt>
-            <dd>10 mil</dd>
-          </div>
-          <div>
-            <dt>circuitos reais modelados metro a metro</dt>
-            <dd>28</dd>
-          </div>
-          <div>
-            <dt>equações catalogadas com hipóteses explícitas</dt>
-            <dd>9</dd>
-          </div>
-          <div>
-            <dt>dependências de rede ou nuvem</dt>
-            <dd>0</dd>
-          </div>
-        </dl>
+        <div class="spotlight-aside">
+          <figure class="speed-map">
+            <img src="/assets/speed-interlagos.svg" alt="Mapa de Interlagos colorido pela velocidade que o motor calculou em cada metro da pista" width="526" height="800" loading="lazy">
+            <figcaption>
+              <span class="legend" aria-hidden="true"><span>lenta</span><span>rápida</span></span>
+              Interlagos com velocidade simulada metro a metro, de 84 a 327 km/h. Os pontos marcam os ápices.
+            </figcaption>
+          </figure>
+          <dl class="facts">
+            <div>
+              <dt>voltas simuladas em menos de 3 segundos</dt>
+              <dd>10 mil</dd>
+            </div>
+            <div>
+              <dt>circuitos reais modelados metro a metro</dt>
+              <dd>28</dd>
+            </div>
+            <div>
+              <dt>equações catalogadas com hipóteses explícitas</dt>
+              <dd>9</dd>
+            </div>
+            <div>
+              <dt>ambientes de execução, Linux, Windows e container</dt>
+              <dd>3</dd>
+            </div>
+          </dl>
+        </div>
       </article>
       <ul class="grid grid--wide">
         <li class="card">
+          <img class="card-media" src="/assets/projects/kalmetra.jpg" alt="Página inicial do Kalmetra" width="1280" height="800" loading="lazy">
           <h3>Kalmetra</h3>
           <p class="tag">Telemetria aberta</p>
           <p>Plataforma aberta de engenharia de telemetria para F1 25, com API REST, SDKs em Python e TypeScript e replay determinístico. Um modelo canônico reduz a integração de N vezes M para N mais M adaptadores.</p>
           <p class="card-link"><a href="https://norisilva.github.io/kalmetra/">Conhecer o Kalmetra</a></p>
         </li>
         <li class="card">
+          <img class="card-media" src="/assets/projects/openapex.jpg" alt="Página inicial do OpenApex" width="1280" height="800" loading="lazy">
           <h3>Ultimate Apex</h3>
           <p class="tag">Engenheiro de corrida com IA</p>
           <p>Telemetria em tempo real com engenheiro de corrida por voz, recursos de endurance e acessibilidade. O OpenApex é a edição comunitária e aberta.</p>
           <p class="card-link"><a href="https://norisilva.github.io/open-apex-ai/">Conhecer o OpenApex</a></p>
         </li>
         <li class="card">
+          <img class="card-media" src="/assets/projects/vic.jpg" alt="Página inicial do Vic Squad Builder" width="1280" height="800" loading="lazy">
           <h3>Vic Squad Builder</h3>
           <p class="tag">Fábrica de times agênticos</p>
           <p>Projeta, monta e governa times agênticos de engenharia com humano no circuito. Reúne VicFramework, VicEngine e VicPilot.</p>
           <p class="card-link"><a href="https://norisilva.github.io/platform-vic-squad-builder/">Conhecer o Vic Squad Builder</a></p>
         </li>
         <li class="card">
+          <img class="card-media" src="/assets/projects/squad.jpg" alt="Página inicial do squad-engine" width="1280" height="800" loading="lazy">
           <h3>squad-engine</h3>
           <p class="tag">Motor de times agênticos</p>
           <p>Motor agnóstico de domínio que leva times agênticos de engenharia para assistentes de código via chat.</p>

@@ -196,7 +196,15 @@ a:hover {
 }
 
 .hero {
+  display: grid;
+  gap: var(--space-l);
   padding-block: var(--space-xl) var(--space-l);
+}
+
+.hero-art {
+  display: none;
+  width: 100%;
+  height: auto;
 }
 
 .eyebrow {
@@ -268,7 +276,6 @@ a:hover {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1px;
-  margin-top: var(--space-l);
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -370,10 +377,43 @@ main {
   line-height: 1.5;
 }
 
+.spotlight-aside {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
 .spotlight .facts {
   grid-template-columns: repeat(2, 1fr);
-  align-self: start;
-  margin-top: 0;
+}
+
+.speed-map {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  margin: 0;
+}
+
+.speed-map img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 26rem;
+}
+
+.speed-map figcaption {
+  display: grid;
+  gap: 0.75rem;
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+.legend {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 0.9rem;
+  background: linear-gradient(to right, #f43f5e, #f97316, #f59e0b, #a3e635, #22d3ee, #38bdf8) top / 100% 0.35rem no-repeat;
+  font-family: var(--font-mono);
 }
 
 .uses {
@@ -416,8 +456,20 @@ main {
   padding: 1.75rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  overflow: hidden;
   background: var(--surface);
   transition: border-color 0.2s;
+}
+
+.card-media {
+  order: -2;
+  width: calc(100% + 3.5rem);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: -1.75rem -1.75rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  object-fit: cover;
+  object-position: top;
 }
 
 .card:hover,
@@ -641,7 +693,20 @@ main {
     width: auto;
   }
 
+  .hero {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .hero-art {
+    display: block;
+  }
+
+  .hero .facts {
+    grid-column: 1 / -1;
+  }
+
   .spotlight {
-    grid-template-columns: 1.6fr 1fr;
+    grid-template-columns: 1.5fr 1fr;
   }
 }
