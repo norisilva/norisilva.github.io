@@ -363,7 +363,6 @@ main {
 }
 
 .spotlight h4 {
-  margin-top: 0.5rem;
   color: var(--accent);
   font-family: var(--font-mono);
   font-size: var(--step--1);
@@ -388,7 +387,7 @@ main {
   align-content: start;
 }
 
-.spotlight .facts {
+.spotlight-aside .facts {
   grid-template-columns: repeat(2, 1fr);
 }
 
@@ -417,6 +416,118 @@ main {
   padding-top: 0.9rem;
   background: linear-gradient(to right, #f43f5e, #f97316, #f59e0b, #a3e635, #22d3ee, #38bdf8) top / 100% 0.35rem no-repeat;
   font-family: var(--font-mono);
+}
+
+.results {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line);
+}
+
+.results summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.5rem;
+  color: var(--accent);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.results summary::-webkit-details-marker {
+  display: none;
+}
+
+.results summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: var(--step-1);
+}
+
+.results[open] summary::after {
+  content: "−";
+}
+
+.results-body {
+  display: grid;
+  gap: 1.25rem;
+  padding-top: 1.5rem;
+}
+
+.results-note {
+  max-width: var(--measure);
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.results table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+}
+
+.results caption {
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  text-align: left;
+}
+
+.results th,
+.results td {
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.results th:first-child {
+  text-align: left;
+}
+
+.results thead th {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.bars {
+  --max: 330;
+  container-type: inline-size;
+  display: grid;
+  gap: 0.6rem;
+  font-size: var(--step--1);
+  font-variant-numeric: tabular-nums;
+}
+
+.bars li {
+  display: grid;
+  grid-template-areas: "name value" "bar bar";
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.35rem 1rem;
+}
+
+.bars li::before {
+  content: "";
+  grid-area: bar;
+  width: calc(var(--v) / var(--max) * 100%);
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.bars span:first-child {
+  grid-area: name;
+}
+
+.bars span:last-child {
+  grid-area: value;
+  color: var(--muted);
 }
 
 .uses {
@@ -683,6 +794,17 @@ main {
   .list li {
     grid-template-columns: 17rem 1fr;
     gap: 2rem;
+  }
+}
+
+@container (min-width: 36rem) {
+  .bars li {
+    grid-template-areas: "name bar value";
+    grid-template-columns: 11rem 1fr 4.5rem;
+  }
+
+  .bars span:last-child {
+    text-align: right;
   }
 }
 

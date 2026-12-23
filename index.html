@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="en" href="https://norisilva.github.io/en/">
   <link rel="alternate" hreflang="x-default" href="https://norisilva.github.io/">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/site.css?v=2">
+  <link rel="stylesheet" href="/assets/site.css?v=4">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Nori Silva · Engenharia de software e liderança técnica">
   <meta property="og:description" content="Mais de 20 anos construindo software. Arquitetura evolutiva, times agênticos e acessibilidade.">
@@ -244,6 +244,97 @@
             </div>
           </dl>
         </div>
+        <details class="results">
+          <summary>Ver resultados reais do motor</summary>
+          <div class="results-body">
+            <p class="results-note">Calculados pelo próprio motor com um carro de referência open wheel genérico e semente fixa 20261221. Mesma entrada, mesmo resultado.</p>
+            <div class="table-scroll">
+              <table>
+                <caption>Volta simulada por circuito</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Circuito</th>
+                    <th scope="col">Extensão</th>
+                    <th scope="col">Volta</th>
+                    <th scope="col">Velocidade máxima</th>
+                    <th scope="col">Zonas de frenagem</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Interlagos</th>
+                    <td>4.294 m</td>
+                    <td>71,16 s</td>
+                    <td>327 km/h</td>
+                    <td>7</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Monza</th>
+                    <td>5.798 m</td>
+                    <td>80,82 s</td>
+                    <td>330 km/h</td>
+                    <td>8</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Mônaco</th>
+                    <td>3.337 m</td>
+                    <td>73,01 s</td>
+                    <td>303 km/h</td>
+                    <td>15</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Spa</th>
+                    <td>7.007 m</td>
+                    <td>105,02 s</td>
+                    <td>333 km/h</td>
+                    <td>11</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Suzuka</th>
+                    <td>5.809 m</td>
+                    <td>89,96 s</td>
+                    <td>328 km/h</td>
+                    <td>13</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <h4>Velocidade no ápice em Interlagos</h4>
+            <ul class="bars">
+              <li style="--v: 105"><span>S do Senna</span><span>105 km/h</span></li>
+              <li style="--v: 154"><span>S do Senna, saída</span><span>154 km/h</span></li>
+              <li style="--v: 234"><span>Curva do Sol</span><span>234 km/h</span></li>
+              <li style="--v: 161"><span>Descida do Lago</span><span>161 km/h</span></li>
+              <li style="--v: 224"><span>Ferradura</span><span>224 km/h</span></li>
+              <li style="--v: 87"><span>Laranjinha</span><span>87 km/h</span></li>
+              <li style="--v: 102"><span>Pinheirinho</span><span>102 km/h</span></li>
+              <li style="--v: 84"><span>Bico de Pato</span><span>84 km/h</span></li>
+              <li style="--v: 228"><span>Mergulho</span><span>228 km/h</span></li>
+              <li style="--v: 118"><span>Junção</span><span>118 km/h</span></li>
+              <li style="--v: 287"><span>Subida dos Boxes</span><span>287 km/h</span></li>
+            </ul>
+            <h4>Frenagem e risco em Interlagos</h4>
+            <dl class="facts">
+              <div>
+                <dt>maior frenagem da volta, de 327 para 105 km/h no S do Senna</dt>
+                <dd>146 m</dd>
+              </div>
+              <div>
+                <dt>da distância da volta percorrida em frenagem</dt>
+                <dd>15,4%</dd>
+              </div>
+              <div>
+                <dt>de frenagem tardia no S do Senna em 10 mil voltas, intervalo de 95% entre 0,19% e 0,40%</dt>
+                <dd>0,28%</dd>
+              </div>
+              <div>
+                <dt>para simular as 10 mil voltas com perfil de piloto experiente</dt>
+                <dd>143 ms</dd>
+              </div>
+            </dl>
+            <p class="results-note">Modelo quase estático em evolução. Os números mudam conforme a calibração avança.</p>
+          </div>
+        </details>
       </article>
       <ul class="grid grid--wide">
         <li class="card">
