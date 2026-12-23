@@ -199,6 +199,39 @@
         <h2 id="projects-title">Research and products</h2>
         <p class="lede">Alongside my corporate work, I run my own research and development track. What works in real scenarios becomes leverage for the teams I lead.</p>
       </div>
+      <article class="spotlight" aria-labelledby="sim-risk-title">
+        <div class="spotlight-body">
+          <h3 id="sim-risk-title">sim-risk-engine</h3>
+          <p class="tag">In progress · closed source</p>
+          <p class="spotlight-lead">Predictive risk engine that treats every meter of track as a decision. It brings vehicle physics, human behavior and statistics into the same paradigm used in credit risk.</p>
+          <p>It simulates thousands of laps with real variation in reaction, fatigue and alert channel, and answers with a confidence interval when an alert must fire so the driver brakes in time. Fully offline, deterministic and reproducible.</p>
+          <p>Friction ellipse, two-level Monte Carlo with common random numbers and exact Clopper-Pearson intervals. Risk approval always holds at the upper bound. AI agents consume the engine through a local MCP server, with no network.</p>
+          <h4>Where it applies</h4>
+          <ul class="uses">
+            <li>Virtual and real motorsport, from driver training to race strategy</li>
+            <li>Accessibility, calibrating voice and sound alerts for low vision drivers</li>
+            <li>Businesses that decide under uncertainty, such as fleet safety, logistics, insurance and operational risk</li>
+          </ul>
+        </div>
+        <dl class="facts">
+          <div>
+            <dt>laps simulated in under 3 seconds</dt>
+            <dd>10k</dd>
+          </div>
+          <div>
+            <dt>real circuits modeled meter by meter</dt>
+            <dd>28</dd>
+          </div>
+          <div>
+            <dt>cataloged equations with explicit hypotheses</dt>
+            <dd>9</dd>
+          </div>
+          <div>
+            <dt>network or cloud dependencies</dt>
+            <dd>0</dd>
+          </div>
+        </dl>
+      </article>
       <ul class="grid grid--wide">
         <li class="card">
           <h3>Kalmetra</h3>
