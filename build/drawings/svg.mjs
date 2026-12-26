@@ -30,7 +30,7 @@ const GLOW_LAYERS = [
   [2.8, 0.24],
 ];
 
-export const glowLine = ({ id, path, tone, width, trait }) => html`<g class="${classes("glow", `light--${tone}`, trait && `glow--${trait}`)}"><defs><path id="${id}" d="${path}"/></defs>
+export const glowLine = ({ id, path, tone, width, trait }) => html`<g class="${classes(`light--${tone}`, trait && `glow--${trait}`)}"><defs><path id="${id}" d="${path}"/></defs>
 ${GLOW_LAYERS.map(([spread, opacity]) => html`<use class="glow-halo" href="#${id}" stroke-width="${round(width * spread)}" stroke-opacity="${opacity}"/>`)}
 <use class="glow-edge" href="#${id}" stroke-width="${round(width * 1.6)}"/>
 <use class="glow-heart" href="#${id}" stroke-width="${round(width * 0.7)}"/></g>`;

@@ -5,7 +5,7 @@ const COVER = { small: 640, large: 1280, ratio: 0.625 };
 export const arrowOut = raw('<svg class="glyph" viewBox="0 0 15 15" aria-hidden="true"><path d="M3 12 12 3M5 3h7v7"/></svg>');
 export const chevron = raw('<svg class="glyph chevron" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4l5 5 5-5"/></svg>');
 
-export const way = (place, shape = "curve") => html`<i class="way way--${place}" data-way="${shape}" aria-hidden="true"></i>`;
+export const way = (place, shape = "curve", spot = "") => html`<i class="way way--${place}"${spot && html` style="${spot}"`} data-way="${shape}" aria-hidden="true"></i>`;
 export const node = (size = "", shape = "curve") => html`<i class="${classes("node", size && `node--${size}`)}" ${shape && html`data-way="${shape}"`} aria-hidden="true"></i>`;
 export const core = () => html`<i class="core" data-core data-way="curve" aria-hidden="true"></i>`;
 

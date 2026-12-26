@@ -193,6 +193,7 @@
 
 .deliveries {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   margin-top: 2rem;
 }
 
@@ -245,6 +246,7 @@ caption {
 
 .drawers {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
 
@@ -259,7 +261,7 @@ caption {
 .drawer > summary {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.25rem 1rem;
   min-height: 5.5rem;
@@ -483,6 +485,27 @@ tbody th {
 
 .other a:hover {
   color: var(--accent-text);
+}
+
+@container page (max-width: 18.5rem) {
+  .drawer > summary {
+    column-gap: 0.5rem;
+    padding-inline: 1rem;
+  }
+
+  .drawer h3 {
+    font-size: 1.125rem;
+  }
+
+  .bars li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .bars span {
+    text-align: start;
+  }
 }
 
 @container page (min-width: 46rem) {

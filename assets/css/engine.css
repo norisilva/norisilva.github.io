@@ -129,8 +129,8 @@
 }
 
 .landscape .core {
-  left: 50%;
-  top: 22%;
+  left: var(--x);
+  top: var(--y);
   width: 2rem;
   height: 2rem;
 }
@@ -192,11 +192,6 @@
   --glow-x: 70%;
 }
 
-.engine-orb,
-.add-on-rings {
-  flex: none;
-}
-
 .ring {
   fill: color-mix(in oklab, var(--cool-glow) 8%, transparent);
   stroke: var(--cool-pale);
@@ -223,6 +218,7 @@
 .prism {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
 }
 
@@ -251,7 +247,7 @@
 }
 
 .engine-orb {
-  width: 15rem;
+  width: min(15rem, 100%);
   margin-block: -1.5rem -1.75rem;
 }
 
@@ -273,6 +269,7 @@
 .pods,
 .traits {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
 
@@ -283,12 +280,15 @@
   padding: 1rem 1rem 1rem 0;
 }
 
+.pod > div {
+  min-width: 0;
+}
+
 .pod h3 {
   margin-bottom: 0.35rem;
 }
 
 .pod-orb {
-  flex: none;
   width: 6.5rem;
 }
 
@@ -365,8 +365,12 @@
 }
 
 .alert-row strong {
-  flex: none;
   font-size: 1.125rem;
+  white-space: nowrap;
+}
+
+.alert-row--beyond strong {
+  white-space: normal;
 }
 
 .alert-row::after {
@@ -397,9 +401,21 @@
 }
 
 .alert-note {
+  max-width: 46rem;
   margin-top: 1.25rem;
   color: var(--ink-3);
   font-size: var(--text-label);
+}
+
+@container page (max-width: 19.5rem) {
+  .pod {
+    display: block;
+    padding: 1rem;
+  }
+
+  .pod-orb {
+    margin-inline-start: -1rem;
+  }
 }
 
 @container page (min-width: 46rem) {
@@ -472,13 +488,8 @@
     inset: -13rem;
   }
 
-  .way--routes-core {
-    left: 50%;
-    top: 22%;
-  }
-
-  .routes-exit {
-    position: absolute;
+  .way--routes-core,
+  .way--routes-exit {
     left: var(--x);
     top: var(--y);
   }
@@ -494,7 +505,6 @@
     position: absolute;
     left: var(--x);
     top: var(--y);
-    font-size: var(--text-label);
     text-align: center;
     white-space: nowrap;
     transform: translate(-50%, calc(-100% - var(--stem)));
@@ -522,7 +532,7 @@
 
   .route-label--right {
     width: max-content;
-    max-width: calc(29.7% - 5.5rem);
+    max-width: calc(var(--exit) - var(--x) - 5.5rem);
     white-space: normal;
     transform: translate(3.5rem, -1.75rem);
   }
@@ -585,7 +595,7 @@
   }
 
   .stage--add-ons {
-    left: calc(var(--heart-x) + (100% - var(--heart-x) - var(--pods)) * 0.541);
+    left: calc(var(--heart-x) + (100% - var(--heart-x) - var(--pods)) * var(--share));
     top: 31.75rem;
   }
 
@@ -692,7 +702,7 @@
     content: "";
     position: absolute;
     inset: -1rem 0 -0.75rem var(--names);
-    background: repeating-linear-gradient(270deg, transparent 0 calc(100% * 50 / 240 - 1px), var(--line) 0 calc(100% * 50 / 240));
+    background: repeating-linear-gradient(270deg, transparent 0 calc(100% * var(--step) - 1px), var(--line) 0 calc(100% * var(--step)));
   }
 
   .alert-row {
@@ -740,9 +750,63 @@
   display: none;
 }
 
+:root[data-contrast="more"] .alert-list::after {
+  box-shadow: 0 0 0 1px var(--beam-edge);
+}
+
+:root[data-contrast="more"] .alert-row--beyond strong {
+  background: var(--bg);
+}
+
+@media (forced-colors: active) {
+  .terrain {
+    display: none;
+  }
+
+  .route-label {
+    outline: 1px solid CanvasText;
+    background: Canvas;
+  }
+
+  .alert-list::after,
+  .alert-row::after {
+    --beam-core: CanvasText;
+    --cool: CanvasText;
+    --accent-line: CanvasText;
+    --lens-light: CanvasText;
+
+    box-shadow: none;
+    filter: none;
+    forced-color-adjust: none;
+  }
+}
+
 @media print {
-  .terrain,
   .landscape-window {
     display: none;
+  }
+
+  .route-labels {
+    display: flex;
+    margin-top: 1rem;
+  }
+
+  .route-labels .route-label {
+    position: static;
+    max-width: none;
+    text-align: start;
+    white-space: normal;
+    transform: none;
+  }
+
+  .route-labels .route-label::after {
+    display: none;
+  }
+
+  @container page (min-width: 70rem) {
+    .landscape {
+      width: min(100% - 2 * var(--gutter), var(--wrap));
+      margin-top: 0;
+    }
   }
 }

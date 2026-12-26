@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { test } from "node:test";
 import en from "../content/en.mjs";
 import { ENGINE } from "../content/engine.mjs";
@@ -7,12 +8,21 @@ import pt from "../content/pt.mjs";
 import { DOCUMENTS, PAGES, attributeValues, externalLinks, projectFile, read, visibleText } from "./helpers.mjs";
 
 const PUBLISHED_LINKS = JSON.parse(read("tests/fixtures/enderecos-publicados.json"));
+const PROTECTED_NAMES = new Set(JSON.parse(read("tests/fixtures/nomes-protegidos.json")));
 const PORTUGUESE_SECTIONS = ["inicio", "trajetoria", "entrega", "metodo", "observabilidade", "agentes", "comunidade", "acessibilidade", "projetos", "conteudo", "parceria"];
 const PHONE = /(?:\+55|wa\.me|whatsapp\.com|\(?\b34\)?[\s-]?9\d{4}[\s-]?\d{4})/i;
-const FORMER_ENGINE_NAMES = /[Ss]im[-_ ]?[Rr]isk|agnostic-decision-engine|Agnostic Decision Engine/;
+const FORMER_ENGINE_NAMES = /agnostic-decision-engine|Agnostic Decision Engine/;
 const home = PAGES[0];
 
 const sectionsOf = (html) => html.match(/<section\b[\s\S]*?<\/section>/g);
+
+const fingerprint = (name) => createHash("sha256").update(name).digest("hex");
+
+function protectedNamesIn(text) {
+  const words = text.toLowerCase().match(/\p{L}+/gu);
+  const expressions = new Set(words.flatMap((word, index) => [word, `${word} ${words[index + 1]}`]));
+  return [...expressions].filter((expression) => PROTECTED_NAMES.has(fingerprint(expression)));
+}
 
 test("todo endereço da versão publicada continua no início", () => {
   for (const language of ["pt", "en"]) {
@@ -44,7 +54,7 @@ for (const { name, html } of DOCUMENTS) {
     assert.doesNotMatch(text, /vamos conversar|quero ouvir|disponível para|let's talk|open to work|hire me/i);
   });
 
-  test(`${name}: nenhum nome de piloto`, () => assert.doesNotMatch(html, /senna|piquet|schumacher|verstappen|hamilton/i));
+  test(`${name}: nenhum nome protegido`, () => assert.deepEqual(protectedNamesIn(html), []));
 
   test(`${name}: nenhum travessão no texto`, () => assert.doesNotMatch(text, /[—–]/));
 }

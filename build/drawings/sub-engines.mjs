@@ -29,13 +29,17 @@ export const ringsDrawing = () =>
     body: html`${[{ x: -28, reach: 128 }, { x: 0, reach: 158 }, { x: 28, reach: 188 }].map(ring)}`,
   });
 
+const SPLIT = { width: 610, height: 640, lens: 330 };
+
+export const LENS_SHARE = (SPLIT.lens / SPLIT.width).toFixed(3);
+
 const branch = (y) => `M358 300C470 300 490 ${y} 612 ${y}`;
 const fan = range(46, (index) => {
   const y = 60 + (index / 45) * 520;
   return `M370 300C470 ${round(300 + (y - 300) * 0.25)} 510 ${round(y)} 610 ${round(y)}`;
 });
 
-export const splitDrawing = () => html`<svg class="drawing split" viewBox="0 0 610 640" preserveAspectRatio="none" aria-hidden="true"><path class="strand strand--warm" d="${fan.slice(0, 19).join("")}"/>
+export const splitDrawing = () => html`<svg class="drawing split" viewBox="0 0 ${SPLIT.width} ${SPLIT.height}" preserveAspectRatio="none" aria-hidden="true"><path class="strand strand--warm" d="${fan.slice(0, 19).join("")}"/>
 <path class="strand strand--cool" d="${fan.slice(19).join("")}"/>
 ${glowLine({ id: "split-in", path: "M60 300H302", tone: "gold", width: 4.5 })}
 ${glowLine({ id: "split-third", path: branch(550), tone: "cool", width: 1.8 })}

@@ -16,14 +16,14 @@ test("o que está mais longe aparece mais alto e mais perto do centro", () => {
   assert.ok(Math.abs(far.x - SCENE.width / 2) < Math.abs(near.x - SCENE.width / 2));
 });
 
-test("o mar fica à direita e a pista em terra firme", () => {
+test("o mar só aparece à direita e ao fundo", () => {
   assert.equal(seaShare(0, 10), 0);
   assert.equal(seaShare(20, 30), 1);
 });
 
 test("toda rota tem um ponto de rótulo dentro da cena", () => {
   const names = Object.keys(ROUTE_MARKS);
-  assert.deepEqual(names.sort(), ["air", "exit", "factory", "people", "race", "rail", "road", "water"]);
+  assert.deepEqual(names.sort(), ["air", "core", "exit", "factory", "people", "race", "rail", "road", "water"]);
   assert.deepEqual(names.filter((name) => !isInside(ROUTE_MARKS[name])), []);
 });
 

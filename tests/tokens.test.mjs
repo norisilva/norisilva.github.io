@@ -71,10 +71,16 @@ test("toda variável usada no CSS foi definida", () => {
   const names = (text, pattern) => new Set([...text.matchAll(pattern)].map((match) => match[1]));
   const defined = names(allCss, /(--[\w-]+)\s*:/g);
   const inline = names(markup, /[";]\s*(--[\w-]+)\s*:/g);
-  const scripted = names(["card-glow", "burst"].map((name) => read(`assets/js/${name}.js`)).join("\n"), /setProperty\("(--[\w-]+)"/g);
+  const scripted = names(read("assets/js/card-glow.js"), /setProperty\("(--[\w-]+)"/g);
   const optional = names(pageCss, /var\(\s*(--[\w-]+)\s*,/g);
   const missing = [...names(allCss, /var\(\s*(--[\w-]+)/g)].filter((name) => ![defined, inline, scripted, optional].some((set) => set.has(name)));
   assert.deepEqual(missing, []);
+});
+
+test("toda variável lida pelos pintores foi definida", () => {
+  const painted = [...read("assets/js/painter.js").matchAll(/read\("(--[\w-]+)"\)/g)].map(([, name]) => name);
+  assert.ok(painted.length > 0);
+  assert.deepEqual(painted.filter((name) => !(name in base)), []);
 });
 
 test("todo número da página usa algarismos de largura fixa, menos os de destaque", () => {

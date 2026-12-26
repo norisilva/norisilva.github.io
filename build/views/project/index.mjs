@@ -58,7 +58,7 @@ const others = ({ t, project, projects }) => html`<section class="section others
 
 export const projectPage = (page) => html`${opening(page)}
 ${page.project.parts && parts(page)}
-${page.project.routes && engineScenes(page)}
+${page.project.scenes && engineScenes(page)}
 ${page.project.history.length > 0 && history(page)}
 ${inside(page)}
 ${others(page)}`;

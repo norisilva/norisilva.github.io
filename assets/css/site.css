@@ -900,6 +900,15 @@ kbd {
   visibility: visible;
 }
 
+@container page (max-width: 18.5rem) {
+  main .wrap {
+    --text-h2: 10cqi;
+    --text-h3: 7.5cqi;
+
+    hyphens: auto;
+  }
+}
+
 @container page (max-width: 18rem) {
   .header-bar {
     gap: 0.5rem;

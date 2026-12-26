@@ -43,7 +43,7 @@ function projectPageOf(project, language, context) {
     path: pathIn(t),
     title: `${project.name} · Nori Silva`,
     description: project.lead,
-    styles: project.routes ? ["drawings", "project", "engine"] : ["project"],
+    styles: project.scenes ? ["drawings", "project", "engine"] : ["project"],
     share: `${project.slug}-${language}`,
     type: "article",
     structuredData: { "@type": "CreativeWork", name: project.name, description: project.lead, url: `${SITE}${pathIn(t)}`, author: person(t) },

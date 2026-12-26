@@ -1,6 +1,6 @@
-import { engineDrawing, ringsDrawing, splitDrawing, subEngineDrawing } from "../../../drawings/sub-engines.mjs";
+import { LENS_SHARE, engineDrawing, ringsDrawing, splitDrawing, subEngineDrawing } from "../../../drawings/sub-engines.mjs";
 import { html } from "../../../html.mjs";
-import { chips, sectionHead, way } from "../../components.mjs";
+import { chips, section, sectionHead, way } from "../../components.mjs";
 
 const MAIN_ORB = { name: "main", tone: "gold", moons: 5, width: 232, height: 260, radius: 32 };
 const OTHER_ORB = { tone: "cool", width: 190, height: 142, radius: 20 };
@@ -32,14 +32,16 @@ const otherPod = ({ name, summary }, index) => html`<li class="card pod">
 const trait = ({ name, summary }) => html`<li class="card trait"><strong>${name}</strong> <span>${summary}</span></li>`;
 
 export function subEngines({ t, other, project }) {
-  const { id } = t.project.subEngines;
-  const { title, lede, core, addOns, main, others, traits } = project.subEngines;
-  return html`<section class="section sub-engines" id="${id}" data-alt="${other.project.subEngines.id}" aria-labelledby="${id}-titulo">
-  <div class="wrap">
-    ${way("engines-drop", "drop")}
+  const content = t.project.subEngines;
+  const { title, lede, core, addOns, main, others, traits } = project.scenes.subEngines;
+  return section({
+    content,
+    alternate: other.project.subEngines,
+    name: "sub-engines",
+    body: html`${way("engines-drop", "drop")}
     ${way("engines-turn", "corner")}
-    ${sectionHead({ id, title, lede })}
-    <div class="prism">
+    ${sectionHead({ id: content.id, title, lede })}
+    <div class="prism" style="--share: ${LENS_SHARE}">
       ${way("engines-level", "corner")}
       ${way("engines-core", "joint")}
       ${splitDrawing()}
@@ -53,7 +55,6 @@ export function subEngines({ t, other, project }) {
     </div>
     <ul class="traits">
       ${traits.map(trait)}
-    </ul>
-  </div>
-</section>`;
+    </ul>`,
+  });
 }

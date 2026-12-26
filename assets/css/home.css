@@ -19,12 +19,14 @@
 
 .roles {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
 }
 
 .role {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
 }
 
@@ -431,6 +433,7 @@
 
 .earlier-body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
   padding: 0.5rem var(--card-pad) var(--card-pad);
 }
@@ -441,6 +444,7 @@
 
 .pair {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
 }
 
@@ -463,6 +467,12 @@
   display: flex;
   align-items: center;
   gap: 0.9rem;
+}
+
+.seals,
+.seals li,
+.seals li > :last-child {
+  min-width: 0;
 }
 
 .seals span {
@@ -497,6 +507,7 @@
 .duo,
 .trio {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.75rem;
 }
 
@@ -947,6 +958,54 @@
 
 .challenge {
   flex: 1 1 100%;
+}
+
+@container page (max-width: 21rem) {
+  .credential,
+  .parts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .seal--aws {
+    width: 7.5rem;
+  }
+
+  .engine {
+    flex-wrap: wrap;
+  }
+
+  .seals li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .era-groups {
+    grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+  }
+
+  .era-group--wide {
+    grid-column: 1 / -1;
+  }
+
+  .column--wide ul,
+  .era-group--wide ul {
+    grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr));
+  }
+}
+
+@container page (max-width: 18.5rem) {
+  .role-card,
+  .strip {
+    padding-inline: 1rem;
+  }
+
+  .role-card h3 {
+    font-size: 1.25rem;
+  }
+
+  .tally--research {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @container page (min-width: 40rem) {

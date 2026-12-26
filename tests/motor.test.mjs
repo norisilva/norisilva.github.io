@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { SCENE } from "../assets/js/landscape.js";
+import { ROUTE_MARKS } from "../build/drawings/landscape.mjs";
 import { ENGINE } from "../content/engine.mjs";
 import { attributeValues, projectFile, read, visibleText } from "./helpers.mjs";
 
@@ -21,7 +23,9 @@ const TEXTS = {
       ["Cansado em prova longa", "200 m"],
       ["Limitação motora nos braços", "mais de 200 m"],
     ],
-    source: ["Simulação", "Mônaco", "200 mil passagens", "semente 7", "perfis supostos"],
+    alertTitle: "A mesma pista, para cada pessoa",
+    ticks: ["200 m antes", "150 m", "100 m", "50 m"],
+    source: ["Simulação", "Mônaco", "200 mil passagens em cada uma das 11 freadas", "semente 7", "perfis supostos", "25, 35, 50, 75, 100, 150 e 200 m"],
     conditions: ["limitação motora", "tremor", "baixa visão", "surdez", "atenção"],
     perception: ["tempo de reação", "cada tipo de aviso"],
     profile: "perfil dela",
@@ -43,19 +47,24 @@ const TEXTS = {
       ["Tired in a long race", "200 m"],
       ["Motor impairment in the arms", "more than 200 m"],
     ],
-    source: ["Simulation", "Monaco", "200 thousand passes", "seed 7", "assumed profiles"],
+    alertTitle: "The same track, for each person",
+    ticks: ["200 m before", "150 m", "100 m", "50 m"],
+    source: ["Simulation", "Monaco", "200 thousand passes at each of the 11 braking points", "seed 7", "assumed profiles", "25, 35, 50, 75, 100, 150 and 200 m"],
     conditions: ["motor impairment", "tremor", "low vision", "deafness", "attention"],
     perception: ["reaction time", "each type of alert"],
     profile: "that person's profile",
   },
 };
 
+const ROUTE_ORDER = ["race", "road", "rail", "water", "air", "factory", "people"];
 const FACTS = ["27+", "9+", "6+", "3+"];
 const MEDICAL_PROMISE = /saúde|médic|tratamento|diagnóstico|paciente|terap|clínic|reabilit|\bcura|health|medical|treatment|diagnosis|patient|therap|clinic|rehabilit|\bcure/i;
 
 const sectionOf = (page, id) => page.match(new RegExp(`<section class="section[^"]*" id="${id}"[\\s\\S]*?</section>`))[0];
 const tagged = (html, tag) => [...html.matchAll(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)</${tag}>`, "g"))].map(([, content]) => visibleText(content));
 const listOf = (html, name) => html.match(new RegExp(`<(ul|ol) class="${name}"[\\s\\S]*?</\\1>`))[0];
+const inlineNumbers = (html, name) => [...html.matchAll(new RegExp(`${name}: ([\\d.]+)`, "g"))].map(([, value]) => Number(value));
+const isClose = (first, second, tolerance) => Math.abs(first - second) < tolerance;
 const missing = (html, facts) => facts.filter((fact) => !visibleText(html).includes(fact));
 
 for (const [language, texts] of Object.entries(TEXTS)) {
@@ -84,10 +93,13 @@ for (const [language, texts] of Object.entries(TEXTS)) {
     assert.equal(routes.match(/<path id="route-/g).length, texts.routes.length);
   });
 
-  test(`cada rótulo fica dentro da paisagem em ${language}`, () => {
-    const places = [...listOf(routes, "route-labels").matchAll(/--x: ([\d.]+)%; --y: ([\d.]+)%/g)].map(([, x, y]) => [Number(x), Number(y)]);
-    assert.equal(places.length, texts.routes.length);
-    for (const place of places) for (const share of place) assert.ok(share > 5 && share < 95, String(place));
+  test(`cada rótulo aponta para a rota que ele nomeia em ${language}`, () => {
+    const labels = listOf(routes, "route-labels");
+    const [across, down] = [inlineNumbers(labels, "--x"), inlineNumbers(labels, "--y")];
+    ROUTE_ORDER.forEach((route, index) => {
+      assert.ok(isClose(across[index], (ROUTE_MARKS[route].x / SCENE.width) * 100, 0.06), route);
+      assert.ok(isClose(down[index], (ROUTE_MARKS[route].y / SCENE.height) * 100, 0.06), route);
+    });
   });
 
   test(`um núcleo se divide em submotores independentes em ${language}`, () => {
@@ -101,15 +113,25 @@ for (const [language, texts] of Object.entries(TEXTS)) {
     const chart = listOf(alert, "alert-list");
     const rows = [...chart.matchAll(/<li[\s\S]*?<\/li>/g)].map(([row]) => [...tagged(row, "span"), ...tagged(row, "strong")]);
     assert.deepEqual(rows, texts.alerts);
+    assert.deepEqual(tagged(alert, "h2"), [texts.alertTitle]);
     assert.deepEqual(missing(alert, texts.source), []);
   });
 
   test(`o tamanho de cada barra segue a distância em ${language}`, () => {
-    const shares = [...listOf(alert, "alert-list").matchAll(/--share: ([\d.]+)/g)].map(([, share]) => Number(share));
+    const shares = inlineNumbers(listOf(alert, "alert-list"), "--share");
     const meters = texts.alerts.slice(0, -1).map(([, value]) => Number.parseInt(value, 10));
     const [reference] = shares;
-    meters.forEach((distance, index) => assert.ok(Math.abs(shares[index] / reference - distance / meters[0]) < 0.02, `${distance} m`));
+    meters.forEach((distance, index) => assert.ok(isClose(shares[index] / reference, distance / meters[0], 0.02), `${distance} m`));
     assert.ok(shares.at(-1) > Math.max(...shares.slice(0, -1)));
+  });
+
+  test(`a régua do gráfico usa a mesma escala das barras em ${language}`, () => {
+    const [reference] = inlineNumbers(listOf(alert, "alert-list"), "--share");
+    const share = (meters) => (reference * meters) / 50;
+    const axis = listOf(alert, "marks");
+    assert.deepEqual(tagged(axis, "li"), texts.ticks);
+    texts.ticks.forEach((label, index) => assert.ok(isClose(inlineNumbers(axis, "--x")[index], 100 - share(Number.parseInt(label, 10)) * 100, 0.3), label));
+    assert.ok(isClose(inlineNumbers(alert, "--step")[0], share(50), 0.001));
   });
 
   test(`todo desenho das cenas é ignorado pelo leitor de tela em ${language}`, () => {

@@ -103,6 +103,7 @@ const firstFlare = ({ points, flares: [[share]] }) => spot(points[indexAt(points
 export const ROUTE_MARKS = Object.freeze({
   ...Object.fromEntries(ROUTES.map((route) => [route.name, firstFlare(route)])),
   race: RACE_LABEL,
+  core: CORE,
   exit: spot(lowest(ROUTES.at(-1).points)),
 });
 

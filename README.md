@@ -2,7 +2,7 @@
 
 Portfólio de Nori Silva em [norisilva.github.io](https://norisilva.github.io), em português e inglês.
 
-As páginas são HTML estático, geradas por um script pequeno em Node, sem biblioteca. O conteúdo funciona sem JavaScript, que só acrescenta o feixe de luz, a busca (Ctrl K) e o menu de ergonomia.
+As páginas são HTML estático, geradas por um script pequeno em Node, sem biblioteca. O conteúdo funciona sem JavaScript, que só acrescenta o feixe de luz, os fundos pintados (raios e relevo), a busca (Ctrl K) e o menu de ergonomia.
 
 ## Onde mexer
 
