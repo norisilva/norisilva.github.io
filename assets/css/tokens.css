@@ -1,0 +1,252 @@
+@font-face {
+  font-family: "Onest Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/fonts/onest-latin-wght.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Onest Fallback";
+  src: local("Arial");
+  size-adjust: 104.39%;
+  ascent-override: 92.92%;
+  descent-override: 29.7%;
+  line-gap-override: 0%;
+}
+
+@property --filament-cold {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --filament-cool {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --filament-warm {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+:root {
+  color-scheme: dark;
+
+  --d-bg: oklch(12.9% 0.015 266.4);
+  --d-surface-1: oklch(17.45% 0.026 266.4);
+  --d-surface-2: oklch(26.02% 0.054 264.8);
+  --d-warm: oklch(30.37% 0.038 75.4);
+  --d-ink: oklch(98.16% 0.008 264.5);
+  --d-ink-2: oklch(87% 0.022 259.8);
+  --d-ink-3: oklch(80.5% 0.03 260);
+  --d-accent: oklch(86.52% 0.13 80.3);
+  --d-accent-pale: oklch(96.61% 0.04 88.2);
+  --d-accent-text: oklch(91.84% 0.084 83.9);
+  --d-accent-line: oklch(89.09% 0.104 80.4);
+  --d-accent-ink: oklch(23.27% 0.049 77.5);
+  --d-beam-core: oklch(98.6% 0.014 85);
+  --d-glow: oklch(80.5% 0.152 71);
+  --d-cool: oklch(77.11% 0.124 245.7);
+  --d-cool-pale: oklch(85.68% 0.09 228.5);
+  --d-cool-glow: oklch(63.1% 0.195 258);
+  --d-bad: oklch(76.83% 0.136 25.6);
+
+  --l-bg: oklch(97.65% 0.005 275);
+  --l-surface-1: oklch(100% 0 90);
+  --l-surface-2: oklch(95.38% 0.016 262.8);
+  --l-warm: oklch(96.22% 0.038 83.8);
+  --l-ink: oklch(17.65% 0.035 267.3);
+  --l-ink-2: oklch(35.92% 0.036 263);
+  --l-ink-3: oklch(45.83% 0.038 261.6);
+  --l-accent: oklch(80% 0.155 77);
+  --l-accent-pale: oklch(88.47% 0.118 82.9);
+  --l-accent-text: oklch(43.8% 0.096 68);
+  --l-accent-line: oklch(61.84% 0.135 69);
+  --l-accent-ink: oklch(23.27% 0.049 77.5);
+  --l-beam-core: oklch(90% 0.1 84);
+  --l-glow: oklch(82.4% 0.15 74.7);
+  --l-cool: oklch(54.88% 0.168 256.2);
+  --l-cool-pale: oklch(46.67% 0.153 256.4);
+  --l-cool-glow: oklch(80% 0.09 256);
+  --l-bad: oklch(50.13% 0.178 28.7);
+
+  --bg: var(--d-bg);
+  --surface-1: var(--d-surface-1);
+  --surface-2: var(--d-surface-2);
+  --warm: var(--d-warm);
+  --ink: var(--d-ink);
+  --ink-2: var(--d-ink-2);
+  --ink-3: var(--d-ink-3);
+  --accent: var(--d-accent);
+  --accent-pale: var(--d-accent-pale);
+  --accent-text: var(--d-accent-text);
+  --accent-line: var(--d-accent-line);
+  --accent-ink: var(--d-accent-ink);
+  --glow: var(--d-glow);
+  --cool: var(--d-cool);
+  --cool-pale: var(--d-cool-pale);
+  --cool-glow: var(--d-cool-glow);
+  --bad: var(--d-bad);
+  --edge: color-mix(in oklab, var(--d-ink) var(--edge-alpha), transparent);
+  --specular: color-mix(in oklab, var(--d-ink) 20%, transparent);
+  --shadow: oklch(0% 0 0 / 0.8);
+  --beam-core: var(--d-beam-core);
+  --beam-edge: var(--d-accent-text);
+
+  --tile-top: oklch(100% 0 90);
+  --tile-bottom: oklch(92.6% 0.018 256);
+  --lens-light: oklch(98.6% 0.014 85);
+  --lens-mid: oklch(57.4% 0.114 68);
+  --lens-deep: oklch(37% 0.072 61);
+  --lens: radial-gradient(circle closest-side, var(--lens-light) 0 34%, var(--lens-mid) 62%, var(--lens-deep));
+  --seal: oklch(17% 0.012 75);
+
+  --filament-cold: oklch(58% 0.2 260);
+  --filament-cool: oklch(80% 0.115 220);
+  --filament-warm: oklch(92% 0.08 84);
+  --filament-blend: lighter;
+  --filament-strength: 1.25;
+
+  --edge-alpha: 8%;
+  --line: color-mix(in oklab, var(--ink) var(--line-alpha), transparent);
+  --line-alpha: 12%;
+  --glow-warm: color-mix(in oklab, var(--glow) var(--glow-alpha), transparent);
+  --glow-alpha: 34%;
+  --pool-warm: radial-gradient(closest-side, var(--glow-warm), color-mix(in oklab, var(--glow-warm) 45%, transparent) 38%, color-mix(in oklab, var(--glow-warm) 14%, transparent) 68%, transparent);
+  --glow-cool: color-mix(in oklab, var(--cool-glow) var(--glow-cool-alpha), transparent);
+  --glow-cool-alpha: 20%;
+
+  --font-sans: "Onest Variable", "Onest Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --text-scale: 1;
+  --text-label: 0.9375rem;
+  --text-small: 1rem;
+  --text-body: 1.0625rem;
+  --text-lede: clamp(1.1875rem, 1rem + 0.9vw, 1.5625rem);
+  --text-h4: 1.0625rem;
+  --text-h3: 1.5rem;
+  --text-h2: clamp(2.125rem, 1.4rem + 2.6vw, 3.625rem);
+  --text-h1: clamp(2.875rem, 1.1rem + 5.2vw, 5.75rem);
+  --text-figure: clamp(2rem, 1.7rem + 0.8vw, 2.375rem);
+  --text-value: clamp(4.5rem, 3.4rem + 3.8vw, 6.75rem);
+  --tracking-title: -0.035em;
+  --tracking-display: -0.05em;
+
+  --wrap: 78rem;
+  --gutter: clamp(1.25rem, 6.66vw, 6rem);
+  --header: 5rem;
+  --rail: 1.05rem;
+  --rail-inset: 2.75rem;
+  --margin-lane: -3rem;
+  --section-gap: clamp(3rem, 1.5rem + 3.4vw, 4.5rem);
+  --card-pad: clamp(1.25rem, 0.9rem + 1vw, 2.125rem);
+  --gap: 1.5rem;
+  --radius-card: 1.75rem;
+  --radius-strip: 1.125rem;
+  --radius-small: 0.75rem;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-1: 0s;
+  --dur-2: 0s;
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--l-bg), var(--d-bg));
+    --surface-1: light-dark(var(--l-surface-1), var(--d-surface-1));
+    --surface-2: light-dark(var(--l-surface-2), var(--d-surface-2));
+    --warm: light-dark(var(--l-warm), var(--d-warm));
+    --ink: light-dark(var(--l-ink), var(--d-ink));
+    --ink-2: light-dark(var(--l-ink-2), var(--d-ink-2));
+    --ink-3: light-dark(var(--l-ink-3), var(--d-ink-3));
+    --accent: light-dark(var(--l-accent), var(--d-accent));
+    --accent-pale: light-dark(var(--l-accent-pale), var(--d-accent-pale));
+    --accent-text: light-dark(var(--l-accent-text), var(--d-accent-text));
+    --accent-line: light-dark(var(--l-accent-line), var(--d-accent-line));
+    --accent-ink: light-dark(var(--l-accent-ink), var(--d-accent-ink));
+    --glow: light-dark(var(--l-glow), var(--d-glow));
+    --cool: light-dark(var(--l-cool), var(--d-cool));
+    --cool-pale: light-dark(var(--l-cool-pale), var(--d-cool-pale));
+    --cool-glow: light-dark(var(--l-cool-glow), var(--d-cool-glow));
+    --bad: light-dark(var(--l-bad), var(--d-bad));
+    --edge: light-dark(color-mix(in oklab, var(--l-ink) var(--edge-alpha), transparent), color-mix(in oklab, var(--d-ink) var(--edge-alpha), transparent));
+    --specular: light-dark(var(--l-surface-1), color-mix(in oklab, var(--d-ink) 20%, transparent));
+    --shadow: light-dark(oklch(40% 0.06 262 / 0.14), oklch(0% 0 0 / 0.8));
+    --beam-core: light-dark(var(--l-beam-core), var(--d-beam-core));
+    --beam-edge: light-dark(var(--l-accent-line), var(--d-accent-text));
+    --filament-cold: light-dark(oklch(62% 0.14 258), oklch(58% 0.2 260));
+    --filament-cool: light-dark(oklch(66% 0.1 220), oklch(80% 0.115 220));
+    --filament-warm: light-dark(oklch(66% 0.14 70), oklch(92% 0.08 84));
+  }
+
+  :root[data-theme="light"] {
+    color-scheme: light;
+
+    --filament-blend: source-over;
+    --filament-strength: 0.75;
+  }
+
+  :root[data-theme="system"] {
+    color-scheme: light dark;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root[data-theme="system"] {
+      --filament-blend: source-over;
+      --filament-strength: 0.75;
+    }
+  }
+}
+
+:root[data-contrast="more"] {
+  --d-bg: oklch(10% 0.01 266);
+  --d-surface-1: oklch(14% 0.012 266);
+  --d-surface-2: oklch(18% 0.016 265);
+  --d-warm: oklch(20% 0.02 75);
+  --d-ink: oklch(100% 0 90);
+  --d-ink-2: oklch(94% 0.01 260);
+  --d-ink-3: oklch(89% 0.014 260);
+  --d-accent-text: oklch(93% 0.07 84);
+  --d-cool-pale: oklch(90% 0.06 228);
+  --d-bad: oklch(88% 0.063 25);
+
+  --l-bg: oklch(100% 0 90);
+  --l-surface-2: oklch(98% 0.004 262);
+  --l-warm: oklch(98.4% 0.014 84);
+  --l-ink: oklch(0% 0 90);
+  --l-ink-2: oklch(20% 0.02 263);
+  --l-ink-3: oklch(30% 0.025 262);
+  --l-accent-text: oklch(33% 0.07 68);
+  --l-cool-pale: oklch(36% 0.129 257);
+  --l-bad: oklch(38% 0.14 28.7);
+
+  --edge-alpha: 60%;
+  --line-alpha: 60%;
+  --glow-alpha: 0%;
+  --glow-cool-alpha: 0%;
+  --filament-strength: 0.5;
+}
+
+:root[data-scale="112"] {
+  --text-scale: 1.12;
+}
+
+:root[data-scale="125"] {
+  --text-scale: 1.25;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="reduced"]) {
+    --dur-1: 150ms;
+    --dur-2: 280ms;
+  }
+}
+
+@media print {
+  :root:root {
+    color-scheme: light;
+  }
+}

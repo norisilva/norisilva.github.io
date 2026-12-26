@@ -1,0 +1,10 @@
+{
+  "name": "norisilva.github.io",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build/build.mjs",
+    "test": "node --test \"tests/*.test.mjs\""
+  }
+}

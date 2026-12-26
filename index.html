@@ -1,518 +1,1049 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nori Silva · Engenharia de software e liderança técnica</title>
-  <meta name="description" content="Especialista em engenharia de software com mais de 20 anos de carreira. Liderança técnica, arquitetura evolutiva e times agênticos com humano no comando.">
-  <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
-  <link rel="canonical" href="https://norisilva.github.io/">
-  <link rel="alternate" hreflang="pt-BR" href="https://norisilva.github.io/">
-  <link rel="alternate" hreflang="en" href="https://norisilva.github.io/en/">
-  <link rel="alternate" hreflang="x-default" href="https://norisilva.github.io/">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/site.css?v=4">
-  <meta property="og:type" content="profile">
-  <meta property="og:title" content="Nori Silva · Engenharia de software e liderança técnica">
-  <meta property="og:description" content="Mais de 20 anos construindo software. Arquitetura evolutiva, times agênticos e acessibilidade.">
-  <meta property="og:url" content="https://norisilva.github.io/">
-  <meta property="og:site_name" content="Nori Silva">
-  <meta property="og:locale" content="pt_BR">
-  <meta property="og:locale:alternate" content="en_US">
-  <meta name="twitter:card" content="summary">
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Nori Silva",
-      "jobTitle": "Especialista em Engenharia de Software",
-      "url": "https://norisilva.github.io/",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Uberlândia",
-        "addressRegion": "MG",
-        "addressCountry": "BR"
-      },
-      "knowsAbout": ["Engenharia de software", "Arquitetura evolutiva", "Liderança técnica", "Engenharia agêntica", "Acessibilidade"],
-      "sameAs": [
-        "https://www.linkedin.com/in/norisilva/",
-        "https://github.com/norisilva",
-        "https://medium.com/@eng.nori.silva",
-        "https://www.youtube.com/@eng.norisilva",
-        "https://www.hackerrank.com/profile/engnorisilva"
-      ]
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nori Silva · Engenharia de software e liderança técnica</title>
+<meta name="description" content="Engenharia de software, liderança técnica e times agênticos. 20+ anos em tecnologia, com arquitetura que se testa, observabilidade e pesquisa em IA.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070d">
+<link rel="canonical" href="https://norisilva.github.io/">
+<link rel="alternate" hreflang="pt-BR" href="https://norisilva.github.io/">
+<link rel="alternate" hreflang="en" href="https://norisilva.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://norisilva.github.io/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script>
+  (function (root) {
+    var saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem("ns:prefs")) || {};
+      ["theme","contrast","motion","scale"].forEach(function (name) {
+        if (typeof saved[name] === "string") root.setAttribute("data-" + name, saved[name]);
+      });
+    } catch (error) {
+      saved = {};
     }
-  </script>
+    if (!saved.contrast && matchMedia("(prefers-contrast: more)").matches) root.setAttribute("data-contrast", "more");
+  })(document.documentElement);
+</script>
+<link rel="preload" href="/assets/fonts/onest-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css?v=9cabbaa6">
+<link rel="stylesheet" href="/assets/css/site.css?v=9cabbaa6">
+<link rel="stylesheet" href="/assets/css/drawings.css?v=9cabbaa6">
+<link rel="stylesheet" href="/assets/css/home.css?v=9cabbaa6">
+<script type="importmap">{"imports":{"/assets/js/beam-path.js":"/assets/js/beam-path.js?v=9cabbaa6","/assets/js/beam.js":"/assets/js/beam.js?v=9cabbaa6","/assets/js/burst-worker.js":"/assets/js/burst-worker.js?v=9cabbaa6","/assets/js/burst.js":"/assets/js/burst.js?v=9cabbaa6","/assets/js/card-glow.js":"/assets/js/card-glow.js?v=9cabbaa6","/assets/js/filaments.js":"/assets/js/filaments.js?v=9cabbaa6","/assets/js/landscape.js":"/assets/js/landscape.js?v=9cabbaa6","/assets/js/language-switch.js":"/assets/js/language-switch.js?v=9cabbaa6","/assets/js/main.js":"/assets/js/main.js?v=9cabbaa6","/assets/js/painter.js":"/assets/js/painter.js?v=9cabbaa6","/assets/js/palette.js":"/assets/js/palette.js?v=9cabbaa6","/assets/js/partnership.js":"/assets/js/partnership.js?v=9cabbaa6","/assets/js/preferences.js":"/assets/js/preferences.js?v=9cabbaa6","/assets/js/prefs.js":"/assets/js/prefs.js?v=9cabbaa6","/assets/js/random.js":"/assets/js/random.js?v=9cabbaa6","/assets/js/search.js":"/assets/js/search.js?v=9cabbaa6","/assets/js/stage.js":"/assets/js/stage.js?v=9cabbaa6","/assets/js/terrain-worker.js":"/assets/js/terrain-worker.js?v=9cabbaa6","/assets/js/terrain.js":"/assets/js/terrain.js?v=9cabbaa6","/assets/js/toast.js":"/assets/js/toast.js?v=9cabbaa6"}}</script>
+<script type="module" src="/assets/js/main.js?v=9cabbaa6"></script>
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Nori Silva · Engenharia de software e liderança técnica">
+<meta property="og:description" content="Engenharia de software, liderança técnica e times agênticos. 20+ anos em tecnologia, com arquitetura que se testa, observabilidade e pesquisa em IA.">
+<meta property="og:url" content="https://norisilva.github.io/">
+<meta property="og:image" content="https://norisilva.github.io/assets/img/share/home-pt.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Nori Silva">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Nori Silva",
+  "jobTitle": "Especialista em Engenharia de Software",
+  "url": "https://norisilva.github.io/",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Uberlândia",
+    "addressRegion": "MG",
+    "addressCountry": "BR"
+  },
+  "knowsAbout": [
+    "Engenharia de software",
+    "Arquitetura evolutiva",
+    "Liderança técnica",
+    "Engenharia agêntica",
+    "Observabilidade",
+    "Acessibilidade"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/norisilva/",
+    "https://github.com/norisilva",
+    "https://medium.com/@eng.nori.silva",
+    "https://www.youtube.com/@eng.norisilva",
+    "https://www.hackerrank.com/profile/engnorisilva"
+  ]
+}
+</script>
 </head>
 <body>
-  <a class="skip" href="#principal">Pular para o conteúdo</a>
-
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="/">Nori Silva</a>
-      <nav class="sections" aria-label="Seções">
-        <a href="#metodo">Método</a>
-        <a href="#trajetoria">Trajetória</a>
-        <a href="#projetos">Projetos</a>
-        <a href="#acessibilidade">Acessibilidade</a>
-        <a href="#comunidade">Comunidade</a>
-        <a href="#stack">Stack</a>
-        <a href="#contato">Contato</a>
-      </nav>
+<a class="skip" href="#principal">Pular para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="brand" href="/">Nori Silva</a>
+    <nav class="site-nav" aria-label="Seções">
+      <a href="/#trajetoria">Trajetória</a>
+<a href="/#metodo">Método</a>
+<a href="/#agentes">Times agênticos</a>
+<a href="/#projetos">Projetos</a>
+<a href="/#conteudo">Conteúdo</a>
+    </nav>
+    <div class="tools">
       <nav class="lang" aria-label="Idioma">
-        <a href="/" lang="pt-BR" aria-current="page">Português</a>
-        <a href="/en/" lang="en" hreflang="en">English</a>
-      </nav>
+  <a href="/" lang="pt-BR" hreflang="pt-BR" title="Português" aria-current="page">PT</a>
+  <a href="/en/" lang="en" hreflang="en" title="English" data-switch-language>EN</a>
+</nav>
+      <button class="tool needs-js" type="button" popovertarget="ergonomia" aria-label="Ergonomia e acessibilidade">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="3" r="1.4"/><path d="M3 6h10M8 6v4M8 10l-2.5 4.5M8 10l2.5 4.5"/></svg> <span class="tool-label">Ergonomia</span>
+      </button>
+      <button class="tool needs-js" type="button" data-action="open-palette" aria-keyshortcuts="Control+K Meta+K">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg> <span class="visually-hidden">Buscar e executar comandos</span> <kbd data-apple="⌘K">Ctrl K</kbd>
+      </button>
     </div>
-  </header>
-
-  <main id="principal">
-    <section class="hero wrap" aria-labelledby="hero-titulo">
+  </div>
+</header>
+<main id="principal" tabindex="-1">
+<svg class="beam" data-beam aria-hidden="true"><defs><path id="beam-ray" data-ray d=""/></defs>
+<g class="beam-halo"><use href="#beam-ray" stroke-width="88" stroke-opacity="0.016"/>
+<use href="#beam-ray" stroke-width="70" stroke-opacity="0.022"/>
+<use href="#beam-ray" stroke-width="54" stroke-opacity="0.03"/>
+<use href="#beam-ray" stroke-width="40" stroke-opacity="0.042"/>
+<use href="#beam-ray" stroke-width="28" stroke-opacity="0.06"/>
+<use href="#beam-ray" stroke-width="19" stroke-opacity="0.085"/>
+<use href="#beam-ray" stroke-width="12" stroke-opacity="0.14"/>
+<use href="#beam-ray" stroke-width="8" stroke-opacity="0.24"/></g>
+<use class="beam-edge" href="#beam-ray"/>
+<use class="beam-core" href="#beam-ray"/>
+</svg>
+<section class="hero" id="inicio" data-alt="top" aria-labelledby="inicio-titulo">
+  <canvas class="burst" data-burst="hero" aria-hidden="true"></canvas>
+  <i class="core" data-core data-way="curve" aria-hidden="true"></i>
+  <i class="way way--rail" data-way="curve" aria-hidden="true"></i>
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="kicker">Engenharia de software · Liderança técnica · Times agênticos</p>
+      <h1 id="inicio-titulo">Escrever código ficou barato.</h1>
+      <p class="thesis">O trabalho de engenharia é formular boas hipóteses, medir e entregar valor que se sustenta.</p>
+      <p class="intro">Sou Nori Silva, de Uberlândia, MG. Lidero times como Chapter Leader e pesquiso como unir pessoas e IA na engenharia.</p>
+      <div class="actions">
+        <a class="button button--primary" href="#projetos">Ver os projetos</a>
+        <a class="quiet" href="#trajetoria">Ver a trajetória</a>
+        <a class="quiet" href="https://github.com/norisilva">GitHub</a>
+      </div>
+    </div>
+    <dl class="facts">
+  <div><dt>anos em tecnologia</dt> <dd>20+</dd></div>
+<div><dt>releases na carreira</dt> <dd>70+</dd></div>
+<div><dt>projetos corporativos nos últimos 5+ anos</dt> <dd>35+</dd></div>
+<div><dt>projetos de P&amp;D nos últimos 5+ anos</dt> <dd>24+</dd></div>
+</dl>
+  </div>
+</section>
+<section class="section career" id="trajetoria" data-alt="career" aria-labelledby="trajetoria-titulo">
+  <div class="wrap">
+    <header class="section-head">
+  <h2 id="trajetoria-titulo">Trajetória</h2>
+  <p class="lede">Mais de duas décadas entre saúde, setor público e setor financeiro. Cada vez mais perto das pessoas.</p>
+</header>
+<div class="career-track">
+  <svg class="drawing wisps" viewBox="0 0 900 1000" aria-hidden="true"><defs><linearGradient id="wisp-fade" gradientUnits="userSpaceOnUse" x1="0" x2="900" y1="0" y2="0"><stop class="wisp-end" offset="0"/><stop class="wisp-heart" offset="0.5"/><stop class="wisp-end" offset="1"/></linearGradient></defs>
+<path d="M471.1 117.2c0 72.5 -116 58 -193.4 144.9M474 269.8c0 76.1 -124.9 60.9 -208.2 152.2M459.5 28c0 60.2 -182.5 48.2 -304.2 120.5M442.4 577.1c0 84.3 245 67.4 408.3 168.5M460.6 43.2c0 102.2 236.8 81.7 394.7 204.3M474 214c0 65 167.4 52 278.9 129.9M463.6 66.9c0 90.7 -68.3 72.5 -113.8 181.3M474 270.9c0 75.7 -84.7 60.5 -141.2 151.3M474 243.8c0 97.2 228.5 77.7 380.8 194.3M474 256.3c0 86.6 218.3 69.3 363.8 173.2M463.2 64c0 99 70.8 79.2 118 198.1M459.5 28.3c0 81.5 -202 65.2 -336.7 163M472.3 128.1c0 71.2 -174.2 57 -290.3 142.4M457.2 498c0 65.7 -170.6 52.6 -284.3 131.5M461.4 430c0 82.7 147.5 66.2 245.8 165.4M432.9 686.6c0 105.2 -81.4 84.2 -135.7 210.5"/>
+<path d="M434 678.9c0 99.4 -110.2 79.5 -183.7 198.9M474 301.1c0 82.2 146.4 65.8 243.9 164.4M474 203.7c0 69.7 142.9 55.8 238.2 139.4M431.9 693.3c0 85.3 -239.6 68.2 -399.3 170.5M460.4 40.7c0 81.3 -72.7 65.1 -121.2 162.7M472.1 346.6c0 71.2 167.4 57 279 142.4M426 777.8c0 68.8 -177 55 -294.9 137.6M473.8 321.6c0 93.8 141.8 75.1 236.4 187.6M460 459c0 83.5 233.7 66.8 389.5 167.1M435.2 670.8c0 66.1 103.8 52.9 173 132.2M451.1 531c0 101.9 115.9 81.5 193.2 203.9M431.6 695.3c0 71.9 138.9 57.5 231.6 143.8M455.6 507.8c0 86.7 87.6 69.4 146 173.4M474 254.3c0 69.2 -191.4 55.3 -319.1 138.4M474 229c0 97.9 244.5 78.3 407.4 195.8M460.2 450.2c0 88.9 -54.2 71.1 -90.3 177.8"/>
+<path d="M474 291.1c0 81.9 223.7 65.5 372.8 163.7M459.9 467.8c0 73.9 -103.6 59.1 -172.7 147.9M474 221.1c0 72.9 113.4 58.3 189.1 145.9M459.1 480.9c0 65.3 162.8 52.3 271.4 130.7M461.5 429c0 88.7 180 70.9 299.9 177.3M440 610.3c0 66.5 -75.4 53.2 -125.6 133M429.6 710c0 72 174.3 57.6 290.5 143.9M440.3 599.2c0 86.3 162.3 69 270.5 172.5M442.7 574.9c0 74.8 208.8 59.9 348 149.6M429.9 708.3c0 109.4 -137.3 87.5 -228.9 218.7M457.7 493.8c0 64 -245.9 51.2 -409.8 128M446.9 550.9c0 68.3 -124.4 54.7 -207.3 136.7M429.8 709c0 100.1 -246.3 80.1 -410.5 200.3M466.6 388.4c0 97.9 -225 78.3 -375 195.8M461.5 428.8c0 83 100.2 66.4 167 166.1M426 779.3c0 102.4 194.9 81.9 324.9 204.8"/>
+<path d="M461.7 426.7c0 77.5 57.9 62 96.5 155M473.9 320.3c0 99.6 -138.2 79.7 -230.3 199.2M474 191.3c0 99 -125 79.2 -208.3 198M441.5 584.5c0 70.3 123.8 56.2 206.3 140.5M431 699.7c0 72.4 248.2 57.9 413.7 144.8M460.2 38.4c0 68 -240.2 54.4 -400.4 136M434.2 678c0 64.8 -119.3 51.8 -198.9 129.5M431.2 698.2c0 82.9 -223.2 66.3 -372 165.9M474 299.2c0 90 156.2 72 260.3 180M460.9 436.8c0 102.1 -181.2 81.7 -301.9 204.2M474 256.8c0 82 -220.6 65.6 -367.6 164M474 185.9c0 83.2 -250.2 66.6 -417 166.4M459 3.8c0 67 -183.7 53.6 -306.2 133.9M471.1 117.3c0 70.9 108.1 56.7 180.2 141.8M474 204.3c0 109.2 -60.7 87.3 -101.1 218.3M461.2 432.9c0 78.5 -190.7 62.8 -317.8 157"/></svg>
+  <ol class="roles">
+    <li class="role">
+  <p class="role-period">2025 a hoje</p>
+  <i class="node node--large" data-way="curve" aria-hidden="true"></i>
+  <article class="role-card">
+    <h3>Bradesco</h3>
+    <p class="role-title">Chapter Leader e especialista em engenharia de software</p>
+    <p>Liderança técnica, microsserviços, SRE e governança.</p>
+  </article>
+</li>
+<li class="role">
+  <p class="role-period">2021 a 2025</p>
+  <i class="node" data-way="curve" aria-hidden="true"></i>
+  <article class="role-card">
+    <h3>Itaú Unibanco</h3>
+    <p class="role-title">Engenheiro de software sênior</p>
+    <p>Microsserviços e APIs em ambiente de alta criticidade.</p>
+  </article>
+</li>
+<li class="role">
+  <p class="role-period">2021</p>
+  <i class="node" data-way="curve" aria-hidden="true"></i>
+  <article class="role-card">
+    <h3>Cast group</h3>
+    <p class="role-title">Engenheiro fullstack sênior</p>
+    <p>Setor financeiro com Java, Angular, DDD e BDD.</p>
+  </article>
+</li>
+<li class="role">
+  <p class="role-period">2020 a 2021</p>
+  <i class="node" data-way="curve" aria-hidden="true"></i>
+  <article class="role-card">
+    <h3>Colaborador.tech</h3>
+    <p class="role-title">Sócio fundador</p>
+    <p>Entregas ágeis de baixo custo e alto impacto.</p>
+  </article>
+</li>
+<li class="role">
+  <p class="role-period">2016 a 2021</p>
+  <i class="node" data-way="curve" aria-hidden="true"></i>
+  <article class="role-card">
+    <h3>DSSistemas</h3>
+    <p class="role-title">Líder técnico e gestor de tecnologia</p>
+    <p>ERPs com 5+ milhões de linhas, do monólito à nuvem.</p>
+  </article>
+  <div class="credential">
+  <svg class="drawing bolt" viewBox="-60 0 240 124" aria-hidden="true"><g class="bolt-branches"><path class="bolt-glow" d="M73.8 37.2L82.6 38.2L91.3 40.2L99.4 44L106.8 48.9L114 54L121.6 58.4L129 63.6L133.8 71.2M45.9 67.6L38.5 66.1L31.2 68L23.8 67.5L16.7 69.9L9.2 70.4L2.4 73.5L-4.7 75.4L-12.1 75.6M25.6 91.4L20.5 90L15.2 91L11.7 86.5L6 86.2L1.1 89L-4.4 89.9L-10.1 89.2L-14.4 85.4"/><path d="M73.8 37.2L82.6 38.2L91.3 40.2L99.4 44L106.8 48.9L114 54L121.6 58.4L129 63.6L133.8 71.2M45.9 67.6L38.5 66.1L31.2 68L23.8 67.5L16.7 69.9L9.2 70.4L2.4 73.5L-4.7 75.4L-12.1 75.6M25.6 91.4L20.5 90L15.2 91L11.7 86.5L6 86.2L1.1 89L-4.4 89.9L-10.1 89.2L-14.4 85.4"/></g>
+<path class="bolt-glow" d="M110 0L102.5 7.2L95.2 14.6L88.1 22.1L81.9 30.4L73.8 37.2L65.4 43.6L60.1 52.7L54.7 61.7L45.9 67.6L39.9 76.2L33.1 84.1L25.6 91.4L20.2 100.5L16.4 110.5L7.5 116.5L0 124"/>
+<path class="bolt-trunk" d="M110 0L102.5 7.2L95.2 14.6L88.1 22.1L81.9 30.4L73.8 37.2L65.4 43.6L60.1 52.7L54.7 61.7L45.9 67.6L39.9 76.2L33.1 84.1L25.6 91.4L20.2 100.5L16.4 110.5L7.5 116.5L0 124"/></svg>
+  <svg class="drawing seal seal--aws" viewBox="-72 -72 144 144" aria-hidden="true"><path class="seal-rays" d="M58 0L66 0M57.7 6.1L65.6 6.9M56.7 12.1L64.6 13.7M55.2 17.9L62.8 20.4M53 23.6L60.3 26.8M50.2 29L57.2 33M46.9 34.1L53.4 38.8M43.1 38.8L49 44.2M38.8 43.1L44.2 49M34.1 46.9L38.8 53.4M29 50.2L33 57.2M23.6 53L26.8 60.3M17.9 55.2L20.4 62.8M12.1 56.7L13.7 64.6M6.1 57.7L6.9 65.6M0 58L0 66M-6.1 57.7L-6.9 65.6M-12.1 56.7L-13.7 64.6M-17.9 55.2L-20.4 62.8M-23.6 53L-26.8 60.3M-29 50.2L-33 57.2M-34.1 46.9L-38.8 53.4M-38.8 43.1L-44.2 49M-43.1 38.8L-49 44.2M-46.9 34.1L-53.4 38.8M-50.2 29L-57.2 33M-53 23.6L-60.3 26.8M-55.2 17.9L-62.8 20.4M-56.7 12.1L-64.6 13.7M-57.7 6.1L-65.6 6.9M-58 0L-66 0M-57.7 -6.1L-65.6 -6.9M-56.7 -12.1L-64.6 -13.7M-55.2 -17.9L-62.8 -20.4M-53 -23.6L-60.3 -26.8M-50.2 -29L-57.2 -33M-46.9 -34.1L-53.4 -38.8M-43.1 -38.8L-49 -44.2M-38.8 -43.1L-44.2 -49M-34.1 -46.9L-38.8 -53.4M-29 -50.2L-33 -57.2M-23.6 -53L-26.8 -60.3M-17.9 -55.2L-20.4 -62.8M-12.1 -56.7L-13.7 -64.6M-6.1 -57.7L-6.9 -65.6M0 -58L0 -66M6.1 -57.7L6.9 -65.6M12.1 -56.7L13.7 -64.6M17.9 -55.2L20.4 -62.8M23.6 -53L26.8 -60.3M29 -50.2L33 -57.2M34.1 -46.9L38.8 -53.4M38.8 -43.1L44.2 -49M43.1 -38.8L49 -44.2M46.9 -34.1L53.4 -38.8M50.2 -29L57.2 -33M53 -23.6L60.3 -26.8M55.2 -17.9L62.8 -20.4M56.7 -12.1L64.6 -13.7M57.7 -6.1L65.6 -6.9"/><circle class="seal-face" r="52"/><circle class="seal-ring" r="46"/><image href="/assets/img/logos/aws-light.svg" x="-33" y="-33" width="66" height="66"/></svg>
+  <div>
+    <h4>Parceira oficial da AWS</h4>
+    <p>Coliderança do processo de credenciamento.</p>
+  </div>
+</div>
+</li>
+<li class="role">
+  <p class="role-period">2008 a 2015</p>
+  <i class="node" data-way="curve" aria-hidden="true"></i>
+  <article class="role-card">
+    <h3>Data Solution</h3>
+    <p class="role-title">Do suporte a engenheiro de software sênior</p>
+    <p>CMS autoral, nuvem própria e os primeiros ERPs.</p>
+  </article>
+</li>
+  </ol>
+</div>
+  </div>
+</section>
+<section class="section pace" id="entrega" data-alt="delivery" aria-labelledby="entrega-titulo">
+  <div class="wrap">
+    <i class="way way--pace-drop" data-way="drop" aria-hidden="true"></i>
+<i class="way way--pace-turn" data-way="corner" aria-hidden="true"></i>
+<div class="pace-head">
+  <header class="section-head">
+  <h2 id="entrega-titulo">Ritmo de entrega</h2>
+  <p class="lede">Entrega constante, sprint após sprint. Aqui entram só os últimos 5+ anos.</p>
+</header>
+  <div class="totals">
+    <p class="total"><strong>20+</strong> <span>releases em 5+ anos</span></p>
+<p class="total"><strong>120+</strong> <span>sprints em 5+ anos</span></p>
+  </div>
+</div>
+<div class="ruler-area">
+  <ul class="legend">
+  <li class="legend-item legend-item--tick">Sprint</li>
+<li class="legend-item legend-item--node">Release</li>
+</ul>
+  <div class="ruler" role="img" aria-label="Linha do tempo de 2022 a 2026, com releases a cada seis sprints">
+    <i class="way way--ruler-start" data-way="corner" aria-hidden="true"></i>
+    <div class="ruler-year"><span>2022</span> <i class="release"></i>
+<i class="release"></i>
+<i class="release"></i>
+<i class="release"></i></div>
+<div class="ruler-year"><span>2023</span> <i class="release"></i>
+<i class="release"></i>
+<i class="release"></i>
+<i class="release"></i></div>
+<div class="ruler-year"><span>2024</span> <i class="release"></i>
+<i class="release"></i>
+<i class="release"></i>
+<i class="release"></i></div>
+<div class="ruler-year"><span>2025</span> <i class="release"></i>
+<i class="release"></i>
+<i class="release"></i>
+<i class="release"></i></div>
+<div class="ruler-year"><span>2026</span> <i class="release"></i>
+<i class="release"></i>
+<i class="release"></i>
+<i class="release"></i></div>
+    <i class="way way--ruler-end" data-way="corner" aria-hidden="true"></i>
+  </div>
+</div>
+<div class="tallies">
+  <article class="card tally">
+  <header class="tally-head">
+  <h3><span class="tally-value">35+</span> <span>projetos corporativos nos últimos 5+ anos</span></h3>
+  <p>5+ de grande porte e 30+ menores</p>
+</header>
+  <div class="column">
+  <h4>Linguagem</h4>
+  <ul>
+    <li class="measured">
+  <span class="logo logo--large"><img src="/assets/img/logos/java.svg" alt="" width="36" height="36" loading="lazy" decoding="async"></span>
+  <div>
+    <p><strong>31+</strong> <span>Java</span> <small>17, 21, 25+</small></p>
+    <i class="share" style="--share: 0.886" aria-hidden="true"></i>
+  </div>
+</li>
+<li><strong>2+</strong> <span>Node.js</span></li>
+<li><strong>2+</strong> <span>Python</span></li>
+  </ul>
+</div>
+  <div class="column">
+  <h4>Nuvem</h4>
+  <ul>
+    <li class="measured">
+  <span class="logo logo--large"><img src="/assets/img/logos/aws.svg" alt="" width="36" height="36" loading="lazy" decoding="async"></span>
+  <div>
+    <p><strong>20+</strong> <span>AWS</span> </p>
+    <i class="share" style="--share: 0.571" aria-hidden="true"></i>
+  </div>
+</li>
+<li class="measured">
+  <span class="logo logo--large"><img src="/assets/img/logos/azure.svg" alt="" width="36" height="36" loading="lazy" decoding="async"></span>
+  <div>
+    <p><strong>10+</strong> <span>Azure</span> </p>
+    <i class="share" style="--share: 0.286" aria-hidden="true"></i>
+  </div>
+</li>
+<li><strong>5+</strong> <span>outros ambientes</span></li>
+  </ul>
+</div>
+  <div class="column">
+  <h4>Banco de dados</h4>
+  <ul>
+    <li>Relacional</li>
+<li>NoSQL</li>
+<li>Grafo</li>
+  </ul>
+  <p>Parte do dia a dia, cada um no problema que resolve melhor.</p>
+</div>
+  <div class="strips">
+    <div class="strip strip--gold strip--counted">
       <div>
-        <p class="eyebrow">Engenharia de software · Liderança técnica · Times agênticos</p>
-        <h1 id="hero-titulo">Nori Silva</h1>
-        <p class="thesis">Escrever código ficou barato. O trabalho de engenharia é formular boas hipóteses, medir e entregar valor que se sustenta.</p>
-        <p class="intro">Especialista em engenharia de software, apaixonado por tecnologia e ciência. De Uberlândia MG, lidero times como Chapter Leader, desenho arquiteturas que precisam funcionar todo dia e pesquiso como colocar IA na engenharia sem perder o controle.</p>
-        <div class="actions">
-          <a class="button button--primary" href="https://www.linkedin.com/in/norisilva/">Conversar no LinkedIn</a>
-          <a class="button" href="mailto:norivan.oliveira@gmail.com">Enviar e-mail</a>
-          <a class="button" href="https://github.com/norisilva">Ver o GitHub</a>
-        </div>
+        <h4><span class="strip-value">7+</span> <span>motores de decisão</span></h4>
+        <p>2+ como tech lead, os demais em squads que acompanhei como chapter.</p>
       </div>
-      <img class="hero-art" src="/assets/craft-ai.svg" alt="" width="800" height="480">
-      <dl class="facts">
-        <div>
-          <dt>anos em tecnologia</dt>
-          <dd>20+</dd>
-        </div>
-        <div>
-          <dt>softwares registrados no INPI</dt>
-          <dd>2</dd>
-        </div>
-        <div>
-          <dt>primeira comunidade fundada</dt>
-          <dd>2003</dd>
-        </div>
-        <div>
-          <dt>anos de mentoria voluntária</dt>
-          <dd>4</dd>
-        </div>
-      </dl>
-    </section>
-
-    <section class="section wrap" id="metodo" aria-labelledby="metodo-titulo">
-      <div class="section-head">
-        <h2 id="metodo-titulo">Como eu trabalho</h2>
-        <p class="lede">Decisão técnica boa nasce de evidência. Aplico o ciclo da ciência em cada escolha de arquitetura, de produto e de time.</p>
+      <svg class="drawing drawing--decision" viewBox="0 0 190 96" aria-hidden="true"><g class="luminous luminous--blue"><path d="M84 36C104 14 118 12 176 12M84 60C104 82 118 84 176 84"/></g>
+<g class="luminous luminous--gold"><path d="M2 48H52M96 48H176"/><path class="line--pale" d="M74 26l22 22-22 22-22-22z"/></g>
+<circle class="spot spot--warm" cx="182" cy="48" r="6"/>
+<circle class="spot spot--cool" cx="182" cy="12" r="4.5"/>
+<circle class="spot spot--cool" cx="182" cy="84" r="4.5"/>
+<circle class="spot" cx="74" cy="48" r="5"/></svg>
+    </div>
+    <div class="strip">
+      <div>
+        <h4>Mensageria em quase todos</h4>
+        <p>Da transação às saídas analíticas.</p>
       </div>
-      <ul class="grid">
-        <li class="card">
-          <h3>Hipótese antes de opinião</h3>
-          <p>Toda decisão começa com uma hipótese explícita, uma linha de base medida e um critério claro para descartar a ideia.</p>
-        </li>
-        <li class="card">
-          <h3>Arquitetura que se testa</h3>
-          <p>Regras de arquitetura viram fitness functions no pipeline. O desvio aparece no build, antes de virar dívida.</p>
-        </li>
-        <li class="card">
-          <h3>Determinístico onde precisa</h3>
-          <p>IA generativa entra acoplada a guardrails determinísticos, seeds reproduzíveis e simulação estatística. O resultado pode ser repetido e auditado.</p>
-        </li>
-        <li class="card">
-          <h3>Humano no comando</h3>
-          <p>Times agênticos aceleram a entrega. Pessoas definem a direção, aprovam e respondem pelo resultado.</p>
-        </li>
-      </ul>
-    </section>
-
-    <section class="section wrap" id="trajetoria" aria-labelledby="trajetoria-titulo">
-      <div class="section-head">
-        <h2 id="trajetoria-titulo">Trajetória</h2>
-        <p class="lede">Mais de duas décadas entre saúde, setor público e setor financeiro. Sempre perto do código e cada vez mais perto das pessoas.</p>
-      </div>
-      <ol class="timeline">
-        <li>
-          <p class="period">2025 a hoje</p>
-          <div>
-            <h3>Bradesco</h3>
-            <p class="role">Chapter Leader e especialista em engenharia de software</p>
-            <p>Liderança técnica de engenheiros, arquitetura de microsserviços e APIs, cultura SRE e governança de arquitetura automatizada.</p>
-          </div>
-        </li>
-        <li>
-          <p class="period">2021 a 2025</p>
-          <div>
-            <h3>Itaú Unibanco</h3>
-            <p class="role">Engenheiro de software sênior</p>
-            <p>Engenharia de microsserviços e APIs em ambiente de alta criticidade, com arquitetura hexagonal, Java e AWS.</p>
-          </div>
-        </li>
-        <li>
-          <p class="period">2021</p>
-          <div>
-            <h3>Cast group</h3>
-            <p class="role">Engenheiro fullstack sênior</p>
-            <p>Sistemas corporativos do setor financeiro com Java, Angular, DDD e BDD.</p>
-          </div>
-        </li>
-        <li>
-          <p class="period">2020 a 2021</p>
-          <div>
-            <h3>Colaborador.tech</h3>
-            <p class="role">Sócio fundador</p>
-            <p>Idealização e gestão de projetos com entregas ágeis de baixo custo e alto impacto.</p>
-          </div>
-        </li>
-        <li>
-          <p class="period">2016 a 2021</p>
-          <div>
-            <h3>DSSistemas</h3>
-            <p class="role">Líder técnico e gestor de tecnologia</p>
-            <p>Modernização de um ERP monolítico para a nuvem AWS com APIs REST e novos portais. Gestão de times presenciais, híbridos e remotos, carreira, custos e parcerias.</p>
-          </div>
-        </li>
-        <li>
-          <p class="period">2008 a 2015</p>
-          <div>
-            <h3>Data Solution</h3>
-            <p class="role">Do suporte a engenheiro de software sênior</p>
-            <p>Pesquisa e desenvolvimento de ERPs para saúde e segurança privada, incluindo tecnologia própria e pioneira de biometria facial.</p>
-          </div>
-        </li>
-      </ol>
-      <aside class="note" aria-labelledby="inpi-titulo">
-        <h3 id="inpi-titulo">Softwares registrados no INPI</h3>
-        <p>Sou coautor de dois softwares registrados no Instituto Nacional da Propriedade Industrial em 2012. Ambos nasceram do mesmo núcleo de ERP, construído com JSF, RichFaces, Hibernate e Spring.</p>
-        <ul class="list">
-          <li>
-            <span>DS Odonto · BR 12402-1</span>
-            <span>Gestão de operadoras de planos odontológicos</span>
-          </li>
-          <li>
-            <span>DS Service · BR 12404-5</span>
-            <span>Gestão de empresas prestadoras de serviço</span>
-          </li>
-        </ul>
-      </aside>
-    </section>
-
-    <section class="section wrap" id="projetos" aria-labelledby="projetos-titulo">
-      <div class="section-head">
-        <h2 id="projetos-titulo">Pesquisa e produtos</h2>
-        <p class="lede">Em paralelo ao trabalho corporativo, mantenho uma frente própria de pesquisa e desenvolvimento. O que funciona em cenário real vira alavanca para os times que lidero.</p>
-      </div>
-      <article class="spotlight" aria-labelledby="sim-risk-titulo">
-        <div class="spotlight-body">
-          <h3 id="sim-risk-titulo">sim-risk-engine</h3>
-          <p class="tag">Em construção · código fechado</p>
-          <p class="spotlight-lead">Motor matemático que calcula, metro a metro, como um veículo deve percorrer uma pista. Trajetória, ápices, aceleração, frenagem e desníveis viram números que podem ser medidos, comparados e previstos.</p>
-          <p>Combina física de veículos com simulação probabilística para prever movimentos e medir o risco de cada decisão, sempre com intervalo de confiança e resultado reproduzível. Roda em Linux, Windows e container, com modos cliente e servidor e perfis de uso.</p>
-          <p>Curvatura assinada por metro, envelope de aderência quadrático, elipse de atrito, Monte Carlo em dois níveis com números aleatórios comuns e intervalos exatos de Clopper-Pearson. Agentes de IA consomem o motor por um servidor MCP.</p>
-          <h4>Onde se aplica</h4>
-          <ul class="uses">
-            <li>Projeto de pistas reais e virtuais, do traçado às zonas de frenagem</li>
-            <li>Desenvolvimento de jogos e simuladores com física consistente</li>
-            <li>Engenharia de automobilismo real e virtual, do treino de pilotos à estratégia de corrida</li>
-            <li>Negócios que dependem de movimento e risco, como logística, frotas e seguros</li>
-          </ul>
-        </div>
-        <div class="spotlight-aside">
-          <figure class="speed-map">
-            <img src="/assets/speed-interlagos.svg" alt="Mapa de Interlagos colorido pela velocidade que o motor calculou em cada metro da pista" width="526" height="800" loading="lazy">
-            <figcaption>
-              <span class="legend" aria-hidden="true"><span>lenta</span><span>rápida</span></span>
-              Interlagos com velocidade simulada metro a metro, de 84 a 327 km/h. Os pontos marcam os ápices.
-            </figcaption>
-          </figure>
-          <dl class="facts">
-            <div>
-              <dt>para simular 10 mil voltas em Interlagos</dt>
-              <dd>143 ms</dd>
-            </div>
-            <div>
-              <dt>circuitos reais modelados metro a metro</dt>
-              <dd>28</dd>
-            </div>
-            <div>
-              <dt>equações catalogadas com hipóteses explícitas</dt>
-              <dd>9</dd>
-            </div>
-            <div>
-              <dt>ambientes de execução, Linux, Windows e container</dt>
-              <dd>3</dd>
-            </div>
-          </dl>
-        </div>
-        <details class="results">
-          <summary>Ver resultados reais do motor</summary>
-          <div class="results-body">
-            <p class="results-note">Calculados pelo próprio motor com um carro de referência open wheel genérico e semente fixa 20261221. Mesma entrada, mesmo resultado.</p>
-            <div class="table-scroll">
-              <table>
-                <caption>Volta simulada por circuito</caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Circuito</th>
-                    <th scope="col">Extensão</th>
-                    <th scope="col">Volta</th>
-                    <th scope="col">Velocidade máxima</th>
-                    <th scope="col">Zonas de frenagem</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">Interlagos</th>
-                    <td>4.294 m</td>
-                    <td>71,16 s</td>
-                    <td>327 km/h</td>
-                    <td>7</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Monza</th>
-                    <td>5.798 m</td>
-                    <td>80,82 s</td>
-                    <td>330 km/h</td>
-                    <td>8</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Mônaco</th>
-                    <td>3.337 m</td>
-                    <td>73,01 s</td>
-                    <td>303 km/h</td>
-                    <td>15</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Spa</th>
-                    <td>7.007 m</td>
-                    <td>105,02 s</td>
-                    <td>333 km/h</td>
-                    <td>11</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Suzuka</th>
-                    <td>5.809 m</td>
-                    <td>89,96 s</td>
-                    <td>328 km/h</td>
-                    <td>13</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <h4>Velocidade no ápice em Interlagos</h4>
-            <ul class="bars">
-              <li style="--v: 105"><span>S do Senna</span><span>105 km/h</span></li>
-              <li style="--v: 154"><span>S do Senna, saída</span><span>154 km/h</span></li>
-              <li style="--v: 234"><span>Curva do Sol</span><span>234 km/h</span></li>
-              <li style="--v: 161"><span>Descida do Lago</span><span>161 km/h</span></li>
-              <li style="--v: 224"><span>Ferradura</span><span>224 km/h</span></li>
-              <li style="--v: 87"><span>Laranjinha</span><span>87 km/h</span></li>
-              <li style="--v: 102"><span>Pinheirinho</span><span>102 km/h</span></li>
-              <li style="--v: 84"><span>Bico de Pato</span><span>84 km/h</span></li>
-              <li style="--v: 228"><span>Mergulho</span><span>228 km/h</span></li>
-              <li style="--v: 118"><span>Junção</span><span>118 km/h</span></li>
-              <li style="--v: 287"><span>Subida dos Boxes</span><span>287 km/h</span></li>
-            </ul>
-            <h4>Frenagem e risco em Interlagos</h4>
-            <dl class="facts">
-              <div>
-                <dt>maior frenagem da volta, de 327 para 105 km/h no S do Senna</dt>
-                <dd>146 m</dd>
-              </div>
-              <div>
-                <dt>da distância da volta percorrida em frenagem</dt>
-                <dd>15,4%</dd>
-              </div>
-              <div>
-                <dt>de frenagem tardia no S do Senna em 10 mil voltas, intervalo de 95% entre 0,19% e 0,40%</dt>
-                <dd>0,28%</dd>
-              </div>
-              <div>
-                <dt>de frenagem somados em uma volta</dt>
-                <dd>651 m</dd>
-              </div>
-            </dl>
-          </div>
-        </details>
-      </article>
-      <ul class="grid grid--wide">
-        <li class="card">
-          <img class="card-media" src="/assets/projects/kalmetra.jpg" alt="Página inicial do Kalmetra" width="1280" height="800" loading="lazy">
-          <h3>Kalmetra</h3>
-          <p class="tag">Telemetria aberta</p>
-          <p>Plataforma aberta de engenharia de telemetria para F1 25, com API REST, SDKs em Python e TypeScript e replay determinístico. Um modelo canônico reduz a integração de N vezes M para N mais M adaptadores.</p>
-          <p class="card-link"><a href="https://norisilva.github.io/kalmetra/">Conhecer o Kalmetra</a></p>
-        </li>
-        <li class="card">
-          <img class="card-media" src="/assets/projects/openapex.jpg" alt="Página inicial do OpenApex" width="1280" height="800" loading="lazy">
-          <h3>Ultimate Apex</h3>
-          <p class="tag">Engenheiro de corrida com IA</p>
-          <p>Telemetria em tempo real com engenheiro de corrida por voz, recursos de endurance e acessibilidade. O OpenApex é a edição comunitária e aberta.</p>
-          <p class="card-link"><a href="https://norisilva.github.io/open-apex-ai/">Conhecer o OpenApex</a></p>
-        </li>
-        <li class="card">
-          <img class="card-media" src="/assets/projects/vic.jpg" alt="Página inicial do Vic Squad Builder" width="1280" height="800" loading="lazy">
-          <h3>Vic Squad Builder</h3>
-          <p class="tag">Fábrica de times agênticos</p>
-          <p>Projeta, monta e governa times agênticos de engenharia com humano no circuito. Reúne VicFramework, VicEngine e VicPilot.</p>
-          <p class="card-link"><a href="https://norisilva.github.io/platform-vic-squad-builder/">Conhecer o Vic Squad Builder</a></p>
-        </li>
-        <li class="card">
-          <img class="card-media" src="/assets/projects/squad.jpg" alt="Página inicial do squad-engine" width="1280" height="800" loading="lazy">
-          <h3>squad-engine</h3>
-          <p class="tag">Motor de times agênticos</p>
-          <p>Motor agnóstico de domínio que leva times agênticos de engenharia para assistentes de código via chat.</p>
-          <p class="card-link"><a href="https://norisilva.github.io/squad-engine/">Conhecer o squad-engine</a></p>
-        </li>
-      </ul>
-      <h3 class="subhead">Também em código aberto</h3>
-      <ul class="list">
-        <li>
-          <a href="https://github.com/norisilva/kyberloop">Kyberloop</a>
-          <span>Framework para times agênticos com disciplina de engenharia e humano no leme.</span>
-        </li>
-        <li>
-          <a href="https://github.com/norisilva/tychoscope">Tychoscope</a>
-          <span>Varredura noturna de arquitetura e segurança em repositórios Python.</span>
-        </li>
-        <li>
-          <a href="https://norisilva.github.io/open-agnostic-data-platform/">Open Agnostic Data Platform</a>
-          <span>Plataforma de dados de referência independente de provedor de nuvem.</span>
-        </li>
-        <li>
-          <a href="https://github.com/norisilva/demo-arquitetura-evolutiva">Arquitetura evolutiva na prática</a>
-          <span>Fitness functions com ArchUnit e contratos de API verificados no build.</span>
-        </li>
-        <li>
-          <a href="https://github.com/norisilva/community-care-pulse-hub">CarePulse Hub</a>
-          <span>Relatórios de status padronizados com motor próprio de IA.</span>
-        </li>
-      </ul>
-      <a class="more" href="https://github.com/norisilva?tab=repositories">Ver todos os repositórios</a>
-    </section>
-
-    <section class="section wrap" id="acessibilidade" aria-labelledby="acessibilidade-titulo">
-      <div class="section-head">
-        <h2 id="acessibilidade-titulo">Acessibilidade como compromisso</h2>
-        <p class="lede">Construo ferramentas para que mais pessoas joguem e compitam em igualdade.</p>
-      </div>
-      <ul class="grid grid--wide">
-        <li class="card">
-          <h3>Kalmetra Care</h3>
-          <p class="tag">Saúde gamer</p>
-          <p>API independente de jogo para saúde gamer e acessibilidade, pronta para ser consumida por várias ferramentas.</p>
-        </li>
-        <li class="card">
-          <h3>Ultimate Apex e OpenApex</h3>
-          <p class="tag">Alertas acessíveis</p>
-          <p>Alertas consistentes em texto, sinal visual e som, com suporte a baixa visão e acessibilidade motora.</p>
-        </li>
-      </ul>
-      <blockquote class="quote">
-        <p>Código limpo e arquitetura desacoplada só cumprem o papel quando entregam valor humano real.</p>
-      </blockquote>
-    </section>
-
-    <section class="section wrap" id="comunidade" aria-labelledby="comunidade-titulo">
-      <div class="section-head">
-        <h2 id="comunidade-titulo">Comunidade desde 2003</h2>
-        <p class="lede">Estou em tecnologia desde os 13 anos. Comecei como webmaster e voluntário em software livre e em comunidades que ensinavam web para quem estava começando. Ensinar continua sendo parte do trabalho.</p>
-      </div>
-      <article class="card">
-        <h3>Mentor voluntário</h3>
-        <p class="tag">2022 a 2026</p>
-        <p>Mentoria gratuita para iniciantes e profissionais em transição de carreira, de nuvem e Java com Spring Boot até arquitetura de software e postura no ambiente corporativo. Inclui a migração de programadores mainframe para Java distribuído.</p>
-        <p class="card-link"><a href="https://github.com/norisilva/community-mainframe-to-spring-migration">Ver o material da migração</a></p>
-      </article>
-      <h3 class="subhead">Onde tudo começou</h3>
-      <ul class="list">
-        <li>
-          <span>2008 a 2010</span>
-          <span>Editor voluntário do DMOZ, o Open Directory Project.</span>
-        </li>
-        <li>
-          <span>2004 a 2009</span>
-          <span>Colunista e moderador no ScriptBrasil, por anos o maior repositório de scripts da América Latina.</span>
-        </li>
-        <li>
-          <span>2004 a 2007</span>
-          <span>Cofundador do Okmasters.com.br, canal oficial de tecnologia do portal Inteligweb.</span>
-        </li>
-        <li>
-          <span>2003 a 2006</span>
-          <span>Fundador do MrDesigners.com, comunidade que formou novos talentos em web.</span>
-        </li>
-      </ul>
-    </section>
-
-    <section class="section wrap" id="stack" aria-labelledby="stack-titulo">
-      <div class="section-head">
-        <h2 id="stack-titulo">Conteúdo e stack</h2>
-        <p class="lede">Compartilho o que aprendo em palestras, artigos e vídeos. A tecnologia é escolhida pelo problema, nunca pela moda.</p>
-      </div>
-      <div class="split">
-        <ul class="list">
-          <li>
-            <span>Arquitetura como Código</span>
-            <span>Palestra para engenheiros seniores sobre arquitetura evolutiva, fitness functions e guardrails contra o desvio acelerado por IA.</span>
-          </li>
-          <li>
-            <a href="https://github.com/norisilva/community-talk-java-streams-clean-code">Java Streams e Clean Code</a>
-            <span>Palestra sobre código Java conciso e legível.</span>
-          </li>
-          <li>
-            <a href="https://medium.com/@eng.nori.silva">Artigos no Medium</a>
-            <span>Domain Driven Design, arquitetura evolutiva e engenharia moderna.</span>
-          </li>
-          <li>
-            <a href="https://www.youtube.com/@eng.norisilva">Canal no YouTube</a>
-            <span>Conteúdo técnico em vídeo.</span>
-          </li>
-        </ul>
-        <dl class="stack">
-          <div>
-            <dt>Linguagens</dt>
-            <dd>Java, Go, Python, C#, TypeScript e Lua</dd>
-          </div>
-          <div>
-            <dt>Arquitetura</dt>
-            <dd>Hexagonal, DDD, microsserviços, eventos, API first e arquitetura evolutiva</dd>
-          </div>
-          <div>
-            <dt>Dados e IA</dt>
-            <dd>Kafka, Redis, MongoDB, SQL Server, DuckDB, Parquet, NumPy, SciPy e Agno</dd>
-          </div>
-          <div>
-            <dt>Nuvem e qualidade</dt>
-            <dd>AWS, Azure, Spring Boot, Quarkus, ArchUnit, TDD, BDD, SRE e DevSecOps</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <section class="section wrap" id="contato" aria-labelledby="contato-titulo">
-      <div class="contact">
-        <h2 id="contato-titulo">Vamos conversar</h2>
-        <p>Se o seu desafio envolve liderança técnica, arquitetura em escala, formação de times ou IA aplicada à engenharia, eu quero ouvir.</p>
-        <div class="actions">
-          <a class="button button--primary" href="https://www.linkedin.com/in/norisilva/">Conversar no LinkedIn</a>
-          <a class="button" href="mailto:norivan.oliveira@gmail.com">Enviar e-mail</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>Signatário do <a href="https://manifesto.softwarecraftsmanship.org/" lang="en">Manifesto for Software Craftsmanship</a></p>
-      <ul>
+    </div>
+  </div>
+</article>
+  <article class="card tally tally--research">
+  <header class="tally-head">
+  <h3><span class="tally-value">24+</span> <span>projetos próprios de pesquisa e desenvolvimento</span></h3>
+  <p>15+ softwares, 9+ protótipos e estudos de arquitetura</p>
+</header>
+  <div class="column">
+  <h4>Linguagem</h4>
+  <ul>
+    <li><strong>10+</strong> <span>Python</span></li>
+<li><strong>9+</strong> <span>Java</span></li>
+<li><strong>1+</strong> <span>Lua</span></li>
+<li><strong>4+</strong> <span>outras</span></li>
+  </ul>
+</div>
+  <div class="column">
+  <h4>Nuvem</h4>
+  <ul>
+    <li>AWS</li>
+<li>Azure</li>
+  </ul>
+</div>
+  <div class="column column--wide">
+  <h4>Banco de dados</h4>
+  <ul>
+    <li>Redis</li>
+<li>PostgreSQL</li>
+<li>MongoDB</li>
+<li>SQL Server</li>
+<li>Cosmos DB</li>
+<li>DynamoDB</li>
+<li>SQLite</li>
+<li>DuckDB</li>
+  </ul>
+</div>
+  <div class="column">
+  <h4>Mensageria</h4>
+  <ul>
+    <li>Kafka</li>
+<li>SQS e SNS</li>
+<li>Redis Pub/Sub</li>
+<li>RabbitMQ</li>
+  </ul>
+</div>
+  <div class="strips">
+    <div class="strip strip--blue">
+      <h4><span class="strip-value">2+</span> <span>motores de P&amp;D</span></h4>
+      <div class="engine">
+  <svg class="drawing drawing--small" viewBox="0 0 112 76" aria-hidden="true"><path class="tail" d="M78 65C88 68 98 68 110 68H78Z"/>
+<g class="luminous luminous--blue"><path d="M2 68C28 68 32 12 48 12S66 60 78 65"/></g>
+<g class="luminous luminous--gold"><path d="M78 65C88 68 98 68 110 68"/></g>
+<path class="limit" d="M78 14V72"/></svg>
+  <div>
+    <h5>Simulação de risco</h5>
+    <p>Física e probabilidade</p>
+  </div>
+</div>
+      <div class="engine">
+  <svg class="drawing drawing--small" viewBox="0 0 112 76" aria-hidden="true"><g class="luminous luminous--blue"><path d="M2 62C18 62 26 40 46 40"/></g>
+<g class="luminous luminous--gold"><path d="M56 40C74 40 84 24 104 20"/></g>
+<path class="guess" d="M56 38C68 30 78 10 92 4M56 42C74 46 84 50 100 50M55 44C66 54 74 66 88 70"/>
+<circle class="spot" cx="51" cy="40" r="5"/>
+<circle class="spot spot--warm" cx="106" cy="19" r="4.5"/></svg>
+  <div>
+    <h5>Predição de movimentos</h5>
+    <p>Feito em parceria</p>
+  </div>
+</div>
+    </div>
+  </div>
+</article>
+  <details class="card earlier">
+  <summary>
+    <h3>E antes disso</h3>
+    <span><span class="when-closed">Criador de sites open source em 2004, nuvem própria, CI/CD construído do zero e projetos em PHP e ASP.</span> <span class="when-open">Projetos corporativos e open source, fora dos números acima.</span></span>
+    <span class="button"><span class="when-closed">Abrir essa época</span> <span class="when-open">Fechar</span> <svg class="glyph chevron" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4l5 5 5-5"/></svg></span>
+  </summary>
+  <div class="earlier-body">
+    <div class="highlight"><article class="strip">
+  <svg class="drawing drawing--small" viewBox="14 0 84 80" aria-hidden="true"><g class="luminous luminous--gold"><path d="M34 30a16 16 0 0 1 30-9 13 13 0 0 1 19 11 10 10 0 0 1-3 19H33a11 11 0 0 1 1-21Z"/></g>
+<g class="luminous luminous--blue"><path d="M26 72H86M56 51V72"/></g>
+<circle class="spot spot--cool" cx="26" cy="72" r="4"/>
+<circle class="spot spot--cool" cx="56" cy="72" r="4"/>
+<circle class="spot spot--cool" cx="86" cy="72" r="4"/></svg>
+  <div>
+    <h4>Nuvem própria e CI/CD, do zero</h4>
+    <p>Em servidores dedicados, na Data Solution e na DSSistemas.</p>
+  </div>
+  <ul class="parts">
+  <li>Máquinas virtuais</li>
+<li>Balanceamento</li>
+<li>Pipelines próprios</li>
+<li>Backup e redundância</li>
+<li>Firewall</li>
+<li>Jenkins e GitHub</li>
+</ul>
+</article></div>
+    <div class="pair">
+      <article class="strip">
+  <svg class="drawing drawing--small" viewBox="0 0 112 76" aria-hidden="true"><g class="luminous luminous--blue"><rect x="6" y="6" width="80" height="60" rx="7"/><path d="M6 20H86M16 34H40M16 46H34"/></g>
+<g class="luminous luminous--gold"><rect x="58" y="34" width="42" height="28" rx="5"/></g>
+<circle class="spot spot--cool" cx="15" cy="13" r="2"/>
+<circle class="spot spot--cool" cx="23" cy="13" r="2"/>
+<path class="spot" d="M92 52l5 18 4-7 8-2Z"/></svg>
+  <div>
+    <h4>Site Express, 2004 a 2008</h4>
+    <p>Criador de sites open source de autoria própria, no conceito que o Wix popularizou.</p>
+  </div>
+</article>
+      <article class="strip">
+  <svg class="drawing drawing--small" viewBox="0 0 112 76" aria-hidden="true"><g class="luminous luminous--blue"><path d="M34 14V8H104V54H96M24 24V18H94V64H86"/></g>
+<g class="luminous luminous--gold"><rect x="8" y="28" width="72" height="44" rx="6"/><path d="M8 40H80M18 50H44M18 60H36"/><rect class="line--pale" x="54" y="48" width="17" height="15" rx="3"/></g></svg>
+  <div>
+    <h4>CMS autoral</h4>
+    <p>Da ideia à implementação, com 10+ sites de clientes.</p>
+  </div>
+</article>
+    </div>
+    <article class="strip">
+  <div>
+    <h4>ERPs com 5+ milhões de linhas de código</h4>
+    <p>Para saúde e segurança privada, com biometria facial, do monólito à nuvem.</p>
+  </div>
+  <ul class="seals">
+  <li><svg class="drawing seal" viewBox="-42 -42 84 84" aria-hidden="true"><path class="seal-rays" d="M34 0L40 0M33.5 5.9L39.4 6.9M31.9 11.6L37.6 13.7M29.4 17L34.6 20M26 21.9L30.6 25.7M21.9 26L25.7 30.6M17 29.4L20 34.6M11.6 31.9L13.7 37.6M5.9 33.5L6.9 39.4M0 34L0 40M-5.9 33.5L-6.9 39.4M-11.6 31.9L-13.7 37.6M-17 29.4L-20 34.6M-21.9 26L-25.7 30.6M-26 21.9L-30.6 25.7M-29.4 17L-34.6 20M-31.9 11.6L-37.6 13.7M-33.5 5.9L-39.4 6.9M-34 0L-40 0M-33.5 -5.9L-39.4 -6.9M-31.9 -11.6L-37.6 -13.7M-29.4 -17L-34.6 -20M-26 -21.9L-30.6 -25.7M-21.9 -26L-25.7 -30.6M-17 -29.4L-20 -34.6M-11.6 -31.9L-13.7 -37.6M-5.9 -33.5L-6.9 -39.4M0 -34L0 -40M5.9 -33.5L6.9 -39.4M11.6 -31.9L13.7 -37.6M17 -29.4L20 -34.6M21.9 -26L25.7 -30.6M26 -21.9L30.6 -25.7M29.4 -17L34.6 -20M31.9 -11.6L37.6 -13.7M33.5 -5.9L39.4 -6.9"/><circle class="seal-face" r="30"/><path class="seal-check" d="M-12 1l8 8 16-17"/></svg> <p><strong>DS Odonto</strong> <span>Registro no INPI</span> <span>BR 12402-1</span></p></li>
+<li><svg class="drawing seal" viewBox="-42 -42 84 84" aria-hidden="true"><path class="seal-rays" d="M34 0L40 0M33.5 5.9L39.4 6.9M31.9 11.6L37.6 13.7M29.4 17L34.6 20M26 21.9L30.6 25.7M21.9 26L25.7 30.6M17 29.4L20 34.6M11.6 31.9L13.7 37.6M5.9 33.5L6.9 39.4M0 34L0 40M-5.9 33.5L-6.9 39.4M-11.6 31.9L-13.7 37.6M-17 29.4L-20 34.6M-21.9 26L-25.7 30.6M-26 21.9L-30.6 25.7M-29.4 17L-34.6 20M-31.9 11.6L-37.6 13.7M-33.5 5.9L-39.4 6.9M-34 0L-40 0M-33.5 -5.9L-39.4 -6.9M-31.9 -11.6L-37.6 -13.7M-29.4 -17L-34.6 -20M-26 -21.9L-30.6 -25.7M-21.9 -26L-25.7 -30.6M-17 -29.4L-20 -34.6M-11.6 -31.9L-13.7 -37.6M-5.9 -33.5L-6.9 -39.4M0 -34L0 -40M5.9 -33.5L6.9 -39.4M11.6 -31.9L13.7 -37.6M17 -29.4L20 -34.6M21.9 -26L25.7 -30.6M26 -21.9L30.6 -25.7M29.4 -17L34.6 -20M31.9 -11.6L37.6 -13.7M33.5 -5.9L39.4 -6.9"/><circle class="seal-face" r="30"/><path class="seal-check" d="M-12 1l8 8 16-17"/></svg> <p><strong>DS Service</strong> <span>Registro no INPI</span> <span>BR 12404-5</span></p></li>
+</ul>
+</article>
+    <div class="era-groups">
+      <div class="era-group era-group--wide">
+  <h4>Sites e sistemas</h4>
+  <ul>
+    <li>PHP</li>
+<li>HTML5</li>
+<li>ASP</li>
+<li>CSS3</li>
+<li>MySQL</li>
+<li>Angular</li>
+<li>jQuery</li>
+<li>Vue.js</li>
+  </ul>
+</div>
+<div class="era-group">
+  <h4>Open source</h4>
+  <ul>
+    <li>Site Express</li>
+<li>Scripts publicados</li>
+  </ul>
+</div>
+<div class="era-group">
+  <h4>Java</h4>
+  <ul>
+    <li>Robôs de coleta de dados</li>
+<li>JSF e RichFaces</li>
+<li>Hibernate e Spring</li>
+  </ul>
+</div>
+<div class="era-group">
+  <h4>SQL Server</h4>
+  <ul>
+    <li>Procedures</li>
+<li>Functions</li>
+<li>Tuning</li>
+  </ul>
+</div>
+<div class="era-group">
+  <h4>Servidores</h4>
+  <ul>
+    <li>Debian</li>
+<li>SUSE</li>
+<li>FreeBSD</li>
+  </ul>
+</div>
+<div class="era-group">
+  <h4>Redes e firewall</h4>
+  <ul>
+    <li>iptables</li>
+<li>pfSense</li>
+<li>MikroTik</li>
+  </ul>
+</div>
+    </div>
+  </div>
+</details>
+  <i class="way way--tallies-end" data-way="curve" aria-hidden="true"></i>
+</div>
+  </div>
+</section>
+<section class="section method" id="metodo" data-alt="method" aria-labelledby="metodo-titulo">
+  <div class="wrap">
+    <header class="section-head">
+  <h2 id="metodo-titulo">Como eu trabalho</h2>
+</header>
+<ul class="bento">
+  <li class="card figure-card bento-wide">
+  <div class="figure"><svg class="drawing" viewBox="0 0 720 268" role="img" aria-label="Duas curvas de medição separadas por um critério: a linha de base à esquerda e a hipótese mantida à direita"><path class="strand strand--cool" d="M40 247.1L56 244.8L72 241L88 235.4L104 227.3L120 216.6L136 203.3L152 188.1L168 172.1L184 157L200 144.6L216 136.6L232 134.2L248 137.8L264 146.8L280 160L296 175.4L312 191.4L328 206.2L344 219L360 229.2L376 236.7L392 242L408 245.4L424 247.5L440 248.7M40 247.4L56 245.2L72 241.6L88 236.2L104 228.4L120 217.9L136 204.8L152 189.5L168 173.2L184 157.4L200 144L216 134.9L232 131.4L248 134L264 142.3L280 155.1L296 170.6L312 187L328 202.5L344 216.1L360 227L376 235.2L392 240.9L408 244.7L424 247.1L440 248.5L456 249.2M40 248.1L56 246.4L72 243.6L88 239.2L104 232.7L120 223.6L136 211.9L152 197.8L168 182.1L184 166.1L200 151.7L216 140.7L232 134.7L248 134.5L264 140.2L280 150.9L296 165.1L312 181L328 196.8L344 211L360 222.9L376 232.1L392 238.8L408 243.4L424 246.3L440 248L456 249"/>
+<path class="strand strand--cool" d="M40 245.3L56 241.9L72 236.6L88 229L104 218.8L120 206L136 191.1L152 175.1L168 159.7L184 146.6L200 137.7L216 134.2L232 136.7L248 144.7L264 157.2L280 172.3L296 188.3L312 203.5L328 216.8L344 227.4L360 235.5L376 241.1L392 244.8L408 247.2L424 248.5L440 249.3M40 247.5L56 245.5L72 242.1L88 237L104 229.6L120 219.7L136 207.3L152 192.8L168 177.4L184 162.5L200 149.9L216 141.3L232 137.9L248 140.4L264 148.2L280 160.3L296 175L312 190.5L328 205.2L344 218L360 228.3L376 236L392 241.4L408 245L424 247.3L440 248.6L456 249.3M40 246.6L56 243.9L72 239.6L88 233L104 223.8L120 211.5L136 196.4L152 179.2L168 161.2L184 144.3L200 130.5L216 121.9L232 119.6L248 124L264 134.5L280 149.5L296 167L312 185L328 201.6L344 215.8L360 227.1L376 235.4L392 241.2L408 245L424 247.3L440 248.6"/>
+<path class="strand strand--cool" d="M40 246.6L56 243.9L72 239.7L88 233.2L104 224.3L120 212.5L136 198L152 181.7L168 164.8L184 149.2L200 136.8L216 129.3L232 127.9L248 132.7L264 143.1L280 157.5L296 174.1L312 190.8L328 206.3L344 219.3L360 229.5L376 237.1L392 242.2L408 245.6L424 247.6L440 248.8M40 248L56 246.3L72 243.5L88 239.3L104 233.1L120 224.7L136 214.1L152 201.6L168 188.1L184 174.8L200 163.3L216 155.2L232 151.6L248 153L264 159.3L280 169.5L296 182.2L312 195.8L328 208.9L344 220.4L360 229.8L376 236.9L392 241.9L408 245.3L424 247.4L440 248.6L456 249.3M40 246.2L56 243.4L72 239L88 232.6L104 223.9L120 212.8L136 199.7L152 185.5L168 171.4L184 159.2L200 150.4L216 146.3L232 147.5L248 153.9L264 164.4L280 177.7L296 192L312 205.9L328 218.1L344 228.2L360 235.8L376 241.2L392 244.9L408 247.1L424 248.5L440 249.2"/>
+<path class="strand strand--cool" d="M40 246.9L56 244.5L72 240.6L88 234.8L104 226.7L120 216.1L136 203.2L152 188.7L168 173.7L184 159.9L200 149.1L216 142.7L232 141.6L248 146.2L264 155.6L280 168.5L296 183.3L312 198.1L328 211.7L344 223.2L360 232.2L376 238.8L392 243.3L408 246.2L424 247.9L440 248.9M40 247.8L56 246L72 243L88 238.5L104 232L120 223.3L136 212.5L152 199.9L168 186.6L184 173.7L200 162.9L216 155.7L232 153L248 155.4L264 162.4L280 173L296 185.8L312 199.1L328 211.8L344 222.7L360 231.6L376 238.1L392 242.8L408 245.8L424 247.7L440 248.8L456 249.4M40 247.4L56 245.2L72 241.6L88 236.2L104 228.4L120 217.9L136 204.8L152 189.5L168 173.2L184 157.6L200 144.4L216 135.4L232 132L248 134.7L264 143.1L280 155.9L296 171.4L312 187.7L328 203.1L344 216.5L360 227.3L376 235.4L392 241.1L408 244.8L424 247.2L440 248.5L456 249.3"/>
+<path class="strand strand--warm" d="M306.2 248.9L322.2 247.1L338.2 243.2L354.2 235.7L370.2 222.6L386.2 202L402.2 173.7L418.2 139.6L434.2 104.8L450.2 76.2L466.2 60.7L482.2 62.5L498.2 81L514.2 111.5L530.2 146.7L546.2 179.9L562.2 206.8L578.2 225.7L594.2 237.6L610.2 244.2L626.2 247.6M317.8 248.9L333.8 247.2L349.8 243.4L365.8 236.1L381.8 223.3L397.8 203.3L413.8 175.8L429.8 142.6L445.8 108.7L461.8 80.9L477.8 65.8L493.8 67.5L509.8 85.6L525.8 115.2L541.8 149.5L557.8 181.8L573.8 207.9L589.8 226.4L605.8 237.9L621.8 244.4L637.8 247.6M303.1 249L319.1 247.3L335.1 243.8L351.1 236.9L367.1 224.7L383.1 205.8L399.1 179.8L415.1 148.4L431.1 116.3L447.1 89.9L463.1 75.7L479.1 77.3L495.1 94.4L511.1 122.5L527.1 154.9L543.1 185.5L559.1 210.2L575.1 227.7L591.1 238.6L607.1 244.7L623.1 247.8"/>
+<path class="strand strand--warm" d="M301.2 249.2L317.2 247.9L333.2 245.2L349.2 239.8L365.2 230.3L381.2 215.6L397.2 195.3L413.2 170.8L429.2 145.8L445.2 125.3L461.2 114.2L477.2 115.5L493.2 128.8L509.2 150.6L525.2 175.9L541.2 199.7L557.2 219L573.2 232.6L589.2 241.1L605.2 245.9L621.2 248.3M315.8 248.8L331.8 247L347.8 242.9L363.8 235L379.8 221.2L395.8 199.7L411.8 170.1L427.8 134.4L443.8 97.8L459.8 67.8L475.8 51.6L491.8 53.5L507.8 72.9L523.8 104.9L539.8 141.8L555.8 176.6L571.8 204.7L587.8 224.6L603.8 237L619.8 244L635.8 247.5M302.5 249.1L318.5 247.8L334.5 244.9L350.5 239.3L366.5 229.4L382.5 214L398.5 192.8L414.5 167.3L430.5 141.1L446.5 119.6L462.5 108.1L478.5 109.4L494.5 123.3L510.5 146.1L526.5 172.6L542.5 197.5L558.5 217.6L574.5 231.8L590.5 240.7L606.5 245.7L622.5 248.2"/>
+<path class="strand strand--warm" d="M315.9 249.1L331.9 247.6L347.9 244.4L363.9 238.3L379.9 227.5L395.9 210.6L411.9 187.3L427.9 159.3L443.9 130.7L459.9 107.1L475.9 94.4L491.9 95.9L507.9 111.1L523.9 136.2L539.9 165.1L555.9 192.4L571.9 214.5L587.9 230.1L603.9 239.8L619.9 245.3L635.9 248M310.2 249L326.2 247.4L342.2 243.9L358.2 237.1L374.2 225.2L390.2 206.6L406.2 181L422.2 150.2L438.2 118.7L454.2 92.8L470.2 78.9L486.2 80.5L502.2 97.2L518.2 124.8L534.2 156.6L550.2 186.7L566.2 210.9L582.2 228.1L598.2 238.8L614.2 244.8L630.2 247.8M319 249.1L335 247.8L351 244.9L367 239.3L383 229.5L399 214.1L415 192.9L431 167.4L447 141.3L463 119.9L479 108.3L495 109.6L511 123.5L527 146.3L543 172.7L559 197.6L575 217.6L591 231.8L607 240.7L623 245.7L639 248.2"/>
+<path class="strand strand--warm" d="M319.1 248.9L335.1 247.1L351.1 243.3L367.1 235.8L383.1 222.8L399.1 202.4L415.1 174.4L431.1 140.6L447.1 106L463.1 77.6L479.1 62.3L495.1 64.1L511.1 82.5L527.1 112.7L543.1 147.6L559.1 180.5L575.1 207.1L591.1 225.9L607.1 237.7L623.1 244.3L639.1 247.6M305.1 249.2L321.1 247.9L337.1 245.2L353.1 239.9L369.1 230.6L385.1 216.1L401.1 196.1L417.1 172L433.1 147.4L449.1 127.2L465.1 116.3L481.1 117.5L497.1 130.6L513.1 152.2L529.1 177L545.1 200.5L561.1 219.5L577.1 232.9L593.1 241.2L609.1 245.9L625.1 248.3M295.9 248.9L311.9 247.1L327.9 243.2L343.9 235.7L359.9 222.6L375.9 202.1L391.9 173.8L407.9 139.8L423.9 104.9L439.9 76.3L455.9 60.9L471.9 62.7L487.9 81.2L503.9 111.6L519.9 146.8L535.9 180L551.9 206.8L567.9 225.8L583.9 237.6L599.9 244.3L615.9 247.6"/>
+<path class="strand strand--warm" d="M308.5 249L324.5 247.4L340.5 244L356.5 237.4L372.5 225.7L388.5 207.5L404.5 182.4L420.5 152.2L436.5 121.3L452.5 96L468.5 82.3L484.5 83.9L500.5 100.3L516.5 127.3L532.5 158.5L548.5 187.9L564.5 211.7L580.5 228.5L596.5 239L612.5 244.9L628.5 247.8M301.7 249L317.7 247.4L333.7 244.1L349.7 237.5L365.7 225.9L381.7 207.9L397.7 183.1L413.7 153.2L429.7 122.6L445.7 97.5L461.7 83.9L477.7 85.5L493.7 101.8L509.7 128.5L525.7 159.4L541.7 188.5L557.7 212.1L573.7 228.7L589.7 239.1L605.7 245L621.7 247.9M315.6 249.2L331.6 247.9L347.6 245.1L363.6 239.6L379.6 230L395.6 215L411.6 194.4L427.6 169.5L443.6 144.1L459.6 123.2L475.6 112L491.6 113.3L507.6 126.8L523.6 149L539.6 174.7L555.6 198.9L571.6 218.5L587.6 232.3L603.6 241L619.6 245.8L635.6 248.2"/>
+<path class="axis" d="M40 251H680"/>
+<path class="limit" d="M350 44V262"/>
+<g class="luminous luminous--gold"><path class="ray" d="M300 249.3L305 249.1L310 248.8L315 248.3L320 247.8L325 247L330 246.1L335 244.9L340 243.5L345 241.7L350 239.4L355 236.7L360 233.5L365 229.7L370 225.3L375 220.1L380 214.2L385 207.5L390 200L395 191.8L400 182.9L405 173.2L410 163L415 152.4L420 141.4L425 130.3L430 119.3L435 108.7L440 98.5L445 89.1L450 80.7L455 73.5L460 67.7L465 63.5L470 60.9L475 60L480 60.9L485 63.5L490 67.7L495 73.5L500 80.7L505 89.1L510 98.5L515 108.7L520 119.3L525 130.3L530 141.4L535 152.4L540 163L545 173.2L550 182.9L555 191.8L560 200L565 207.5L570 214.2L575 220.1L580 225.3L585 229.7L590 233.5L595 236.7L600 239.4L605 241.7L610 243.5L615 244.9L620 246.1L625 247L630 247.8L635 248.3L640 248.8L645 249.1L650 249.3L655 249.5L660 249.7"/></g></svg> <ul class="marks" aria-hidden="true">
+  <li style="--x: 32%">Linha de base</li>
+<li style="--x: 48.6%">Critério</li>
+<li style="--x: 66%">Hipótese mantida</li>
+</ul></div>
+  <h3>Hipótese antes de opinião</h3>
+  <p>Linha de base medida e critério claro para descartar a ideia.</p>
+</li>
+  <li class="card figure-card">
+  <div class="figure"><svg class="drawing" viewBox="0 0 500 268" role="img" aria-label="Núcleo cercado por camadas: cinco dependências chegam ao centro e uma é barrada na borda"><circle class="aura aura--cool" cx="250" cy="134" r="130"/>
+<circle class="aura aura--warm" cx="250" cy="134" r="52"/>
+<g class="luminous luminous--blue"><path class="line--faint" d="M362 134L306 231L194 231L138 134L194 37L306 37Z"/><path d="M324 134L287 198.1L213 198.1L176 134L213 69.9L287 69.9Z"/><path d="M392.9 193L286.4 155"/><circle class="dot" cx="392.9" cy="193" r="5.5"/>
+<path d="M250 252L250 176"/><circle class="dot" cx="250" cy="252" r="5.5"/>
+<path d="M107.1 193L213.6 155"/><circle class="dot" cx="107.1" cy="193" r="5.5"/>
+<path d="M107.1 75L213.6 113"/><circle class="dot" cx="107.1" cy="75" r="5.5"/>
+<path d="M250 16L250 92"/><circle class="dot" cx="250" cy="16" r="5.5"/></g>
+<g class="luminous luminous--gold"><path class="ray" d="M286 134L268 165.2L232 165.2L214 134L232 102.8L268 102.8Z"/></g>
+<g class="luminous luminous--bad"><path d="M392.9 75L347 94"/><circle class="dot" cx="392.9" cy="75" r="5.5"/><path class="line--strong" d="M338 85l18 18m0-18-18 18"/></g></svg> <ul class="legend">
+  <li class="legend-item legend-item--blue">Dependência permitida</li>
+<li class="legend-item legend-item--bad">Bloqueada no build</li>
+</ul></div>
+  <h3>Arquitetura que se testa</h3>
+  <p>O desvio aparece no build, antes de virar dívida.</p>
+  <i class="way way--card-top" data-way="curve" aria-hidden="true"></i>
+</li>
+  <li class="card figure-card">
+  <div class="figure"><div class="runs" role="group" aria-label="Duas execuções com a mesma semente desenham o mesmo sinal">
+  <p class="run"><span>Primeira execução</span> <code>9b7ce033</code></p>
+<svg class="drawing signal" viewBox="0 0 432 96" aria-hidden="true"><g class="luminous luminous--blue"><path d="M0 48L8 49.1L16 44.5L24 43.2L32 46.3L40 47.5L48 51.8L56 30.6L64 37.6L72 32.3L80 53.5L88 74.4L96 23.9L104 49.4L112 41.3L120 25.7L128 41.5L136 56.1L144 32.7L152 46.4L160 38L168 6.9L176 73.2L184 71L192 73.9L200 46L208 64.9L216 79.5L224 40.2L232 92.4L240 19.4L248 26.9L256 54.3L264 35.6L272 14.9L280 41.1L288 49.9L296 66.5L304 23.6L312 82.2L320 24.4L328 46.2L336 74L344 30.4L352 55.1L360 50.4L368 47.9L376 50.1L384 41.4L392 52.5L400 48.3L408 53L416 49.1L424 48.6L432 48"/></g></svg>
+  <p class="run"><span>Segunda execução</span> <code>9b7ce033</code></p>
+<svg class="drawing signal" viewBox="0 0 432 96" aria-hidden="true"><g class="luminous luminous--gold"><path d="M0 48L8 49.1L16 44.5L24 43.2L32 46.3L40 47.5L48 51.8L56 30.6L64 37.6L72 32.3L80 53.5L88 74.4L96 23.9L104 49.4L112 41.3L120 25.7L128 41.5L136 56.1L144 32.7L152 46.4L160 38L168 6.9L176 73.2L184 71L192 73.9L200 46L208 64.9L216 79.5L224 40.2L232 92.4L240 19.4L248 26.9L256 54.3L264 35.6L272 14.9L280 41.1L288 49.9L296 66.5L304 23.6L312 82.2L320 24.4L328 46.2L336 74L344 30.4L352 55.1L360 50.4L368 47.9L376 50.1L384 41.4L392 52.5L400 48.3L408 53L416 49.1L424 48.6L432 48"/></g></svg>
+</div></div>
+  <h3>Determinístico onde precisa</h3>
+  <p>Mesma entrada, mesma semente, mesmo resultado.</p>
+</li>
+  <li class="card figure-card bento-wide">
+  <div class="figure"><svg class="drawing" viewBox="0 0 720 260" role="img" aria-label="Quatro pontos de decisão humana ligados por muitas propostas de agentes"><path class="strand strand--cool" d="M90 130C150 132.9 210 132.9 270 130M90 130C150 137.5 210 137.5 270 130M90 130C150 157 210 157 270 130M90 130C150 152.5 210 152.5 270 130M90 130C150 217.7 210 217.7 270 130M90 130C150 139.5 210 139.5 270 130"/>
+<path class="strand strand--cool" d="M90 130C150 25 210 25 270 130M90 130C150 137.6 210 137.6 270 130M90 130C150 156.9 210 156.9 270 130M90 130C150 117.6 210 117.6 270 130M90 130C150 125 210 125 270 130M90 130C150 215.9 210 215.9 270 130"/>
+<path class="strand strand--cool" d="M90 130C150 110 210 110 270 130M90 130C150 172.6 210 172.6 270 130M270 130C330 175.4 390 175.4 450 130M270 130C330 45.2 390 45.2 450 130M270 130C330 49.6 390 49.6 450 130M270 130C330 74 390 74 450 130"/>
+<path class="strand strand--cool" d="M270 130C330 104 390 104 450 130M270 130C330 99.2 390 99.2 450 130M270 130C330 150.6 390 150.6 450 130M270 130C330 36.9 390 36.9 450 130M270 130C330 154.3 390 154.3 450 130M270 130C330 149.1 390 149.1 450 130"/>
+<path class="strand strand--cool" d="M270 130C330 109.6 390 109.6 450 130M270 130C330 216.1 390 216.1 450 130M270 130C330 206.3 390 206.3 450 130M270 130C330 197.2 390 197.2 450 130M450 130C510 84.4 580 84.4 640 130M450 130C510 160.8 580 160.8 640 130"/>
+<path class="strand strand--cool" d="M450 130C510 67.9 580 67.9 640 130M450 130C510 19.1 580 19.1 640 130M450 130C510 190.2 580 190.2 640 130M450 130C510 249.4 580 249.4 640 130M450 130C510 79.2 580 79.2 640 130M450 130C510 41.6 580 41.6 640 130"/>
+<path class="strand strand--cool" d="M450 130C510 190.9 580 190.9 640 130M450 130C510 91.8 580 91.8 640 130M450 130C510 143.4 580 143.4 640 130M450 130C510 149.2 580 149.2 640 130M450 130C510 216.4 580 216.4 640 130M450 130C510 40.8 580 40.8 640 130"/>
+<g class="luminous luminous--gold"><path class="ray" d="M90 130H640"/></g>
+<g class="drawn-node"><circle cx="90" cy="130" r="15"/><circle class="drawn-node-heart" cx="90" cy="130" r="8"/></g>
+<g class="drawn-node"><circle cx="270" cy="130" r="15"/><circle class="drawn-node-heart" cx="270" cy="130" r="8"/></g>
+<g class="drawn-node"><circle cx="450" cy="130" r="15"/><circle class="drawn-node-heart" cx="450" cy="130" r="8"/></g>
+<g class="drawn-node"><circle cx="640" cy="130" r="21"/><circle class="drawn-node-heart" cx="640" cy="130" r="12"/></g></svg> <ul class="marks" aria-hidden="true">
+  <li style="--x: 12.5%">Direção</li>
+<li style="--x: 37.5%">Revisão</li>
+<li style="--x: 62.5%">Revisão</li>
+<li style="--x: 88.9%">Resultado</li>
+</ul> <ul class="legend">
+  <li class="legend-item legend-item--gold">Pessoas decidem</li>
+<li class="legend-item legend-item--blue">Agentes propõem</li>
+</ul></div>
+  <h3>Humano e tecnologia</h3>
+  <p>Pessoas dão a direção, revisam e respondem pelo resultado.</p>
+  <i class="way way--card-bottom" data-way="start" aria-hidden="true"></i>
+</li>
+</ul>
+  </div>
+</section>
+<section class="section insight" id="observabilidade" data-alt="observability" aria-labelledby="observabilidade-titulo">
+  <div class="wrap">
+    <header class="section-head">
+  <h2 id="observabilidade-titulo">Observabilidade e IA</h2>
+</header>
+<ul class="duo">
+  <li class="card figure-card">
+  <div class="figure figure--signals">
+    <ul class="signal-names" aria-hidden="true">
+      <li>Métricas</li>
+<li>Traces</li>
+<li>Logs</li>
+    </ul>
+    <svg class="drawing" viewBox="0 0 440 268" role="img" aria-label="Um pico na métrica passa do limite e leva ao trace e ao log que explicam a causa"><path class="limit" d="M0 46H434"/>
+<rect class="bar bar--deep" x="0" y="126" width="410" height="10" rx="5"/>
+<rect class="bar bar--cool" x="22" y="144" width="170" height="10" rx="5"/>
+<rect class="bar bar--cool" x="198" y="162" width="196" height="10" rx="5"/>
+<rect class="bar bar--warm" x="244" y="180" width="130" height="10" rx="5"/>
+<rect class="bar bar--muted" x="0" y="220" width="16" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="43" y="220" width="26" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="86" y="220" width="36" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="129" y="220" width="21" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="172" y="220" width="31" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="215" y="220" width="16" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="258" y="220" width="26" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="301" y="220" width="36" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="344" y="220" width="21" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="387" y="220" width="31" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="13" y="237" width="21" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="56" y="237" width="31" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="99" y="237" width="16" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="142" y="237" width="26" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="185" y="237" width="36" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="228" y="237" width="21" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="357" y="237" width="26" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="400" y="237" width="34" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="26" y="254" width="26" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="69" y="254" width="36" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="112" y="254" width="21" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="155" y="254" width="31" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="198" y="254" width="16" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="241" y="254" width="26" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="284" y="254" width="36" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="327" y="254" width="21" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="370" y="254" width="31" height="7" rx="3.5"/>
+<rect class="bar bar--muted" x="413" y="254" width="16" height="7" rx="3.5"/>
+<rect class="bar bar--warm" x="286" y="236" width="64" height="8" rx="4"/>
+<g class="luminous luminous--blue"><path d="M0 85.4L4 84.8L8 84L12 83.2L16 82.5L20 82.1L24 81.9L28 82L32 82.4L36 82.9L40 83.5L44 84.1L48 84.5L52 84.7L56 84.6L60 84.1L64 83.2L68 82L72 80.5L76 78.9L80 77.2L84 75.7L88 74.4L92 73.5L96 73L100 72.9L104 73.2L108 73.8L112 74.7L116 75.7L120 76.7L124 77.6L128 78.3L132 78.7L136 78.8L140 78.7L144 78.4L148 77.9L152 77.4L156 77.1L160 77L164 77.1L168 77.6L172 78.5L176 79.6L180 81L184 82.6L188 84.1L192 85.5L196 86.6L200 87.4L204 87.8L208 87.7L212 87.3L216 86.4L220 85.3L224 84.1L228 82.9L232 81.7L236 80.8L240 80.2L244 79.9L248 79.8L252 80L256 80.3L260 80.6L264 80.6L268 80.1L272 78.7L276 76L280 71.3"/><path d="M336 69.4L340 74.6L344 78.1L348 80.1L352 81.2L356 81.7L360 81.7L364 81.4L368 81L372 80.6L376 80.4L380 80.4L384 80.6L388 81.2L392 82L396 83.1L400 84.2L404 85.4L408 86.4L412 87.2L416 87.6L420 87.6L424 87.2L428 86.3L432 85.2"/></g>
+<g class="luminous luminous--gold"><path d="M280 71.3L284 64.3L288 54.9L292 43.7L296 31.8L300 21L304 13.2L308 10.2L312 12.4L316 19.4L320 29.7L324 41.3L328 52.4L332 62L336 69.4"/><path class="line--faint" d="M308 18V256"/></g>
+<circle class="spot" cx="308" cy="18" r="5.5"/>
+<circle class="spot" cx="308" cy="185" r="5.5"/>
+<circle class="spot" cx="308" cy="240" r="5.5"/></svg>
+  </div>
+  <h3>Observabilidade</h3>
+  <p>Métricas, traces e logs no mesmo fio, do alerta até a causa.</p>
+  <ul class="tools-used">
+    <li><span class="logo logo--small"><img src="/assets/img/logos/dynatrace.svg" alt="" width="36" height="36" loading="lazy" decoding="async"></span> <span>Dynatrace</span></li>
+<li><span class="logo logo--small"><img src="/assets/img/logos/grafana.svg" alt="" width="36" height="36" loading="lazy" decoding="async"></span> <span>Grafana</span></li>
+<li><span class="logo logo--small"><img src="/assets/img/logos/prometheus.svg" alt="" width="36" height="36" loading="lazy" decoding="async"></span> <span>Prometheus</span></li>
+<li><span class="logo logo--small"><img src="/assets/img/logos/cloudwatch.svg" alt="" width="36" height="36" loading="lazy" decoding="async"></span> <span>CloudWatch</span></li>
+  </ul>
+</li>
+  <li class="card figure-card">
+  <div class="figure figure--ai">
+    <svg class="drawing" viewBox="0 0 536 224" role="img" aria-label="O modelo pergunta por meio do MCP, o motor calcula e devolve a resposta com a origem de cada número"><g class="luminous luminous--blue"><g class="line--thin"><ellipse cx="60" cy="70" rx="50" ry="19" transform="rotate(0 60 70)"/>
+<ellipse cx="60" cy="70" rx="43" ry="25" transform="rotate(20 60 70)"/>
+<ellipse cx="60" cy="70" rx="36" ry="31" transform="rotate(40 60 70)"/>
+<ellipse cx="60" cy="70" rx="50" ry="37" transform="rotate(60 60 70)"/>
+<ellipse cx="60" cy="70" rx="43" ry="19" transform="rotate(80 60 70)"/>
+<ellipse cx="60" cy="70" rx="36" ry="25" transform="rotate(100 60 70)"/>
+<ellipse cx="60" cy="70" rx="50" ry="31" transform="rotate(120 60 70)"/>
+<ellipse cx="60" cy="70" rx="43" ry="37" transform="rotate(140 60 70)"/>
+<ellipse cx="60" cy="70" rx="36" ry="19" transform="rotate(160 60 70)"/></g><path d="M120 70H222m-9-8 10 8-10 8M314 70H414m-9-8 10 8-10 8"/></g>
+<g class="luminous luminous--gold"><path d="M528 70L502 115L450 115L424 70L450 25L502 25Z"/><path class="line--pale" d="M508 70L492 97.7L460 97.7L444 70L460 42.3L492 42.3Z"/><path d="M476 158C476 214 426 214 376 214H160C110 214 60 214 60 158m-8 10 8-10 8 10"/></g>
+<circle class="spot" cx="60" cy="70" r="6"/>
+<circle class="spot spot--warm" cx="476" cy="70" r="9"/></svg>
+    <span class="logo"><img src="/assets/img/logos/mcp.svg" alt="" width="36" height="36" loading="lazy" decoding="async"></span>
+    <ul class="marks" aria-hidden="true">
+  <li style="--x: 11.2%">Modelo</li>
+<li style="--x: 50%">MCP</li>
+<li style="--x: 88.8%">Motor</li>
+</ul>
+    <ul class="legend">
+  <li class="legend-item legend-item--blue">Pergunta</li>
+<li class="legend-item legend-item--gold">Resposta com a origem de cada número</li>
+</ul>
+  </div>
+  <h3>Arquitetura de IA</h3>
+  <p>O modelo de linguagem conversa e o motor determinístico calcula. O MCP liga os dois, com contrato claro e resposta que pode ser conferida.</p>
+  <i class="way way--card-top" data-way="curve" aria-hidden="true"></i>
+  <i class="way way--card-bottom" data-way="curve" aria-hidden="true"></i>
+</li>
+</ul>
+  </div>
+</section>
+<section class="section agents" id="agentes" data-alt="agentic" aria-labelledby="agentes-titulo">
+  <div class="wrap">
+    <header class="section-head">
+  <h2 id="agentes-titulo">Times agênticos</h2>
+  <p class="lede">Pessoas e agentes de IA construindo software juntos, com disciplina de engenharia e responsabilidade clara.</p>
+</header>
+<div class="fusion">
+  <i class="node" data-way="curve" aria-hidden="true"></i>
+  <svg class="drawing fork" viewBox="0 0 900 580" aria-hidden="true"><defs><path id="fork-ray" d="M450 0C450 120 360 100 290 180M290 320C380 400 450 430 450 580M450 0C450 120 540 100 610 180M610 320C520 400 450 430 450 580"/></defs>
+<path class="strand strand--cool" d="M300 196.6C399.4 308.5 440.6 440 450 580M300 202.4C393 329.8 439.6 440 450 580M300 218.7C394.8 324 442.6 440 450 580M300 170.4C386 353.4 449.9 440 450 580M300 256.8C383.5 361.6 421.1 440 450 580M300 237.8C384.7 357.6 448.3 440 450 580M300 303.5C380.7 370.9 427.4 440 450 580M300 206.1C388 346.5 447 440 450 580M300 207.7C401.2 302.7 447.8 440 450 580M300 257C396.6 317.9 439.6 440 450 580M300 188.3C395 323.2 431.2 440 450 580M300 211.9C379.7 374.3 427.7 440 450 580M300 257.9C394.6 324.6 425.1 440 450 580M300 244.7C381.5 368.4 447.5 440 450 580M300 177.7C382.4 365.3 441.3 440 450 580M300 170.4C383.3 362.3 437.1 440 450 580M300 195.9C399.1 309.8 431.8 440 450 580M300 198.6C396.7 317.6 430.8 440 450 580M300 253.3C400.4 305.3 427.9 440 450 580M300 247.7C390.8 337.5 436.4 440 450 580M300 195.5C379.7 374.2 445.8 440 450 580M300 300.7C395.4 322.1 423.9 440 450 580"/>
+<path class="strand strand--cool" d="M600 207.6C517.8 366 475.8 440 450 580M600 222.9C509.1 337 463.3 440 450 580M600 299C503.6 318.5 463.5 440 450 580M600 194.1C506.4 327.9 476.7 440 450 580M600 305.6C510.1 340.5 461.6 440 450 580M600 172.8C499.1 303.5 462.8 440 450 580M600 253.8C508.5 335 467.2 440 450 580M600 198.6C502.5 315.1 479.9 440 450 580M600 258.2C501.3 310.9 469.8 440 450 580M600 226.8C508.5 334.9 470.3 440 450 580M600 289.2C512.4 348 477.2 440 450 580M600 235.6C516.2 360.5 475.8 440 450 580M600 202.7C499.8 306 466.8 440 450 580M600 267.1C504.9 323.1 475.2 440 450 580M600 289.7C520.6 375.2 462.9 440 450 580M600 200.7C511.1 343.5 469.5 440 450 580M600 190.5C510.9 343.1 456.7 440 450 580M600 213.9C515.2 357.5 455.5 440 450 580M600 250.5C504.4 321.4 478.9 440 450 580M600 278.7C500.1 306.9 467.3 440 450 580M600 165.1C512.1 347 467.7 440 450 580M600 221C519.6 372.1 463.1 440 450 580"/>
+<g class="beam-halo"><use href="#fork-ray" stroke-width="88" stroke-opacity="0.016"/>
+<use href="#fork-ray" stroke-width="70" stroke-opacity="0.022"/>
+<use href="#fork-ray" stroke-width="54" stroke-opacity="0.03"/>
+<use href="#fork-ray" stroke-width="40" stroke-opacity="0.042"/>
+<use href="#fork-ray" stroke-width="28" stroke-opacity="0.06"/>
+<use href="#fork-ray" stroke-width="19" stroke-opacity="0.085"/>
+<use href="#fork-ray" stroke-width="12" stroke-opacity="0.14"/>
+<use href="#fork-ray" stroke-width="8" stroke-opacity="0.24"/></g>
+<use class="beam-edge" href="#fork-ray"/>
+<use class="beam-core" href="#fork-ray"/></svg>
+  <article class="line line--left">
+  <figure class="screen"><img src="/assets/img/projects/vic-squad-builder-640.webp" srcset="/assets/img/projects/vic-squad-builder-640.webp 640w, /assets/img/projects/vic-squad-builder-1280.webp 1280w" sizes="(min-width: 70rem) 520px, calc(100vw - 4rem)" alt="Página do Vic Squad Builder com a proposta do produto" width="1280" height="800" loading="lazy" decoding="async"></figure>
+  <h3>Vic Squad Builder</h3>
+  <p>Projeta, monta e governa times agênticos, com revisão humana no fluxo.</p>
+  <div class="actions">
+    <a class="button" href="https://norisilva.github.io/platform-vic-squad-builder/">Visitar o site <svg class="glyph" viewBox="0 0 15 15" aria-hidden="true"><path d="M3 12 12 3M5 3h7v7"/></svg></a>
+    <a class="more" href="/projetos/vic-squad-builder/">Ver o projeto <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+<article class="line line--right">
+  <figure class="screen"><img src="/assets/img/projects/squad-engine-640.webp" srcset="/assets/img/projects/squad-engine-640.webp 640w, /assets/img/projects/squad-engine-1280.webp 1280w" sizes="(min-width: 70rem) 520px, calc(100vw - 4rem)" alt="Página do squad-engine com a proposta do projeto" width="1280" height="800" loading="lazy" decoding="async"></figure>
+  <h3>squad-engine</h3>
+  <p>Leva times agênticos para assistentes de código via chat, em qualquer domínio.</p>
+  <div class="actions">
+    <a class="button" href="https://norisilva.github.io/squad-engine/">Visitar o site <svg class="glyph" viewBox="0 0 15 15" aria-hidden="true"><path d="M3 12 12 3M5 3h7v7"/></svg></a>
+    <a class="more" href="/projetos/squad-engine/">Ver o projeto <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+  <i class="node node--large" data-way="start" aria-hidden="true"></i>
+</div>
+<article class="card kyberloop">
+  <h3>Kyberloop</h3>
+  <p>Onde as duas linhas se consolidam. Um framework para times agênticos com responsabilidade humana pelo resultado.</p>
+  <a class="more" href="https://github.com/norisilva/kyberloop">Ver no GitHub <svg class="glyph" viewBox="0 0 15 15" aria-hidden="true"><path d="M3 12 12 3M5 3h7v7"/></svg></a>
+  <i class="way way--card-bottom" data-way="curve" aria-hidden="true"></i>
+</article>
+  </div>
+</section>
+<section class="section community" id="comunidade" data-alt="community" aria-labelledby="comunidade-titulo">
+  <div class="wrap">
+    <i class="way way--community-turn" data-way="curve" aria-hidden="true"></i>
+<header class="section-head">
+  <h2 id="comunidade-titulo">Comunidade desde 2003</h2>
+  <p class="lede">Estou em tecnologia desde os 13 anos. Ensinar quem está começando sempre fez parte do trabalho.</p>
+</header>
+<ol>
+  <li class="comet" style="--from: 2003; --to: 2006">
+  <i class="comet-trail" aria-hidden="true"></i>
+  <p><strong>MrDesigners.com</strong> <span>Fundador, 2003 a 2006</span></p>
+</li>
+<li class="comet" style="--from: 2004; --to: 2007">
+  <i class="comet-trail" aria-hidden="true"></i>
+  <p><strong>Okmasters.com.br</strong> <span>Cofundador, 2004 a 2007</span></p>
+</li>
+<li class="comet" style="--from: 2004; --to: 2009">
+  <i class="comet-trail" aria-hidden="true"></i>
+  <p><strong>ScriptBrasil</strong> <span>Colunista e moderador, 2004 a 2009</span></p>
+</li>
+<li class="comet" style="--from: 2008; --to: 2010">
+  <i class="comet-trail" aria-hidden="true"></i>
+  <p><strong>DMOZ, o Open Directory Project</strong> <span>Editor voluntário, 2008 a 2010</span></p>
+</li>
+<li class="comet" style="--from: 2011; --to: 2013">
+  <i class="comet-trail" aria-hidden="true"></i>
+  <p><strong>Aulas profissionalizantes</strong> <span>PHP, Java, Web Design, 2011 a 2013</span></p>
+</li>
+<li class="comet comet--current" style="--from: 2022; --to: 2026">
+  <i class="comet-trail" aria-hidden="true"></i>
+  <i class="node" data-way="curve" aria-hidden="true"></i>
+  <p><strong><a href="https://github.com/norisilva/community-mainframe-to-spring-migration">Mentoria gratuita</a></strong> <span>Mentor voluntário, 2022 a 2026</span></p>
+</li>
+</ol>
+<div class="years" aria-hidden="true">
+  <span style="--from: 2003">2003</span>
+<span style="--from: 2008">2008</span>
+<span style="--from: 2013">2013</span>
+<span style="--from: 2018">2018</span>
+<span style="--from: 2023">2023</span>
+</div>
+  </div>
+</section>
+<section class="section accessibility" id="acessibilidade" data-alt="accessibility" aria-labelledby="acessibilidade-titulo">
+  <div class="wrap">
+    <header class="section-head">
+  <h2 id="acessibilidade-titulo">Acessibilidade como compromisso</h2>
+  <p class="lede">Construo ferramentas para que mais pessoas joguem e compitam em igualdade.</p>
+</header>
+<div class="trio-area">
+  <ul class="trio">
+    <li class="card figure-card">
+  <div class="figure"><svg class="drawing" viewBox="0 -10 364 132" aria-hidden="true"><g class="luminous luminous--gold"><path class="ray" d="M14 64H104l18-34 30 82 26-116 26 92 16-24H350"/></g></svg></div>
+  <h3>Kalmetra Care</h3>
+  <p>API de saúde gamer e acessibilidade, independente de jogo.</p>
+</li>
+<li class="card figure-card">
+  <div class="figure"><svg class="drawing" viewBox="0 -10 364 132" aria-hidden="true"><g class="luminous luminous--blue"><g class="line--strong"><rect x="20" y="22" width="88" height="68" rx="14"/><path d="M40 46H88M40 66H72"/><path d="M260 44H274L296 24V88L274 68H260Z"/><path d="M312 42q10 14 0 28M328 30q20 26 0 52"/></g></g>
+<g class="luminous luminous--gold"><path class="line--strong" d="M138 56C160 20 204 20 226 56C204 92 160 92 138 56Z"/><circle class="dot" cx="182" cy="56" r="13"/></g></svg></div>
+  <h3>Ultimate Apex</h3>
+  <p>O mesmo alerta em texto, sinal visual e som.</p>
+</li>
+<li class="card figure-card">
+  <div class="figure"><svg class="drawing" viewBox="0 -10 364 132" aria-hidden="true"><circle class="contrast-ring" cx="64" cy="56" r="40"/>
+<path class="spot" d="M64 16a40 40 0 010 80z"/>
+<rect class="key" x="140" y="24" width="84" height="64" rx="14"/>
+<g class="luminous luminous--gold"><rect class="line--strong" x="130" y="14" width="104" height="84" rx="21"/></g>
+<text x="182" y="64" text-anchor="middle" font-size="22">Tab</text>
+<text x="258" y="84" font-size="28">A</text>
+<text x="282" y="84" font-size="42">A</text>
+<text x="316" y="84" font-size="58">A</text></svg></div>
+  <h3>O mesmo critério aqui</h3>
+  <p>Contraste medido, teclado completo e texto em três escalas.</p>
+</li>
+  </ul>
+  <i class="way way--trio-in" data-way="curve" aria-hidden="true"></i>
+  <i class="way way--trio-out" data-way="start" aria-hidden="true"></i>
+</div>
+  </div>
+</section>
+<section class="section projects" id="projetos" data-alt="projects" aria-labelledby="projetos-titulo">
+  <div class="wrap">
+    <header class="section-head">
+  <h2 id="projetos-titulo">Pesquisa e produtos</h2>
+  <p class="lede">Uma frente própria de pesquisa. O que funciona em cenário real vira alavanca para os times que lidero. Aqui estão os projetos mais recentes.</p>
+</header>
+<div class="showcases">
+  <article class="showcase showcase--left">
+  <figure class="screen"><img src="/assets/img/projects/kalmetra-640.webp" srcset="/assets/img/projects/kalmetra-640.webp 640w, /assets/img/projects/kalmetra-1280.webp 1280w" sizes="(min-width: 70rem) 600px, calc(100vw - 4rem)" alt="Página do Kalmetra com o painel de telemetria" width="1280" height="800" loading="lazy" decoding="async"></figure>
+  <i class="node" data-way="curve" aria-hidden="true"></i>
+  <div class="showcase-copy">
+    <h3>Kalmetra</h3>
+    <p class="showcase-tag">Telemetria aberta</p>
+    <p>API REST, SDKs em Python e TypeScript e replay determinístico. Um modelo único reduz a integração de N vezes M para N mais M adaptadores.</p>
+    <div class="actions">
+      <a class="button" href="https://norisilva.github.io/kalmetra/">Visitar o site <svg class="glyph" viewBox="0 0 15 15" aria-hidden="true"><path d="M3 12 12 3M5 3h7v7"/></svg></a>
+      <a class="more" href="/projetos/kalmetra/">Ver o projeto <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</article>
+<article class="showcase showcase--right">
+  <figure class="screen"><img src="/assets/img/projects/ultimate-apex-640.webp" srcset="/assets/img/projects/ultimate-apex-640.webp 640w, /assets/img/projects/ultimate-apex-1280.webp 1280w" sizes="(min-width: 70rem) 600px, calc(100vw - 4rem)" alt="Página do OpenApex com a proposta do produto" width="1280" height="800" loading="lazy" decoding="async"></figure>
+  <i class="node" data-way="curve" aria-hidden="true"></i>
+  <div class="showcase-copy">
+    <h3>Ultimate Apex · OpenApex</h3>
+    <p class="showcase-tag">Assistente de corrida em duas edições</p>
+    <p>Telemetria, voz e acessibilidade para quem corre em simulador. Uma edição aberta para a comunidade e uma completa, com motor de decisão próprio.</p>
+    <div class="actions">
+      <a class="button" href="https://norisilva.github.io/open-apex-ai/">Visitar o OpenApex <svg class="glyph" viewBox="0 0 15 15" aria-hidden="true"><path d="M3 12 12 3M5 3h7v7"/></svg></a>
+      <a class="more" href="/projetos/ultimate-apex/">Ver o projeto <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</article>
+<article class="showcase showcase--left">
+  <figure class="screen"><img src="/assets/img/projects/dry-engine-640.webp" srcset="/assets/img/projects/dry-engine-640.webp 640w, /assets/img/projects/dry-engine-1280.webp 1280w" sizes="(min-width: 70rem) 600px, calc(100vw - 4rem)" alt="Console do motor com uma curva de Mônaco em detalhe e as freadas tardias simuladas" width="1280" height="800" loading="lazy" decoding="async"></figure>
+  <i class="node" data-way="curve" aria-hidden="true"></i>
+  <div class="showcase-copy">
+    <h3>DRY Engine</h3>
+    <p class="showcase-tag">Motor de decisão agnóstico, código fechado</p>
+    <p>Motor de decisão para tudo o que se move em uma rota. Os add-ons criam submotores especializados, cada um com infraestrutura e escala próprias.</p>
+    <div class="actions">
+      <span class="soon">Em breve</span>
+      <a class="more" href="/projetos/dry-engine/">Ver o projeto <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</article>
+</div>
+<h3 class="subhead">Também em código aberto</h3>
+<ul class="quartet">
+  <li class="card card--link">
+  <h4>Tychoscope</h4>
+  <p>Varredura de arquitetura e segurança em Python.</p>
+  <a class="more" href="https://github.com/norisilva/tychoscope" aria-label="Ver no GitHub: Tychoscope">Ver no GitHub <svg class="glyph" viewBox="0 0 15 15" aria-hidden="true"><path d="M3 12 12 3M5 3h7v7"/></svg></a>
+</li>
+<li class="card card--link">
+  <h4>Open Agnostic Data Platform</h4>
+  <p>Plataforma de dados independente de nuvem.</p>
+  <a class="more" href="https://norisilva.github.io/open-agnostic-data-platform/" aria-label="Visitar o site: Open Agnostic Data Platform">Visitar o site <svg class="glyph" viewBox="0 0 15 15" aria-hidden="true"><path d="M3 12 12 3M5 3h7v7"/></svg></a>
+</li>
+<li class="card card--link">
+  <h4>Arquitetura evolutiva na prática</h4>
+  <p>Fitness functions com ArchUnit no build.</p>
+  <a class="more" href="https://github.com/norisilva/demo-arquitetura-evolutiva" aria-label="Ver no GitHub: Arquitetura evolutiva na prática">Ver no GitHub <svg class="glyph" viewBox="0 0 15 15" aria-hidden="true"><path d="M3 12 12 3M5 3h7v7"/></svg></a>
+</li>
+<li class="card card--link">
+  <h4>CarePulse Hub</h4>
+  <p>Relatórios de status com motor próprio de IA.</p>
+  <a class="more" href="https://github.com/norisilva/community-care-pulse-hub" aria-label="Ver no GitHub: CarePulse Hub">Ver no GitHub <svg class="glyph" viewBox="0 0 15 15" aria-hidden="true"><path d="M3 12 12 3M5 3h7v7"/></svg></a>
+</li>
+</ul>
+<a class="more" href="https://github.com/norisilva?tab=repositories">Ver todos os repositórios <svg class="glyph" viewBox="0 0 15 15" aria-hidden="true"><path d="M3 12 12 3M5 3h7v7"/></svg></a>
+  </div>
+</section>
+<section class="section content" id="conteudo" data-alt="content" aria-labelledby="conteudo-titulo">
+  <div class="wrap">
+    <header class="section-head">
+  <h2 id="conteudo-titulo">Conteúdo e stack</h2>
+</header>
+<div class="split">
+  <div>
+    <h3>Palestras e conteúdo</h3>
+    <ul class="ledger">
+      <li>
+  <a href="https://github.com/norisilva/demo-arquitetura-evolutiva" data-find="Palestra">Arquitetura como Código</a>
+  <p>Fitness functions e guardrails para engenheiros seniores.</p>
+</li>
+<li>
+  <a href="https://github.com/norisilva/community-talk-java-streams-clean-code" data-find="Palestra">Java Streams e Clean Code</a>
+  <p>Código Java conciso e legível.</p>
+</li>
+<li>
+  <a href="https://medium.com/@eng.nori.silva" data-find="Conteúdo">Artigos no Medium</a>
+  <p>Domain Driven Design e arquitetura evolutiva.</p>
+</li>
+<li>
+  <a href="https://www.youtube.com/@eng.norisilva" data-find="Conteúdo">Canal no YouTube</a>
+  <p>Conteúdo técnico em vídeo.</p>
+</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Tecnologias</h3>
+    <dl class="ledger">
+      <div><dt>Linguagens</dt> <dd>Java 17, 21 e 25+, Python, Node.js, TypeScript, Go, C# e Lua</dd></div>
+<div><dt>Interfaces</dt> <dd>Angular, React e JavaScript sem framework</dd></div>
+<div><dt>Arquitetura</dt> <dd>Hexagonal, DDD, microsserviços, eventos e API first</dd></div>
+<div><dt>Dados e IA</dt> <dd>Kafka, Redis, MongoDB, SQL Server, DuckDB, Apache Iceberg, NumPy e Agno</dd></div>
+<div><dt>Nuvem e qualidade</dt> <dd>AWS, Azure, Quarkus, ArchUnit, TDD, BDD e SRE</dd></div>
+    </dl>
+  </div>
+</div>
+  </div>
+</section>
+<section class="section partnership" id="parceria" data-alt="partnership" aria-labelledby="parceria-titulo">
+  <canvas class="burst" data-burst="closing" aria-hidden="true"></canvas>
+  <i class="way way--rail" data-way="curve" aria-hidden="true"></i>
+  <i class="core" data-core data-way="curve" aria-hidden="true"></i>
+  <div class="wrap">
+    <h2 id="parceria-titulo">Pesquisa em parceria</h2>
+    <p class="lede">Projetos de pesquisa e desenvolvimento, código aberto e palestras.</p>
+    <div class="card invitation" data-whatsapp data-site-key="0x4AAAAAAHCw-8nYQuXFcneq" data-endpoint="https://parceria.norisilva.workers.dev">
+  <svg class="shield" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 4l15 6v11c0 10-6.5 17-15 21C14.5 38 8 31 8 21V10z"/><path d="M16 22l5 5 9-10"/></svg>
+  <div class="invitation-copy">
+    <h3>WhatsApp para parcerias</h3>
+    <p>Liberado após uma verificação contra robôs.</p>
+    <p role="status" data-status data-checking="Verificação em andamento. Se aparecer um desafio, conclua para continuar." data-failed="A verificação não respondeu. Tente de novo ou use o e-mail."></p>
+  </div>
+  <button class="button needs-js" type="button" data-action="show-whatsapp">Mostrar o WhatsApp</button>
+  <a class="button button--primary" data-conversation rel="nofollow noopener" href="mailto:norivan.oliveira@gmail.com" hidden>Abrir a conversa</a>
+  <noscript><a class="button" href="mailto:norivan.oliveira@gmail.com">E-mail <svg class="glyph" viewBox="0 0 15 15" aria-hidden="true"><path d="M3 12 12 3M5 3h7v7"/></svg></a></noscript>
+  <div class="challenge" data-challenge></div>
+</div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Links">
+      <ul class="footer-links">
         <li><a href="https://github.com/norisilva">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/norisilva/">LinkedIn</a></li>
         <li><a href="https://medium.com/@eng.nori.silva">Medium</a></li>
         <li><a href="https://www.youtube.com/@eng.norisilva">YouTube</a></li>
+        <li><a href="https://www.linkedin.com/in/norisilva/">LinkedIn</a></li>
         <li><a href="https://www.hackerrank.com/profile/engnorisilva">HackerRank</a></li>
+        <li><a href="mailto:norivan.oliveira@gmail.com">E-mail</a></li>
       </ul>
-    </div>
-  </footer>
+    </nav>
+    <p class="manifesto">Signatário do <a href="https://manifesto.softwarecraftsmanship.org/" lang="en">Manifesto for Software Craftsmanship</a></p>
+  </div>
+</footer>
+<div class="panel" id="ergonomia" popover role="dialog" aria-labelledby="ergonomia-titulo" data-prefs>
+  <h2 class="panel-title" id="ergonomia-titulo">Ergonomia</h2>
+  <fieldset class="choice">
+  <legend>Tema</legend>
+  <div class="segmented">
+    <label><input type="radio" name="theme" value="dark"> Escuro</label>
+<label><input type="radio" name="theme" value="light"> Claro</label>
+<label><input type="radio" name="theme" value="system"> Sistema</label>
+  </div>
+</fieldset>
+<fieldset class="choice">
+  <legend>Contraste</legend>
+  <div class="segmented">
+    <label><input type="radio" name="contrast" value="standard"> Padrão</label>
+<label><input type="radio" name="contrast" value="more"> Alto contraste (APCA)</label>
+  </div>
+</fieldset>
+<fieldset class="choice">
+  <legend>Movimento</legend>
+  <div class="segmented">
+    <label><input type="radio" name="motion" value="auto"> Automático (SO)</label>
+<label><input type="radio" name="motion" value="reduced"> Reduzido</label>
+  </div>
+</fieldset>
+<fieldset class="choice">
+  <legend>Escala do texto</legend>
+  <div class="segmented">
+    <label><input type="radio" name="scale" value="100"> 100%</label>
+<label><input type="radio" name="scale" value="112"> 112%</label>
+<label><input type="radio" name="scale" value="125"> 125%</label>
+  </div>
+</fieldset>
+</div>
+<dialog class="palette" id="paleta" aria-label="Paleta de comandos" data-palette>
+  <label class="visually-hidden" for="paleta-busca">Buscar seção, projeto, palestra ou ação</label>
+  <input class="palette-input" id="paleta-busca" type="text" role="combobox" aria-expanded="true" aria-controls="paleta-lista" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Buscar seção, projeto, palestra ou ação">
+  <ul class="palette-list" id="paleta-lista" role="listbox" tabindex="-1" aria-label="Resultados"></ul>
+  <p class="palette-empty" role="status" data-empty="Nada encontrado."></p>
+  <p class="palette-keys" aria-hidden="true">
+    <span><kbd>↑</kbd> <kbd>↓</kbd> navegar</span>
+    <span><kbd>Enter</kbd> abrir</span>
+    <span><kbd>Esc</kbd> fechar</span>
+  </p>
+  <template>
+  <a data-find="Seção" href="/#trajetoria">Trajetória</a>
+<a data-find="Seção" href="/#entrega">Ritmo de entrega</a>
+<a data-find="Seção" href="/#metodo">Método</a>
+<a data-find="Seção" href="/#observabilidade">Observabilidade e IA</a>
+<a data-find="Seção" href="/#agentes">Times agênticos</a>
+<a data-find="Seção" href="/#comunidade">Comunidade</a>
+<a data-find="Seção" href="/#acessibilidade">Acessibilidade</a>
+<a data-find="Seção" href="/#projetos">Projetos</a>
+<a data-find="Seção" href="/#conteudo">Conteúdo</a>
+<a data-find="Seção" href="/#parceria">Pesquisa em parceria</a>
+  <a data-find="Projeto" href="/projetos/vic-squad-builder/">Vic Squad Builder</a>
+<a data-find="Projeto" href="/projetos/squad-engine/">squad-engine</a>
+<a data-find="Projeto" href="/projetos/kalmetra/">Kalmetra</a>
+<a data-find="Projeto" href="/projetos/ultimate-apex/">Ultimate Apex · OpenApex</a>
+<a data-find="Projeto" href="/projetos/dry-engine/">DRY Engine</a>
+  <button type="button" data-find="Ação" data-action="switch-language">Mudar para inglês</button>
+  <button type="button" data-find="Ação" data-action="copy-email" data-toast="E-mail copiado">Copiar e-mail</button>
+  <a data-find="Ação" href="https://github.com/norisilva">Abrir o GitHub</a>
+  <a data-find="Ação" href="https://www.linkedin.com/in/norisilva/">Abrir o LinkedIn</a>
+  <button type="button" data-find="Ação" data-action="cycle-pref" data-pref="theme" data-supports="(color: light-dark(white, black))">Alternar tema</button>
+<button type="button" data-find="Ação" data-action="cycle-pref" data-pref="contrast" >Alternar contraste</button>
+<button type="button" data-find="Ação" data-action="cycle-pref" data-pref="motion" >Alternar movimento</button>
+<button type="button" data-find="Ação" data-action="cycle-pref" data-pref="scale" >Alternar escala do texto</button>
+</template>
+</dialog>
+<p class="toast" role="status" data-toast-region></p>
 </body>
 </html>

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>squad-engine · Nori Silva</title>
+<meta name="description" content="Brings agentic teams to chat-based coding assistants, in any domain, with no API key.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070d">
+<link rel="canonical" href="https://norisilva.github.io/en/projects/squad-engine/">
+<link rel="alternate" hreflang="pt-BR" href="https://norisilva.github.io/projetos/squad-engine/">
+<link rel="alternate" hreflang="en" href="https://norisilva.github.io/en/projects/squad-engine/">
+<link rel="alternate" hreflang="x-default" href="https://norisilva.github.io/projetos/squad-engine/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script>
+  (function (root) {
+    var saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem("ns:prefs")) || {};
+      ["theme","contrast","motion","scale"].forEach(function (name) {
+        if (typeof saved[name] === "string") root.setAttribute("data-" + name, saved[name]);
+      });
+    } catch (error) {
+      saved = {};
+    }
+    if (!saved.contrast && matchMedia("(prefers-contrast: more)").matches) root.setAttribute("data-contrast", "more");
+  })(document.documentElement);
+</script>
+<link rel="preload" href="/assets/fonts/onest-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css?v=9cabbaa6">
+<link rel="stylesheet" href="/assets/css/site.css?v=9cabbaa6">
+<link rel="stylesheet" href="/assets/css/project.css?v=9cabbaa6">
+<script type="importmap">{"imports":{"/assets/js/beam-path.js":"/assets/js/beam-path.js?v=9cabbaa6","/assets/js/beam.js":"/assets/js/beam.js?v=9cabbaa6","/assets/js/burst-worker.js":"/assets/js/burst-worker.js?v=9cabbaa6","/assets/js/burst.js":"/assets/js/burst.js?v=9cabbaa6","/assets/js/card-glow.js":"/assets/js/card-glow.js?v=9cabbaa6","/assets/js/filaments.js":"/assets/js/filaments.js?v=9cabbaa6","/assets/js/landscape.js":"/assets/js/landscape.js?v=9cabbaa6","/assets/js/language-switch.js":"/assets/js/language-switch.js?v=9cabbaa6","/assets/js/main.js":"/assets/js/main.js?v=9cabbaa6","/assets/js/painter.js":"/assets/js/painter.js?v=9cabbaa6","/assets/js/palette.js":"/assets/js/palette.js?v=9cabbaa6","/assets/js/partnership.js":"/assets/js/partnership.js?v=9cabbaa6","/assets/js/preferences.js":"/assets/js/preferences.js?v=9cabbaa6","/assets/js/prefs.js":"/assets/js/prefs.js?v=9cabbaa6","/assets/js/random.js":"/assets/js/random.js?v=9cabbaa6","/assets/js/search.js":"/assets/js/search.js?v=9cabbaa6","/assets/js/stage.js":"/assets/js/stage.js?v=9cabbaa6","/assets/js/terrain-worker.js":"/assets/js/terrain-worker.js?v=9cabbaa6","/assets/js/terrain.js":"/assets/js/terrain.js?v=9cabbaa6","/assets/js/toast.js":"/assets/js/toast.js?v=9cabbaa6"}}</script>
+<script type="module" src="/assets/js/main.js?v=9cabbaa6"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="squad-engine · Nori Silva">
+<meta property="og:description" content="Brings agentic teams to chat-based coding assistants, in any domain, with no API key.">
+<meta property="og:url" content="https://norisilva.github.io/en/projects/squad-engine/">
+<meta property="og:image" content="https://norisilva.github.io/assets/img/share/squad-engine-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Nori Silva">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "squad-engine",
+  "description": "Brings agentic teams to chat-based coding assistants, in any domain, with no API key.",
+  "url": "https://norisilva.github.io/en/projects/squad-engine/",
+  "author": {
+    "@type": "Person",
+    "name": "Nori Silva",
+    "jobTitle": "Software Engineering Specialist",
+    "url": "https://norisilva.github.io/en/",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Uberlândia",
+      "addressRegion": "MG",
+      "addressCountry": "BR"
+    },
+    "knowsAbout": [
+      "Software engineering",
+      "Evolutionary architecture",
+      "Technical leadership",
+      "Agentic engineering",
+      "Observability",
+      "Accessibility"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/norisilva/",
+      "https://github.com/norisilva",
+      "https://medium.com/@eng.nori.silva",
+      "https://www.youtube.com/@eng.norisilva",
+      "https://www.hackerrank.com/profile/engnorisilva"
+    ]
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#principal">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="brand" href="/en/">Nori Silva</a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="/en/#career">Career</a>
+<a href="/en/#method">Method</a>
+<a href="/en/#agentic">Agentic teams</a>
+<a href="/en/#projects">Projects</a>
+<a href="/en/#content">Content</a>
+    </nav>
+    <div class="tools">
+      <nav class="lang" aria-label="Language">
+  <a href="/projetos/squad-engine/" lang="pt-BR" hreflang="pt-BR" title="Português" data-switch-language>PT</a>
+  <a href="/en/projects/squad-engine/" lang="en" hreflang="en" title="English" aria-current="page">EN</a>
+</nav>
+      <button class="tool needs-js" type="button" popovertarget="ergonomics" aria-label="Ergonomics and accessibility">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="3" r="1.4"/><path d="M3 6h10M8 6v4M8 10l-2.5 4.5M8 10l2.5 4.5"/></svg> <span class="tool-label">Ergonomics</span>
+      </button>
+      <button class="tool needs-js" type="button" data-action="open-palette" aria-keyshortcuts="Control+K Meta+K">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg> <span class="visually-hidden">Search and run commands</span> <kbd data-apple="⌘K">Ctrl K</kbd>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="principal" tabindex="-1">
+<svg class="beam" data-beam aria-hidden="true"><defs><path id="beam-ray" data-ray d=""/></defs>
+<g class="beam-halo"><use href="#beam-ray" stroke-width="88" stroke-opacity="0.016"/>
+<use href="#beam-ray" stroke-width="70" stroke-opacity="0.022"/>
+<use href="#beam-ray" stroke-width="54" stroke-opacity="0.03"/>
+<use href="#beam-ray" stroke-width="40" stroke-opacity="0.042"/>
+<use href="#beam-ray" stroke-width="28" stroke-opacity="0.06"/>
+<use href="#beam-ray" stroke-width="19" stroke-opacity="0.085"/>
+<use href="#beam-ray" stroke-width="12" stroke-opacity="0.14"/>
+<use href="#beam-ray" stroke-width="8" stroke-opacity="0.24"/></g>
+<use class="beam-edge" href="#beam-ray"/>
+<use class="beam-core" href="#beam-ray"/>
+</svg>
+<section class="hero project-hero" aria-labelledby="projeto-titulo">
+  <canvas class="burst" data-burst="project" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-copy">
+      <a class="back" href="/en/#projects"><span aria-hidden="true">←</span> All projects</a>
+      <h1 id="projeto-titulo">squad-engine</h1>
+      <p class="project-tag">Open engine for agentic teams</p>
+      <p class="thesis">Brings agentic teams to chat-based coding assistants, in any domain, with no API key.</p>
+      <div class="actions">
+        <a class="button button--primary" href="https://norisilva.github.io/squad-engine/">Visit the site</a>
+        <a class="quiet" href="#history">See the history</a>
+        <a class="quiet" href="#inside">Inside the project</a>
+      </div>
+    </div>
+    <figure class="screen project-screen"><img src="/assets/img/projects/squad-engine-640.webp" srcset="/assets/img/projects/squad-engine-640.webp 640w, /assets/img/projects/squad-engine-1280.webp 1280w" sizes="(min-width: 70rem) 600px, calc(100vw - 4rem)" alt="squad-engine page with the project's proposition" width="1280" height="800" fetchpriority="high" decoding="async"></figure>
+    <dl class="facts">
+  <div><dt>automated test cases</dt> <dd>90+</dd></div>
+<div><dt>checks on squad state</dt> <dd>8+</dd></div>
+<div><dt>API keys required</dt> <dd>0</dd></div>
+</dl>
+  </div>
+  <i class="core" data-core data-way="curve" aria-hidden="true"></i>
+  <i class="way way--rail" data-way="curve" aria-hidden="true"></i>
+</section>
+<section class="section history" id="history" data-alt="historia" aria-labelledby="history-titulo">
+  <div class="wrap">
+    <i class="way way--history-drop" data-way="drop" aria-hidden="true"></i>
+    <i class="way way--history-turn" data-way="corner" aria-hidden="true"></i>
+    <header class="section-head">
+  <h2 id="history-titulo">The story of the project</h2>
+  <p class="lede">Each point is a delivery. Pick one to see what changed, how it was measured and what was learned.</p>
+</header>
+    <div class="milestones" role="radiogroup" aria-label="Project deliveries" style="--count: 4">
+      <i class="way way--milestones-start" data-way="corner" aria-hidden="true"></i>
+      <label class="milestone">
+  <input type="radio" name="entrega" value="0" >
+  <span class="milestone-date"><time datetime="2026-08-13">Aug 13, 2026</time></span>
+  <span class="milestone-title">First squad in operation</span>
+  <i class="milestone-node" aria-hidden="true"></i>
+</label>
+<label class="milestone">
+  <input type="radio" name="entrega" value="1" >
+  <span class="milestone-date"><time datetime="2026-08-13">Aug 13, 2026</time></span>
+  <span class="milestone-title">Validation before commit</span>
+  <i class="milestone-node" aria-hidden="true"></i>
+</label>
+<label class="milestone">
+  <input type="radio" name="entrega" value="2" >
+  <span class="milestone-date"><time datetime="2026-08-17">Aug 17, 2026</time></span>
+  <span class="milestone-title">Protected work record</span>
+  <i class="milestone-node" aria-hidden="true"></i>
+</label>
+<label class="milestone">
+  <input type="radio" name="entrega" value="3" checked>
+  <span class="milestone-date"><time datetime="2026-08-17">Aug 17, 2026</time></span>
+  <span class="milestone-title">Open, configurable engine</span>
+  <i class="milestone-node" aria-hidden="true"></i>
+  <i class="way way--milestone-now" data-way="joint" aria-hidden="true"></i>
+<i class="way way--milestone-below" data-way="curve" aria-hidden="true"></i>
+</label>
+    </div>
+    <div class="deliveries">
+      <article class="card delivery" data-delivery="0">
+  <p class="delivery-date"><time datetime="2026-08-13">Aug 13, 2026</time></p>
+  <h3>First squad in operation</h3>
+  <dl class="answers">
+    <div><dt>What was delivered</dt> <dd>Agents with defined roles begin to work in the repository of a real telemetry product.</dd></div>
+    <div><dt>How it was measured</dt> <dd>7 rules pointed to files or folders that did not exist.</dd></div>
+    <div><dt>What was learned</dt> <dd>The squad was defined faster than it was verified.</dd></div>
+  </dl>
+</article>
+<article class="card delivery" data-delivery="1">
+  <p class="delivery-date"><time datetime="2026-08-13">Aug 13, 2026</time></p>
+  <h3>Validation before commit</h3>
+  <dl class="answers">
+    <div><dt>What was delivered</dt> <dd>A validator checks the squad's rules, paths and domains on every commit.</dd></div>
+    <div><dt>How it was measured</dt> <dd>The first run found 2 dead references and 9 files with incorrect encoding.</dd></div>
+    <div><dt>What was learned</dt> <dd>The manual survey had not found these cases.</dd></div>
+  </dl>
+</article>
+<article class="card delivery" data-delivery="2">
+  <p class="delivery-date"><time datetime="2026-08-17">Aug 17, 2026</time></p>
+  <h3>Protected work record</h3>
+  <dl class="answers">
+    <div><dt>What was delivered</dt> <dd>The work record gains its own validator, an archive and a single point of writing.</dd></div>
+    <div><dt>How it was measured</dt> <dd>One failure was hiding 1 duplicate identifier and 10 outdated paths.</dd></div>
+    <div><dt>What was learned</dt> <dd>Protecting the state cannot depend only on the discipline of whoever writes it.</dd></div>
+  </dl>
+</article>
+<article class="card delivery" data-delivery="3">
+  <p class="delivery-date"><time datetime="2026-08-17">Aug 17, 2026</time></p>
+  <h3>Open, configurable engine</h3>
+  <dl class="answers">
+    <div><dt>What was delivered</dt> <dd>The engine leaves its original product and becomes an open project, adjusted through a configuration file.</dd></div>
+    <div><dt>How it was measured</dt> <dd>90+ test cases passing.</dd></div>
+  </dl>
+</article>
+    </div>
+  </div>
+</section>
+<section class="section inside" id="inside" data-alt="por-dentro" aria-labelledby="inside-titulo">
+  <div class="wrap">
+    <i class="way way--inside-drop" data-way="drop" aria-hidden="true"></i>
+    <i class="way way--inside-turn" data-way="corner" aria-hidden="true"></i>
+    <h2 id="inside-titulo">Inside the project</h2>
+    <div class="drawers">
+      <details class="card drawer" open>
+  <summary><h3>How it works</h3> <span class="drawer-hint">The essentials of the architecture and the decisions.</span> <i class="toggle" aria-hidden="true"></i></summary>
+  <div class="drawer-body"><p>The engine runs inside the repository itself, with Git, Python and hooks, and needs no API key or local model. A file-based record keeps every handoff between roles, and validators check that state before each commit and in continuous integration. Each project declares its values in a configuration file and does not edit the engine.</p></div>
+</details>
+<details class="card drawer" >
+  <summary><h3>Where it applies</h3> <span class="drawer-hint">Scenarios where the project solves a real problem.</span> <i class="toggle" aria-hidden="true"></i></summary>
+  <div class="drawer-body"><ul class="bullets">
+  <li>Projects that use chat-based coding assistants</li>
+<li>Environments with no API key and no local model</li>
+<li>Repositories with several agent roles</li>
+<li>Checks at commit time and in continuous integration</li>
+</ul></div>
+</details>
+<details class="card drawer" >
+  <summary><h3>Technologies</h3> <span class="drawer-hint">What supports the project.</span> <i class="toggle" aria-hidden="true"></i></summary>
+  <div class="drawer-body"><ul class="chips" >
+  <li>Python</li>
+<li>PyYAML</li>
+<li>pytest</li>
+<li>Ruff</li>
+<li>mypy</li>
+<li>pre-commit</li>
+<li>Git</li>
+<li>YAML</li>
+<li>JSON Lines</li>
+</ul></div>
+</details>
+    </div>
+  </div>
+</section>
+<section class="section others" aria-labelledby="outros-titulo">
+  <div class="wrap">
+    <h2 class="subhead" id="outros-titulo">Other projects</h2>
+    <div class="others-line">
+      <i class="way way--others-turn" data-way="corner" aria-hidden="true"></i>
+      <i class="way way--others-end" data-way="corner" aria-hidden="true"></i>
+      <i class="way way--others-drop" data-way="curve" aria-hidden="true"></i>
+    </div>
+    <ul class="others-list">
+      <li class="other">
+  <i class="node node--small"  aria-hidden="true"></i>
+  <figure class="screen"><img src="/assets/img/projects/kalmetra-640.webp" srcset="/assets/img/projects/kalmetra-640.webp 640w, /assets/img/projects/kalmetra-1280.webp 1280w" sizes="(min-width: 70rem) 400px, calc(100vw - 4rem)" alt="" width="1280" height="800" loading="lazy" decoding="async"></figure>
+  <h3><a href="/en/projects/kalmetra/">Kalmetra</a></h3>
+  <p>Open telemetry</p>
+</li>
+<li class="other">
+  <i class="node node--small"  aria-hidden="true"></i>
+  <figure class="screen"><img src="/assets/img/projects/ultimate-apex-640.webp" srcset="/assets/img/projects/ultimate-apex-640.webp 640w, /assets/img/projects/ultimate-apex-1280.webp 1280w" sizes="(min-width: 70rem) 400px, calc(100vw - 4rem)" alt="" width="1280" height="800" loading="lazy" decoding="async"></figure>
+  <h3><a href="/en/projects/ultimate-apex/">Ultimate Apex · OpenApex</a></h3>
+  <p>Race assistant in two editions</p>
+</li>
+<li class="other">
+  <i class="node node--small"  aria-hidden="true"></i>
+  <figure class="screen"><img src="/assets/img/projects/dry-engine-640.webp" srcset="/assets/img/projects/dry-engine-640.webp 640w, /assets/img/projects/dry-engine-1280.webp 1280w" sizes="(min-width: 70rem) 400px, calc(100vw - 4rem)" alt="" width="1280" height="800" loading="lazy" decoding="async"></figure>
+  <h3><a href="/en/projects/dry-engine/">DRY Engine</a></h3>
+  <p>Agnostic decision engine, closed source</p>
+</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Links">
+      <ul class="footer-links">
+        <li><a href="https://github.com/norisilva">GitHub</a></li>
+        <li><a href="https://medium.com/@eng.nori.silva">Medium</a></li>
+        <li><a href="https://www.youtube.com/@eng.norisilva">YouTube</a></li>
+        <li><a href="https://www.linkedin.com/in/norisilva/">LinkedIn</a></li>
+        <li><a href="https://www.hackerrank.com/profile/engnorisilva">HackerRank</a></li>
+        <li><a href="mailto:norivan.oliveira@gmail.com">Email</a></li>
+      </ul>
+    </nav>
+    <p class="manifesto">Signatory of the <a href="https://manifesto.softwarecraftsmanship.org/" lang="en">Manifesto for Software Craftsmanship</a></p>
+  </div>
+</footer>
+<div class="panel" id="ergonomics" popover role="dialog" aria-labelledby="ergonomics-titulo" data-prefs>
+  <h2 class="panel-title" id="ergonomics-titulo">Ergonomics</h2>
+  <fieldset class="choice">
+  <legend>Theme</legend>
+  <div class="segmented">
+    <label><input type="radio" name="theme" value="dark"> Dark</label>
+<label><input type="radio" name="theme" value="light"> Light</label>
+<label><input type="radio" name="theme" value="system"> System</label>
+  </div>
+</fieldset>
+<fieldset class="choice">
+  <legend>Contrast</legend>
+  <div class="segmented">
+    <label><input type="radio" name="contrast" value="standard"> Standard</label>
+<label><input type="radio" name="contrast" value="more"> High contrast (APCA)</label>
+  </div>
+</fieldset>
+<fieldset class="choice">
+  <legend>Motion</legend>
+  <div class="segmented">
+    <label><input type="radio" name="motion" value="auto"> Automatic (OS)</label>
+<label><input type="radio" name="motion" value="reduced"> Reduced</label>
+  </div>
+</fieldset>
+<fieldset class="choice">
+  <legend>Text scale</legend>
+  <div class="segmented">
+    <label><input type="radio" name="scale" value="100"> 100%</label>
+<label><input type="radio" name="scale" value="112"> 112%</label>
+<label><input type="radio" name="scale" value="125"> 125%</label>
+  </div>
+</fieldset>
+</div>
+<dialog class="palette" id="palette" aria-label="Command palette" data-palette>
+  <label class="visually-hidden" for="palette-busca">Search a section, project, talk or action</label>
+  <input class="palette-input" id="palette-busca" type="text" role="combobox" aria-expanded="true" aria-controls="palette-lista" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Search a section, project, talk or action">
+  <ul class="palette-list" id="palette-lista" role="listbox" tabindex="-1" aria-label="Results"></ul>
+  <p class="palette-empty" role="status" data-empty="Nothing found."></p>
+  <p class="palette-keys" aria-hidden="true">
+    <span><kbd>↑</kbd> <kbd>↓</kbd> move</span>
+    <span><kbd>Enter</kbd> open</span>
+    <span><kbd>Esc</kbd> close</span>
+  </p>
+  <template>
+  <a data-find="Section" href="/en/#career">Career</a>
+<a data-find="Section" href="/en/#delivery">Delivery pace</a>
+<a data-find="Section" href="/en/#method">Method</a>
+<a data-find="Section" href="/en/#observability">Observability and AI</a>
+<a data-find="Section" href="/en/#agentic">Agentic teams</a>
+<a data-find="Section" href="/en/#community">Community</a>
+<a data-find="Section" href="/en/#accessibility">Accessibility</a>
+<a data-find="Section" href="/en/#projects">Projects</a>
+<a data-find="Section" href="/en/#content">Content</a>
+<a data-find="Section" href="/en/#partnership">Research partnerships</a>
+  <a data-find="Project" href="/en/projects/vic-squad-builder/">Vic Squad Builder</a>
+<a data-find="Project" href="/en/projects/squad-engine/">squad-engine</a>
+<a data-find="Project" href="/en/projects/kalmetra/">Kalmetra</a>
+<a data-find="Project" href="/en/projects/ultimate-apex/">Ultimate Apex · OpenApex</a>
+<a data-find="Project" href="/en/projects/dry-engine/">DRY Engine</a>
+  <button type="button" data-find="Action" data-action="switch-language">Switch to Portuguese</button>
+  <button type="button" data-find="Action" data-action="copy-email" data-toast="Email copied">Copy email</button>
+  <a data-find="Action" href="https://github.com/norisilva">Open GitHub</a>
+  <a data-find="Action" href="https://www.linkedin.com/in/norisilva/">Open LinkedIn</a>
+  <button type="button" data-find="Action" data-action="cycle-pref" data-pref="theme" data-supports="(color: light-dark(white, black))">Cycle theme</button>
+<button type="button" data-find="Action" data-action="cycle-pref" data-pref="contrast" >Cycle contrast</button>
+<button type="button" data-find="Action" data-action="cycle-pref" data-pref="motion" >Cycle motion</button>
+<button type="button" data-find="Action" data-action="cycle-pref" data-pref="scale" >Cycle text scale</button>
+</template>
+</dialog>
+<p class="toast" role="status" data-toast-region></p>
+</body>
+</html>

@@ -1,0 +1,748 @@
+.light-source {
+  position: absolute;
+}
+
+.light--gold {
+  --light: var(--accent-line);
+  --light-heart: var(--beam-core);
+  --light-glow: var(--glow);
+  --lens-tone: var(--lens-mid);
+  --lens-edge: var(--lens-deep);
+}
+
+.light--cool {
+  --light: var(--cool);
+  --light-heart: color-mix(in oklab, var(--cool-pale), var(--lens-light) 55%);
+  --light-glow: var(--cool-glow);
+  --lens-tone: var(--cool);
+  --lens-edge: var(--cool-glow);
+}
+
+.lens-heart {
+  stop-color: var(--lens-light);
+}
+
+.lens-middle {
+  stop-color: var(--lens-tone);
+}
+
+.lens-rim {
+  stop-color: var(--lens-edge);
+}
+
+.pool-heart,
+.pool-middle,
+.pool-rim {
+  stop-color: var(--light-glow);
+}
+
+.pool-heart {
+  stop-opacity: 0.55;
+}
+
+.pool-middle {
+  stop-opacity: 0.16;
+}
+
+.pool-rim {
+  stop-opacity: 0;
+}
+
+.lit {
+  stroke: none;
+}
+
+.glow-halo {
+  stroke: var(--light-glow);
+}
+
+.glow-edge {
+  stroke: var(--light);
+  stroke-opacity: 0.85;
+}
+
+.glow-heart {
+  stroke: var(--light-heart);
+}
+
+.glow--dashed {
+  stroke-dasharray: 9 7;
+}
+
+.glow--dotted {
+  stroke-dasharray: 2 7;
+}
+
+.tail-of-light {
+  fill: var(--light-heart);
+  fill-opacity: 0.75;
+}
+
+.orb-ring {
+  stroke: var(--light);
+  stroke-opacity: 0.75;
+  stroke-width: 1.5;
+}
+
+.orb-ring--far {
+  stroke-opacity: 0.35;
+}
+
+.routes {
+  padding-bottom: 0;
+}
+
+.routes .section-head {
+  margin-bottom: 1.5rem;
+}
+
+.landscape {
+  margin-inline: var(--rail-inset) var(--gutter);
+}
+
+.landscape-window {
+  position: relative;
+  height: 21rem;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, currentcolor 9%, currentcolor 91%, transparent);
+}
+
+.landscape-view {
+  position: absolute;
+  left: 50%;
+  bottom: -2.5rem;
+  width: max(38rem, 118%);
+  aspect-ratio: 1440 / 860;
+  transform: translateX(-50%);
+}
+
+.landscape-view > :is(.terrain, .landscape-routes) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(transparent, currentcolor 18%, currentcolor 82%, transparent);
+}
+
+.terrain {
+  --filament-warm: var(--glow);
+}
+
+.landscape .core {
+  left: 50%;
+  top: 22%;
+  width: 2rem;
+  height: 2rem;
+}
+
+.landscape .core::after {
+  inset: -4.5rem;
+}
+
+.track-bed {
+  stroke: var(--bg);
+  stroke-width: 15;
+}
+
+.crate-side,
+.crate-top {
+  fill: color-mix(in oklab, var(--cool-glow) 16%, var(--bg));
+  stroke: var(--cool);
+  stroke-opacity: 0.6;
+  stroke-width: 0.9;
+}
+
+.crate-top {
+  fill: color-mix(in oklab, var(--cool-glow) 42%, var(--bg));
+}
+
+.route-labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.route-label {
+  flex: 1 1 9.25rem;
+  padding: 0.6rem 1rem 0.7rem;
+  border-radius: var(--radius-small);
+  background: linear-gradient(var(--surface-2), var(--surface-1));
+  box-shadow: inset 0 1px var(--specular), inset 0 0 0 1px color-mix(in oklab, var(--cool) 32%, transparent);
+  font-size: var(--text-label);
+  line-height: 1.35;
+}
+
+.route-label strong {
+  display: block;
+  font-size: 1.0625rem;
+}
+
+.route-label--center {
+  background: linear-gradient(var(--warm), var(--surface-1));
+  box-shadow: inset 0 1px var(--specular), inset 0 0 0 1px color-mix(in oklab, var(--accent-line) 60%, transparent), 0 0 2.2rem var(--glow-warm);
+}
+
+.route-label--center strong,
+.pod--main :is(h3, p) {
+  color: var(--accent-text);
+}
+
+.sub-engines {
+  --glow-x: 70%;
+}
+
+.engine-orb,
+.add-on-rings {
+  flex: none;
+}
+
+.ring {
+  fill: color-mix(in oklab, var(--cool-glow) 8%, transparent);
+  stroke: var(--cool-pale);
+  stroke-width: 2;
+  stroke-opacity: 0.85;
+}
+
+.ring--inner {
+  fill: none;
+  stroke: var(--cool-glow);
+  stroke-width: 1;
+}
+
+.orbit {
+  stroke: var(--light);
+  stroke-opacity: 0.32;
+}
+
+.moon {
+  fill: var(--light-heart);
+  stroke: var(--light);
+}
+
+.prism {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.split {
+  display: none;
+}
+
+.split .strand {
+  stroke-opacity: 0.2;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  max-width: 16rem;
+  margin-inline: auto;
+  font-size: var(--text-label);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.stage h3 {
+  margin-bottom: 0.3rem;
+  font-size: 1.375rem;
+}
+
+.engine-orb {
+  width: 15rem;
+  margin-block: -1.5rem -1.75rem;
+}
+
+.add-on-rings {
+  height: 14rem;
+  margin-block: -3.5rem;
+  transform: rotate(90deg);
+}
+
+.stage--add-ons::before {
+  content: "";
+  width: 3px;
+  height: 3.5rem;
+  border-radius: 3px;
+  background: var(--accent-line);
+  box-shadow: 0 0 1.2rem 0.1rem var(--glow);
+}
+
+.pods,
+.traits {
+  display: grid;
+  gap: 1rem;
+}
+
+.pod {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1rem 1rem 0;
+}
+
+.pod h3 {
+  margin-bottom: 0.35rem;
+}
+
+.pod-orb {
+  flex: none;
+  width: 6.5rem;
+}
+
+.pod--main {
+  background: linear-gradient(160deg, var(--warm), var(--surface-1) 62%);
+  box-shadow: inset 0 1px var(--specular), inset 0 0 0 1px color-mix(in oklab, var(--accent-line) 50%, transparent), 0 0 5rem var(--glow-warm);
+}
+
+.pod .chips {
+  gap: 0.3rem;
+  margin-top: 0.9rem;
+}
+
+.pod .chips li {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.875rem;
+}
+
+.traits {
+  margin-top: 1rem;
+}
+
+.trait {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.trait strong {
+  font-size: 1.25rem;
+  letter-spacing: -0.015em;
+}
+
+.alert {
+  --glow-x: 30%;
+  --names: 0rem;
+}
+
+.alert .lede {
+  max-width: 37rem;
+}
+
+.alert-chart {
+  position: relative;
+}
+
+.alert-list {
+  position: relative;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.alert-list::after {
+  content: "";
+  position: absolute;
+  inset: -0.75rem 0 -0.75rem auto;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--beam-core);
+  box-shadow: 0 0 1.2rem 0.15rem var(--glow), 0 0 0 1px var(--beam-edge);
+  transform: translateX(50%);
+}
+
+.alert-row {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 0.9rem 1.9rem 0;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.alert-row strong {
+  flex: none;
+  font-size: 1.125rem;
+}
+
+.alert-row::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: calc(var(--share) * (100% - var(--names)) + 0.875rem);
+  height: 1.75rem;
+  background: radial-gradient(circle at 0.875rem 50%, var(--lens-light) 0 0.16rem, var(--cool) 0.42rem 0.5rem, transparent 0.54rem 0.76rem, var(--cool) 0.8rem 0.84rem, transparent 0.88rem) no-repeat left / 1.75rem 100%, linear-gradient(90deg, var(--cool), var(--accent-line)) no-repeat right / calc(100% - 1.4rem) 6px;
+  filter: drop-shadow(0 0 0.5rem var(--glow-cool)) drop-shadow(0 0 0.35rem color-mix(in oklab, var(--cool) 45%, transparent));
+}
+
+.alert-row--beyond::after {
+  background: linear-gradient(90deg, transparent, var(--cool) 24%, var(--accent-line)) no-repeat center / 100% 6px;
+}
+
+.alert-brake {
+  margin-top: 1.5rem;
+  color: var(--accent-text);
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: end;
+}
+
+.alert .marks {
+  display: none;
+}
+
+.alert-note {
+  margin-top: 1.25rem;
+  color: var(--ink-3);
+  font-size: var(--text-label);
+}
+
+@container page (min-width: 46rem) {
+  .landscape-window {
+    height: auto;
+    aspect-ratio: 1440 / 860;
+    overflow: visible;
+    mask-image: none;
+  }
+
+  .landscape-view {
+    bottom: 0;
+    width: 100%;
+  }
+
+  .landscape-view > :is(.terrain, .landscape-routes) {
+    mask-image: linear-gradient(transparent, currentcolor 18%, currentcolor 82%, transparent), linear-gradient(90deg, transparent, currentcolor 9%, currentcolor 91%, transparent);
+    mask-composite: intersect;
+  }
+
+  .landscape .core::after {
+    inset: -9rem;
+  }
+
+  .landscape .core {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .pod-orb {
+    width: 9rem;
+  }
+
+  .traits {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@container page (min-width: 70rem) {
+  .way--routes-drop,
+  .way--routes-turn,
+  .way--engines-drop,
+  .way--engines-turn {
+    left: 50%;
+    top: -3.8rem;
+  }
+
+  .way--engines-turn,
+  .way--engines-level {
+    left: var(--margin-lane);
+  }
+
+  .routes .section-head {
+    max-width: min(33rem, 50cqi - var(--gutter) - 3rem);
+    margin-bottom: 0;
+  }
+
+  .landscape {
+    position: relative;
+    width: min(100%, 100rem);
+    margin: -3.25rem auto 0;
+  }
+
+  .landscape .core {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
+  .landscape .core::after {
+    inset: -13rem;
+  }
+
+  .way--routes-core {
+    left: 50%;
+    top: 22%;
+  }
+
+  .routes-exit {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+  }
+
+  .route-labels {
+    display: block;
+    margin: 0;
+  }
+
+  .route-label {
+    --stem: 2.25rem;
+
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    font-size: var(--text-label);
+    text-align: center;
+    white-space: nowrap;
+    transform: translate(-50%, calc(-100% - var(--stem)));
+  }
+
+  .route-label::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 1.5px;
+    height: calc(var(--stem) - 0.4rem);
+    background: linear-gradient(var(--cool-pale), transparent);
+  }
+
+  .route-label--below {
+    transform: translate(-50%, var(--stem));
+  }
+
+  .route-label--below::after {
+    top: auto;
+    bottom: 100%;
+    background: linear-gradient(transparent, var(--cool-pale));
+  }
+
+  .route-label--right {
+    width: max-content;
+    max-width: calc(29.7% - 5.5rem);
+    white-space: normal;
+    transform: translate(3.5rem, -1.75rem);
+  }
+
+  .route-label--right::after {
+    left: auto;
+    right: 100%;
+    top: 1.75rem;
+    width: 3.1rem;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--cool-pale));
+  }
+
+  .route-label--center {
+    padding: 0.75rem 1.25rem 0.85rem;
+    transform: translate(-50%, -50%);
+  }
+
+  .route-label--center strong {
+    font-size: 1.1875rem;
+  }
+
+  .route-label--center::after {
+    display: none;
+  }
+
+  .sub-engines .section-head {
+    max-width: 40rem;
+    margin-bottom: 1rem;
+  }
+
+  .prism {
+    --pods: clamp(28.5rem, 40.4%, 31.5rem);
+    --heart-x: 8.4rem;
+    --heart-y: 18.75rem;
+
+    display: block;
+    height: 39rem;
+  }
+
+  .split {
+    position: absolute;
+    left: var(--heart-x);
+    top: 0;
+    display: block;
+    width: calc(100% - var(--heart-x) - var(--pods));
+    height: 40rem;
+  }
+
+  .stage {
+    position: absolute;
+    top: 27.4rem;
+    width: 14.4rem;
+    max-width: none;
+    transform: translateX(-50%);
+  }
+
+  .stage--core {
+    left: var(--heart-x);
+  }
+
+  .stage--add-ons {
+    left: calc(var(--heart-x) + (100% - var(--heart-x) - var(--pods)) * 0.541);
+    top: 31.75rem;
+  }
+
+  .stage--add-ons::before {
+    display: none;
+  }
+
+  .engine-orb,
+  .add-on-rings {
+    position: absolute;
+    left: 50%;
+    width: auto;
+    max-width: none;
+    height: 25rem;
+    margin: 0;
+    transform: translate(-50%, -50%);
+  }
+
+  .engine-orb {
+    top: calc(var(--heart-y) - 27.4rem);
+  }
+
+  .add-on-rings {
+    top: calc(var(--heart-y) - 31.75rem);
+  }
+
+  .pods {
+    position: absolute;
+    right: 0;
+    top: 1.25rem;
+    grid-template-rows: 16.25rem 8.875rem 8.875rem;
+    gap: 1.75rem;
+    width: var(--pods);
+  }
+
+  .pod {
+    gap: 0;
+    padding: 0 0.75rem 0 0;
+  }
+
+  .pod-orb {
+    width: 11.875rem;
+    clip-path: inset(0 -20rem 0 0 round var(--radius-card));
+  }
+
+  .pod--main .pod-orb {
+    width: 14.5rem;
+  }
+
+  .pod--main h3 {
+    font-size: 2.125rem;
+  }
+
+  .way--engines-level,
+  .way--engines-core {
+    top: var(--heart-y);
+  }
+
+  .way--engines-core {
+    left: var(--heart-x);
+  }
+
+  .way--engines-exit {
+    left: 100%;
+    top: 50%;
+  }
+
+  .way--engines-lane {
+    left: calc(100% - var(--margin-lane));
+    top: 9.375rem;
+  }
+
+  .traits {
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .alert {
+    --names: 17rem;
+    --brake: 6.25rem;
+  }
+
+  .alert .section-head {
+    max-width: 44rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .way--alert-lane,
+  .way--alert-brake {
+    left: calc(100% - var(--margin-lane));
+    top: -4.5rem;
+  }
+
+  .way--alert-brake {
+    left: calc(100% - var(--brake));
+  }
+
+  .alert-list {
+    gap: 0;
+    margin-inline-end: var(--brake);
+  }
+
+  .alert-list::before {
+    content: "";
+    position: absolute;
+    inset: -1rem 0 -0.75rem var(--names);
+    background: repeating-linear-gradient(270deg, transparent 0 calc(100% * 50 / 240 - 1px), var(--line) 0 calc(100% * 50 / 240));
+  }
+
+  .alert-row {
+    align-items: center;
+    height: 4.5rem;
+    padding: 0;
+    font-size: 1.125rem;
+  }
+
+  .alert-row::after {
+    bottom: calc(50% - 0.875rem);
+  }
+
+  .alert-row strong {
+    position: absolute;
+    right: calc(var(--share) * (100% - var(--names)) + 1.4rem);
+    font-size: 1.25rem;
+  }
+
+  .alert-row--beyond strong {
+    left: calc(var(--names) + 6%);
+    right: auto;
+    top: 0;
+    font-size: 1.0625rem;
+  }
+
+  .alert-brake {
+    position: absolute;
+    left: calc(100% - var(--brake) + 1.1rem);
+    top: 13.5rem;
+    margin: 0;
+    text-align: start;
+    transform: translateY(-50%);
+  }
+
+  .alert .marks {
+    display: block;
+    margin: 1.25rem var(--brake) 0 var(--names);
+    color: var(--ink-3);
+    font-weight: 400;
+  }
+}
+
+:root[data-contrast="more"] :is(.glow-halo, .tail-of-light) {
+  display: none;
+}
+
+@media print {
+  .terrain,
+  .landscape-window {
+    display: none;
+  }
+}

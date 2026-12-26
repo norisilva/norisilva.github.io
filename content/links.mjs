@@ -1,0 +1,21 @@
+const GITHUB = "https://github.com/norisilva";
+
+export const SITE = "https://norisilva.github.io";
+
+export const EXTERNAL = Object.freeze({
+  github: GITHUB,
+  repositories: `${GITHUB}?tab=repositories`,
+  linkedin: "https://www.linkedin.com/in/norisilva/",
+  medium: "https://medium.com/@eng.nori.silva",
+  youtube: "https://www.youtube.com/@eng.norisilva",
+  hackerrank: "https://www.hackerrank.com/profile/engnorisilva",
+  email: "mailto:norivan.oliveira@gmail.com",
+  manifesto: "https://manifesto.softwarecraftsmanship.org/",
+  kyberloop: `${GITHUB}/kyberloop`,
+  tychoscope: `${GITHUB}/tychoscope`,
+  dataPlatform: `${SITE}/open-agnostic-data-platform/`,
+  evolutionaryDemo: `${GITHUB}/demo-arquitetura-evolutiva`,
+  carePulse: `${GITHUB}/community-care-pulse-hub`,
+  javaStreamsTalk: `${GITHUB}/community-talk-java-streams-clean-code`,
+  mentoring: `${GITHUB}/community-mainframe-to-spring-migration`,
+});

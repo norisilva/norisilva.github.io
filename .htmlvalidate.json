@@ -1,6 +1,7 @@
 {
   "extends": ["html-validate:recommended"],
   "rules": {
-    "no-inline-style": ["error", { "allowedProperties": ["--v"] }]
+    "no-inline-style": ["error", { "allowedProperties": ["--x", "--y", "--share", "--from", "--to", "--count"] }],
+    "prefer-native-element": ["error", { "exclude": ["listbox"] }]
   }
 }

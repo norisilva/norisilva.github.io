@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ultimate Apex · OpenApex · Nori Silva</title>
+<meta name="description" content="Telemetria, voz e acessibilidade para quem corre em simulador. Uma edição aberta para a comunidade e uma completa, com motor de decisão próprio.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070d">
+<link rel="canonical" href="https://norisilva.github.io/projetos/ultimate-apex/">
+<link rel="alternate" hreflang="pt-BR" href="https://norisilva.github.io/projetos/ultimate-apex/">
+<link rel="alternate" hreflang="en" href="https://norisilva.github.io/en/projects/ultimate-apex/">
+<link rel="alternate" hreflang="x-default" href="https://norisilva.github.io/projetos/ultimate-apex/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script>
+  (function (root) {
+    var saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem("ns:prefs")) || {};
+      ["theme","contrast","motion","scale"].forEach(function (name) {
+        if (typeof saved[name] === "string") root.setAttribute("data-" + name, saved[name]);
+      });
+    } catch (error) {
+      saved = {};
+    }
+    if (!saved.contrast && matchMedia("(prefers-contrast: more)").matches) root.setAttribute("data-contrast", "more");
+  })(document.documentElement);
+</script>
+<link rel="preload" href="/assets/fonts/onest-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css?v=9cabbaa6">
+<link rel="stylesheet" href="/assets/css/site.css?v=9cabbaa6">
+<link rel="stylesheet" href="/assets/css/project.css?v=9cabbaa6">
+<script type="importmap">{"imports":{"/assets/js/beam-path.js":"/assets/js/beam-path.js?v=9cabbaa6","/assets/js/beam.js":"/assets/js/beam.js?v=9cabbaa6","/assets/js/burst-worker.js":"/assets/js/burst-worker.js?v=9cabbaa6","/assets/js/burst.js":"/assets/js/burst.js?v=9cabbaa6","/assets/js/card-glow.js":"/assets/js/card-glow.js?v=9cabbaa6","/assets/js/filaments.js":"/assets/js/filaments.js?v=9cabbaa6","/assets/js/landscape.js":"/assets/js/landscape.js?v=9cabbaa6","/assets/js/language-switch.js":"/assets/js/language-switch.js?v=9cabbaa6","/assets/js/main.js":"/assets/js/main.js?v=9cabbaa6","/assets/js/painter.js":"/assets/js/painter.js?v=9cabbaa6","/assets/js/palette.js":"/assets/js/palette.js?v=9cabbaa6","/assets/js/partnership.js":"/assets/js/partnership.js?v=9cabbaa6","/assets/js/preferences.js":"/assets/js/preferences.js?v=9cabbaa6","/assets/js/prefs.js":"/assets/js/prefs.js?v=9cabbaa6","/assets/js/random.js":"/assets/js/random.js?v=9cabbaa6","/assets/js/search.js":"/assets/js/search.js?v=9cabbaa6","/assets/js/stage.js":"/assets/js/stage.js?v=9cabbaa6","/assets/js/terrain-worker.js":"/assets/js/terrain-worker.js?v=9cabbaa6","/assets/js/terrain.js":"/assets/js/terrain.js?v=9cabbaa6","/assets/js/toast.js":"/assets/js/toast.js?v=9cabbaa6"}}</script>
+<script type="module" src="/assets/js/main.js?v=9cabbaa6"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ultimate Apex · OpenApex · Nori Silva">
+<meta property="og:description" content="Telemetria, voz e acessibilidade para quem corre em simulador. Uma edição aberta para a comunidade e uma completa, com motor de decisão próprio.">
+<meta property="og:url" content="https://norisilva.github.io/projetos/ultimate-apex/">
+<meta property="og:image" content="https://norisilva.github.io/assets/img/share/ultimate-apex-pt.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Nori Silva">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Ultimate Apex · OpenApex",
+  "description": "Telemetria, voz e acessibilidade para quem corre em simulador. Uma edição aberta para a comunidade e uma completa, com motor de decisão próprio.",
+  "url": "https://norisilva.github.io/projetos/ultimate-apex/",
+  "author": {
+    "@type": "Person",
+    "name": "Nori Silva",
+    "jobTitle": "Especialista em Engenharia de Software",
+    "url": "https://norisilva.github.io/",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Uberlândia",
+      "addressRegion": "MG",
+      "addressCountry": "BR"
+    },
+    "knowsAbout": [
+      "Engenharia de software",
+      "Arquitetura evolutiva",
+      "Liderança técnica",
+      "Engenharia agêntica",
+      "Observabilidade",
+      "Acessibilidade"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/norisilva/",
+      "https://github.com/norisilva",
+      "https://medium.com/@eng.nori.silva",
+      "https://www.youtube.com/@eng.norisilva",
+      "https://www.hackerrank.com/profile/engnorisilva"
+    ]
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#principal">Pular para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="brand" href="/">Nori Silva</a>
+    <nav class="site-nav" aria-label="Seções">
+      <a href="/#trajetoria">Trajetória</a>
+<a href="/#metodo">Método</a>
+<a href="/#agentes">Times agênticos</a>
+<a href="/#projetos">Projetos</a>
+<a href="/#conteudo">Conteúdo</a>
+    </nav>
+    <div class="tools">
+      <nav class="lang" aria-label="Idioma">
+  <a href="/projetos/ultimate-apex/" lang="pt-BR" hreflang="pt-BR" title="Português" aria-current="page">PT</a>
+  <a href="/en/projects/ultimate-apex/" lang="en" hreflang="en" title="English" data-switch-language>EN</a>
+</nav>
+      <button class="tool needs-js" type="button" popovertarget="ergonomia" aria-label="Ergonomia e acessibilidade">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="3" r="1.4"/><path d="M3 6h10M8 6v4M8 10l-2.5 4.5M8 10l2.5 4.5"/></svg> <span class="tool-label">Ergonomia</span>
+      </button>
+      <button class="tool needs-js" type="button" data-action="open-palette" aria-keyshortcuts="Control+K Meta+K">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg> <span class="visually-hidden">Buscar e executar comandos</span> <kbd data-apple="⌘K">Ctrl K</kbd>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="principal" tabindex="-1">
+<svg class="beam" data-beam aria-hidden="true"><defs><path id="beam-ray" data-ray d=""/></defs>
+<g class="beam-halo"><use href="#beam-ray" stroke-width="88" stroke-opacity="0.016"/>
+<use href="#beam-ray" stroke-width="70" stroke-opacity="0.022"/>
+<use href="#beam-ray" stroke-width="54" stroke-opacity="0.03"/>
+<use href="#beam-ray" stroke-width="40" stroke-opacity="0.042"/>
+<use href="#beam-ray" stroke-width="28" stroke-opacity="0.06"/>
+<use href="#beam-ray" stroke-width="19" stroke-opacity="0.085"/>
+<use href="#beam-ray" stroke-width="12" stroke-opacity="0.14"/>
+<use href="#beam-ray" stroke-width="8" stroke-opacity="0.24"/></g>
+<use class="beam-edge" href="#beam-ray"/>
+<use class="beam-core" href="#beam-ray"/>
+</svg>
+<section class="hero project-hero" aria-labelledby="projeto-titulo">
+  <canvas class="burst" data-burst="project" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-copy">
+      <a class="back" href="/#projetos"><span aria-hidden="true">←</span> Todos os projetos</a>
+      <h1 id="projeto-titulo">Ultimate Apex · OpenApex</h1>
+      <p class="project-tag">Assistente de corrida em duas edições</p>
+      <p class="thesis">Telemetria, voz e acessibilidade para quem corre em simulador. Uma edição aberta para a comunidade e uma completa, com motor de decisão próprio.</p>
+      <div class="actions">
+        <a class="button button--primary" href="https://norisilva.github.io/open-apex-ai/">Visitar o OpenApex</a>
+        <a class="quiet" href="#historia">Ver a história</a>
+        <a class="quiet" href="#por-dentro">Por dentro do projeto</a>
+      </div>
+    </div>
+    <figure class="screen project-screen"><img src="/assets/img/projects/ultimate-apex-640.webp" srcset="/assets/img/projects/ultimate-apex-640.webp 640w, /assets/img/projects/ultimate-apex-1280.webp 1280w" sizes="(min-width: 70rem) 600px, calc(100vw - 4rem)" alt="Página do OpenApex com a proposta do produto" width="1280" height="800" fetchpriority="high" decoding="async"></figure>
+    <dl class="facts">
+  <div><dt>idiomas no OpenApex</dt> <dd>6+</dd></div>
+<div><dt>jogos lidos pelo Ultimate Apex, F1 23, F1 24 e F1 25</dt> <dd>3+</dd></div>
+<div><dt>formas de aviso no Ultimate Apex, texto, sinal visual e som</dt> <dd>3+</dd></div>
+</dl>
+  </div>
+  <i class="core" data-core data-way="curve" aria-hidden="true"></i>
+  <i class="way way--rail" data-way="curve" aria-hidden="true"></i>
+</section>
+<section class="section parts" id="partes" data-alt="parts" aria-labelledby="partes-titulo">
+  <div class="wrap">
+    <i class="way way--parts-drop" data-way="drop" aria-hidden="true"></i>
+    <i class="way way--parts-turn" data-way="corner" aria-hidden="true"></i>
+    <header class="section-head">
+  <h2 id="partes-titulo">Duas edições</h2>
+  <p class="lede">A mesma causa em dois produtos, com públicos e tecnologias diferentes.</p>
+</header>
+    <div class="part-list" style="--count: 2">
+      <i class="way way--parts-start" data-way="corner" aria-hidden="true"></i>
+      <i class="way way--parts-end" data-way="corner" aria-hidden="true"></i>
+      <article class="card part">
+  <i class="node node--small"  aria-hidden="true"></i>
+  <h3>OpenApex</h3>
+  <p class="part-tag">Edição comunitária, código aberto</p>
+  <p>Um aplicativo leve para Windows, com suporte a F1 24 e F1 25.</p>
+  <ul class="bullets">
+  <li>Previsão de desgaste dos pneus e da janela de parada</li>
+<li>Configuração do carro por pista, em janela sobre o jogo</li>
+<li>Ajuste de estabilidade para quem joga com controle</li>
+</ul>
+  <ul class="chips" aria-label="Tecnologias">
+  <li>Python</li>
+<li>Tkinter</li>
+<li>Playwright</li>
+<li>Beautiful Soup</li>
+<li>PyInstaller</li>
+</ul>
+  <a class="button" href="https://norisilva.github.io/open-apex-ai/">Visitar o site <svg class="glyph" viewBox="0 0 15 15" aria-hidden="true"><path d="M3 12 12 3M5 3h7v7"/></svg></a>
+</article>
+<article class="card part">
+  <i class="node node--small"  aria-hidden="true"></i>
+  <h3>Ultimate Apex</h3>
+  <p class="part-tag">Edição completa, código fechado</p>
+  <p>Uma plataforma em ciclo: a pessoa corre, o Kalmetra grava, o Drive Engine analisa e aprende.</p>
+  <ul class="bullets">
+  <li>Engenheiro por voz em português e inglês</li>
+<li>Estilo de pilotagem por pista, com traçado, frenagem, marcha e bateria</li>
+<li>Análise de volta com mapa, gráficos e uma frase por curva</li>
+<li>Perfis para necessidades motoras, visuais, auditivas e de atenção</li>
+<li>Telemetria ao vivo para assistentes de IA, por MCP</li>
+</ul>
+  <ul class="chips" aria-label="Tecnologias">
+  <li>Python</li>
+<li>Qt Quick</li>
+<li>React</li>
+<li>TypeScript</li>
+<li>ZeroMQ</li>
+<li>Socket.IO</li>
+<li>Pydantic</li>
+<li>NumPy</li>
+<li>MCP</li>
+</ul>
+  <span class="soon">Em breve</span>
+</article>
+    </div>
+    <div class="card assembly">
+  <p class="formula"><span>DRY Engine</span> <i>+</i> <span>Add-ons de automobilismo</span> <i>=</i> <strong>Drive Engine</strong></p>
+  <div>
+    <p>O motor de decisão do Ultimate Apex, com o add-on da Fórmula 1. Calcula quando e por qual canal avisar cada piloto, a partir da física do carro e do tempo de reação.</p>
+    <a class="more" href="/projetos/dry-engine/">Conhecer o motor <span aria-hidden="true">→</span></a>
+  </div>
+</div>
+  </div>
+</section>
+<section class="section history" id="historia" data-alt="history" aria-labelledby="historia-titulo">
+  <div class="wrap">
+    <i class="way way--history-drop" data-way="drop" aria-hidden="true"></i>
+    <i class="way way--history-turn" data-way="corner" aria-hidden="true"></i>
+    <header class="section-head">
+  <h2 id="historia-titulo">A história do projeto</h2>
+  <p class="lede">Cada ponto é uma entrega. Escolha um para ver o que mudou, como foi medido e o que ficou de aprendizado.</p>
+</header>
+    <div class="milestones" role="radiogroup" aria-label="Entregas do projeto" style="--count: 4">
+      <i class="way way--milestones-start" data-way="corner" aria-hidden="true"></i>
+      <label class="milestone">
+  <input type="radio" name="entrega" value="0" >
+  <span class="milestone-date"><time datetime="2026-08-01">1 ago 2026</time></span>
+  <span class="milestone-title">OpenApex 2.0</span>
+  <i class="milestone-node" aria-hidden="true"></i>
+</label>
+<label class="milestone">
+  <input type="radio" name="entrega" value="1" >
+  <span class="milestone-date"><time datetime="2026-08-09">9 ago 2026</time></span>
+  <span class="milestone-title">Avisos por voz e tela</span>
+  <i class="milestone-node" aria-hidden="true"></i>
+</label>
+<label class="milestone">
+  <input type="radio" name="entrega" value="2" >
+  <span class="milestone-date"><time datetime="2026-11-29">29 nov 2026</time></span>
+  <span class="milestone-title">Análise de volta acessível</span>
+  <i class="milestone-node" aria-hidden="true"></i>
+</label>
+<label class="milestone">
+  <input type="radio" name="entrega" value="3" checked>
+  <span class="milestone-date"><time datetime="2026-12-20">20 dez 2026</time></span>
+  <span class="milestone-title">Informação na hora certa</span>
+  <i class="milestone-node" aria-hidden="true"></i>
+  <i class="way way--milestone-now" data-way="joint" aria-hidden="true"></i>
+<i class="way way--milestone-below" data-way="curve" aria-hidden="true"></i>
+</label>
+    </div>
+    <div class="deliveries">
+      <article class="card delivery" data-delivery="0">
+  <p class="delivery-date"><time datetime="2026-08-01">1 ago 2026</time></p>
+  <h3>OpenApex 2.0</h3>
+  <dl class="answers">
+    <div><dt>O que foi entregue</dt> <dd>A edição aberta traz previsão de desgaste de pneus e configuração do carro por pista, em janelas sobre o jogo.</dd></div>
+    <div><dt>Como foi medido</dt> <dd>Interface em 6+ idiomas.</dd></div>
+    <div><dt>O que ficou de aprendizado</dt> <dd>Sem esperar a calibração inicial, a primeira volta corrompia a estatística de desgaste.</dd></div>
+  </dl>
+</article>
+<article class="card delivery" data-delivery="1">
+  <p class="delivery-date"><time datetime="2026-08-09">9 ago 2026</time></p>
+  <h3>Avisos por voz e tela</h3>
+  <dl class="answers">
+    <div><dt>O que foi entregue</dt> <dd>Uma nova geração, voltada à acessibilidade motora, diz a ação por voz e repete o aviso na tela.</dd></div>
+    <div><dt>O que ficou de aprendizado</dt> <dd>Um som isolado avisava que algo mudou, mas não dizia o que fazer.</dd></div>
+  </dl>
+</article>
+<article class="card delivery" data-delivery="2">
+  <p class="delivery-date"><time datetime="2026-11-29">29 nov 2026</time></p>
+  <h3>Análise de volta acessível</h3>
+  <dl class="answers">
+    <div><dt>O que foi entregue</dt> <dd>Uma página reúne as voltas do piloto, o mapa da pista e uma frase por curva, com uso pelo teclado.</dd></div>
+    <div><dt>O que ficou de aprendizado</dt> <dd>A informação existia, mas a carga visual barrava quem tem baixa visão ou usa leitor de tela.</dd></div>
+  </dl>
+</article>
+<article class="card delivery" data-delivery="3">
+  <p class="delivery-date"><time datetime="2026-12-20">20 dez 2026</time></p>
+  <h3>Informação na hora certa</h3>
+  <dl class="answers">
+    <div><dt>O que foi entregue</dt> <dd>As janelas aparecem quando importam, e o estado do carro surge em texto e símbolo, não só em cor.</dd></div>
+    <div><dt>O que ficou de aprendizado</dt> <dd>Quem não distingue cores ficava sem a informação, e janelas fixas aumentavam a carga visual.</dd></div>
+  </dl>
+</article>
+    </div>
+  </div>
+</section>
+<section class="section inside" id="por-dentro" data-alt="inside" aria-labelledby="por-dentro-titulo">
+  <div class="wrap">
+    <i class="way way--inside-drop" data-way="drop" aria-hidden="true"></i>
+    <i class="way way--inside-turn" data-way="corner" aria-hidden="true"></i>
+    <h2 id="por-dentro-titulo">Por dentro do projeto</h2>
+    <div class="drawers">
+      <details class="card drawer" open>
+  <summary><h3>Como funciona</h3> <span class="drawer-hint">O essencial da arquitetura e das decisões.</span> <i class="toggle" aria-hidden="true"></i></summary>
+  <div class="drawer-body"><p>O jogo publica a telemetria, e cada edição a transforma em informação útil para quem pilota. O OpenApex faz isso em um único aplicativo. O Ultimate Apex separa captura, análise, janelas e painel em processos independentes e supervisionados. O Kalmetra grava as sessões. O Drive Engine responde pelas decisões e aprende com o que foi gravado.</p></div>
+</details>
+<details class="card drawer" >
+  <summary><h3>Onde se aplica</h3> <span class="drawer-hint">Cenários em que o projeto resolve um problema real.</span> <i class="toggle" aria-hidden="true"></i></summary>
+  <div class="drawer-body"><ul class="bullets">
+  <li>Pilotos de simulador com baixa visão</li>
+<li>Pilotos com limitação motora</li>
+<li>Quem joga com controle em vez de volante</li>
+<li>Planejamento de paradas pelo desgaste dos pneus</li>
+</ul></div>
+</details>
+    </div>
+  </div>
+</section>
+<section class="section others" aria-labelledby="outros-titulo">
+  <div class="wrap">
+    <h2 class="subhead" id="outros-titulo">Outros projetos</h2>
+    <div class="others-line">
+      <i class="way way--others-turn" data-way="corner" aria-hidden="true"></i>
+      <i class="way way--others-end" data-way="corner" aria-hidden="true"></i>
+      <i class="way way--others-drop" data-way="curve" aria-hidden="true"></i>
+    </div>
+    <ul class="others-list">
+      <li class="other">
+  <i class="node node--small"  aria-hidden="true"></i>
+  <figure class="screen"><img src="/assets/img/projects/dry-engine-640.webp" srcset="/assets/img/projects/dry-engine-640.webp 640w, /assets/img/projects/dry-engine-1280.webp 1280w" sizes="(min-width: 70rem) 400px, calc(100vw - 4rem)" alt="" width="1280" height="800" loading="lazy" decoding="async"></figure>
+  <h3><a href="/projetos/dry-engine/">DRY Engine</a></h3>
+  <p>Motor de decisão agnóstico, código fechado</p>
+</li>
+<li class="other">
+  <i class="node node--small"  aria-hidden="true"></i>
+  <figure class="screen"><img src="/assets/img/projects/vic-squad-builder-640.webp" srcset="/assets/img/projects/vic-squad-builder-640.webp 640w, /assets/img/projects/vic-squad-builder-1280.webp 1280w" sizes="(min-width: 70rem) 400px, calc(100vw - 4rem)" alt="" width="1280" height="800" loading="lazy" decoding="async"></figure>
+  <h3><a href="/projetos/vic-squad-builder/">Vic Squad Builder</a></h3>
+  <p>Fábrica de times agênticos</p>
+</li>
+<li class="other">
+  <i class="node node--small"  aria-hidden="true"></i>
+  <figure class="screen"><img src="/assets/img/projects/squad-engine-640.webp" srcset="/assets/img/projects/squad-engine-640.webp 640w, /assets/img/projects/squad-engine-1280.webp 1280w" sizes="(min-width: 70rem) 400px, calc(100vw - 4rem)" alt="" width="1280" height="800" loading="lazy" decoding="async"></figure>
+  <h3><a href="/projetos/squad-engine/">squad-engine</a></h3>
+  <p>Motor aberto para times agênticos</p>
+</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Links">
+      <ul class="footer-links">
+        <li><a href="https://github.com/norisilva">GitHub</a></li>
+        <li><a href="https://medium.com/@eng.nori.silva">Medium</a></li>
+        <li><a href="https://www.youtube.com/@eng.norisilva">YouTube</a></li>
+        <li><a href="https://www.linkedin.com/in/norisilva/">LinkedIn</a></li>
+        <li><a href="https://www.hackerrank.com/profile/engnorisilva">HackerRank</a></li>
+        <li><a href="mailto:norivan.oliveira@gmail.com">E-mail</a></li>
+      </ul>
+    </nav>
+    <p class="manifesto">Signatário do <a href="https://manifesto.softwarecraftsmanship.org/" lang="en">Manifesto for Software Craftsmanship</a></p>
+  </div>
+</footer>
+<div class="panel" id="ergonomia" popover role="dialog" aria-labelledby="ergonomia-titulo" data-prefs>
+  <h2 class="panel-title" id="ergonomia-titulo">Ergonomia</h2>
+  <fieldset class="choice">
+  <legend>Tema</legend>
+  <div class="segmented">
+    <label><input type="radio" name="theme" value="dark"> Escuro</label>
+<label><input type="radio" name="theme" value="light"> Claro</label>
+<label><input type="radio" name="theme" value="system"> Sistema</label>
+  </div>
+</fieldset>
+<fieldset class="choice">
+  <legend>Contraste</legend>
+  <div class="segmented">
+    <label><input type="radio" name="contrast" value="standard"> Padrão</label>
+<label><input type="radio" name="contrast" value="more"> Alto contraste (APCA)</label>
+  </div>
+</fieldset>
+<fieldset class="choice">
+  <legend>Movimento</legend>
+  <div class="segmented">
+    <label><input type="radio" name="motion" value="auto"> Automático (SO)</label>
+<label><input type="radio" name="motion" value="reduced"> Reduzido</label>
+  </div>
+</fieldset>
+<fieldset class="choice">
+  <legend>Escala do texto</legend>
+  <div class="segmented">
+    <label><input type="radio" name="scale" value="100"> 100%</label>
+<label><input type="radio" name="scale" value="112"> 112%</label>
+<label><input type="radio" name="scale" value="125"> 125%</label>
+  </div>
+</fieldset>
+</div>
+<dialog class="palette" id="paleta" aria-label="Paleta de comandos" data-palette>
+  <label class="visually-hidden" for="paleta-busca">Buscar seção, projeto, palestra ou ação</label>
+  <input class="palette-input" id="paleta-busca" type="text" role="combobox" aria-expanded="true" aria-controls="paleta-lista" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Buscar seção, projeto, palestra ou ação">
+  <ul class="palette-list" id="paleta-lista" role="listbox" tabindex="-1" aria-label="Resultados"></ul>
+  <p class="palette-empty" role="status" data-empty="Nada encontrado."></p>
+  <p class="palette-keys" aria-hidden="true">
+    <span><kbd>↑</kbd> <kbd>↓</kbd> navegar</span>
+    <span><kbd>Enter</kbd> abrir</span>
+    <span><kbd>Esc</kbd> fechar</span>
+  </p>
+  <template>
+  <a data-find="Seção" href="/#trajetoria">Trajetória</a>
+<a data-find="Seção" href="/#entrega">Ritmo de entrega</a>
+<a data-find="Seção" href="/#metodo">Método</a>
+<a data-find="Seção" href="/#observabilidade">Observabilidade e IA</a>
+<a data-find="Seção" href="/#agentes">Times agênticos</a>
+<a data-find="Seção" href="/#comunidade">Comunidade</a>
+<a data-find="Seção" href="/#acessibilidade">Acessibilidade</a>
+<a data-find="Seção" href="/#projetos">Projetos</a>
+<a data-find="Seção" href="/#conteudo">Conteúdo</a>
+<a data-find="Seção" href="/#parceria">Pesquisa em parceria</a>
+  <a data-find="Projeto" href="/projetos/vic-squad-builder/">Vic Squad Builder</a>
+<a data-find="Projeto" href="/projetos/squad-engine/">squad-engine</a>
+<a data-find="Projeto" href="/projetos/kalmetra/">Kalmetra</a>
+<a data-find="Projeto" href="/projetos/ultimate-apex/">Ultimate Apex · OpenApex</a>
+<a data-find="Projeto" href="/projetos/dry-engine/">DRY Engine</a>
+  <button type="button" data-find="Ação" data-action="switch-language">Mudar para inglês</button>
+  <button type="button" data-find="Ação" data-action="copy-email" data-toast="E-mail copiado">Copiar e-mail</button>
+  <a data-find="Ação" href="https://github.com/norisilva">Abrir o GitHub</a>
+  <a data-find="Ação" href="https://www.linkedin.com/in/norisilva/">Abrir o LinkedIn</a>
+  <button type="button" data-find="Ação" data-action="cycle-pref" data-pref="theme" data-supports="(color: light-dark(white, black))">Alternar tema</button>
+<button type="button" data-find="Ação" data-action="cycle-pref" data-pref="contrast" >Alternar contraste</button>
+<button type="button" data-find="Ação" data-action="cycle-pref" data-pref="motion" >Alternar movimento</button>
+<button type="button" data-find="Ação" data-action="cycle-pref" data-pref="scale" >Alternar escala do texto</button>
+</template>
+</dialog>
+<p class="toast" role="status" data-toast-region></p>
+</body>
+</html>

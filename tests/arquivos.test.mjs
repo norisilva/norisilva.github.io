@@ -1,0 +1,90 @@
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, statSync } from "node:fs";
+import { test } from "node:test";
+import { DOCUMENTS, ROOT, attributeValues, gzipSize, read } from "./helpers.mjs";
+
+const KB = 1024;
+const SITE_PREFIX = "https://norisilva.github.io";
+const OWN_CODE = ["assets/css", "assets/js", "build", "content", "cloudflare", "tests"];
+
+const filesIn = (folder) =>
+  readdirSync(`${ROOT}/${folder}`, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => `${entry.parentPath.replaceAll("\\", "/")}/${entry.name}`.split(`/${folder}/`).pop())
+    .map((path) => `${folder}/${path}`);
+
+const assets = filesIn("assets");
+const codeOf = (extension) => assets.filter((file) => file.endsWith(extension)).map(read).join("\n");
+const css = codeOf(".css");
+const scripts = codeOf(".js");
+const pages = DOCUMENTS.map(({ html }) => html).join("\n");
+
+function localPaths(html) {
+  const single = ["src", "href", "content"].flatMap((name) => attributeValues(html, name)).map((value) => value.replace(SITE_PREFIX, ""));
+  const sets = attributeValues(html, "srcset").flatMap((value) => value.split(",").map((candidate) => candidate.trim().split(/\s+/)[0]));
+  return [...new Set([...single, ...sets].filter((path) => path.startsWith("/assets/")).map((path) => path.split("?")[0]))];
+}
+
+function staticGraph(name, seen = new Set()) {
+  if (seen.has(name)) return seen;
+  seen.add(name);
+  for (const [, next] of read(`assets/js/${name}`).matchAll(/^(?:import|export)\s(?:[^"';]*\sfrom\s*)?"\.\/([\w-]+\.js)/gm)) staticGraph(next, seen);
+  return seen;
+}
+
+const weight = (files) => files.reduce((sum, file) => sum + gzipSize(file), 0);
+
+for (const { name, html } of DOCUMENTS) {
+  test(`${name}: todo arquivo que a página aponta existe`, () => {
+    assert.deepEqual(localPaths(html).filter((path) => !existsSync(`${ROOT}${path}`)), []);
+  });
+}
+
+test("todo arquivo que o CSS aponta existe", () => {
+  const paths = [...css.matchAll(/url\("([^"#][^"]*)"\)/g)].map((match) => match[1]);
+  assert.ok(paths.length > 0);
+  assert.deepEqual(paths.filter((path) => !existsSync(`${ROOT}${path}`)), []);
+});
+
+test("nenhum arquivo de assets fica sem uso", () => {
+  const isUsed = (file) => pages.includes(`/${file}`) || css.includes(`/${file}`) || scripts.includes(`"./${file.split("/").pop()}"`) || file.endsWith("-OFL.txt");
+  assert.deepEqual(assets.filter((file) => !isUsed(file)), []);
+});
+
+test("CSS e módulos usam um só carimbo de versão", () => {
+  const stamps = [...pages.matchAll(/\/assets\/(?:css|js)\/[\w-]+\.(?:css|js)\?v=([0-9a-f]+)/g)].map((match) => match[1]);
+  assert.equal(new Set(stamps).size, 1);
+});
+
+test("o JavaScript inicial fica abaixo de 10 KB comprimido e o total abaixo de 25 KB", () => {
+  const initial = [...staticGraph("main.js")].map((name) => `assets/js/${name}`);
+  assert.ok(weight(initial) < 10 * KB, `${weight(initial)} bytes`);
+  const all = assets.filter((file) => file.endsWith(".js"));
+  assert.ok(weight(all) < 25 * KB, `${weight(all)} bytes`);
+});
+
+for (const { name, file, html } of DOCUMENTS) {
+  test(`${name}: menos de 16 KB de CSS e de 40 KB de HTML, comprimidos`, () => {
+    const sheets = localPaths(html).filter((path) => path.endsWith(".css")).map((path) => path.slice(1));
+    assert.ok(sheets.length > 0);
+    assert.ok(weight(sheets) < 16 * KB, `${weight(sheets)} bytes de CSS`);
+    assert.ok(gzipSize(file) < 40 * KB, `${gzipSize(file)} bytes de HTML`);
+  });
+}
+
+test("a fonte fica abaixo de 40 KB e nenhuma imagem passa de 170 KB", () => {
+  assert.ok(statSync(`${ROOT}/assets/fonts/onest-latin-wght.woff2`).size < 40 * KB);
+  for (const file of assets.filter((path) => path.startsWith("assets/img/"))) assert.ok(statSync(`${ROOT}/${file}`).size < 170 * KB, file);
+});
+
+test("o projeto não tem dependências", () => {
+  const manifest = JSON.parse(read("package.json"));
+  assert.deepEqual([manifest.dependencies, manifest.devDependencies], [undefined, undefined]);
+});
+
+test("o código não tem comentários", () => {
+  const withoutStrings = (line) => line.replace(/(["'`])(?:\\.|(?!\1).)*\1/g, "").replaceAll("://", "");
+  const isCommented = (line) => /(?:^|\s)\/\/|\/\*/.test(withoutStrings(line));
+  const files = OWN_CODE.flatMap(filesIn).filter((file) => /\.(css|m?js)$/.test(file));
+  assert.deepEqual(files.filter((file) => read(file).split("\n").some(isCommented)), []);
+});

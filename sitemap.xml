@@ -10,4 +10,54 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://norisilva.github.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://norisilva.github.io/en/"/>
   </url>
+  <url>
+    <loc>https://norisilva.github.io/projetos/vic-squad-builder/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://norisilva.github.io/projetos/vic-squad-builder/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norisilva.github.io/en/projects/vic-squad-builder/"/>
+  </url>
+  <url>
+    <loc>https://norisilva.github.io/en/projects/vic-squad-builder/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://norisilva.github.io/projetos/vic-squad-builder/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norisilva.github.io/en/projects/vic-squad-builder/"/>
+  </url>
+  <url>
+    <loc>https://norisilva.github.io/projetos/squad-engine/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://norisilva.github.io/projetos/squad-engine/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norisilva.github.io/en/projects/squad-engine/"/>
+  </url>
+  <url>
+    <loc>https://norisilva.github.io/en/projects/squad-engine/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://norisilva.github.io/projetos/squad-engine/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norisilva.github.io/en/projects/squad-engine/"/>
+  </url>
+  <url>
+    <loc>https://norisilva.github.io/projetos/kalmetra/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://norisilva.github.io/projetos/kalmetra/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norisilva.github.io/en/projects/kalmetra/"/>
+  </url>
+  <url>
+    <loc>https://norisilva.github.io/en/projects/kalmetra/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://norisilva.github.io/projetos/kalmetra/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norisilva.github.io/en/projects/kalmetra/"/>
+  </url>
+  <url>
+    <loc>https://norisilva.github.io/projetos/ultimate-apex/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://norisilva.github.io/projetos/ultimate-apex/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norisilva.github.io/en/projects/ultimate-apex/"/>
+  </url>
+  <url>
+    <loc>https://norisilva.github.io/en/projects/ultimate-apex/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://norisilva.github.io/projetos/ultimate-apex/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norisilva.github.io/en/projects/ultimate-apex/"/>
+  </url>
+  <url>
+    <loc>https://norisilva.github.io/projetos/dry-engine/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://norisilva.github.io/projetos/dry-engine/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norisilva.github.io/en/projects/dry-engine/"/>
+  </url>
+  <url>
+    <loc>https://norisilva.github.io/en/projects/dry-engine/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://norisilva.github.io/projetos/dry-engine/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norisilva.github.io/en/projects/dry-engine/"/>
+  </url>
 </urlset>

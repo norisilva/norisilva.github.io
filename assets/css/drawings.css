@@ -1,0 +1,265 @@
+.figure-card {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--card-pad);
+}
+
+.figure-card > :not(.figure, .way) {
+  margin-inline: var(--card-pad);
+}
+
+.figure-card > p {
+  margin-top: 0.5rem;
+  font-size: var(--text-small);
+}
+
+.figure {
+  position: relative;
+  display: grid;
+  align-content: start;
+  flex: 1;
+  margin-bottom: 1.5rem;
+}
+
+.figure > .drawing {
+  width: 100%;
+}
+
+.marks {
+  position: relative;
+  height: 1.6rem;
+  color: var(--ink);
+  font-size: var(--text-label);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.marks li {
+  position: absolute;
+  left: var(--x);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1.6rem;
+  color: var(--ink);
+  font-size: var(--text-label);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.legend-item::before {
+  content: "";
+  flex: none;
+  width: 1.25rem;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--cool);
+}
+
+.legend-item--gold::before {
+  background: var(--accent-line);
+}
+
+.legend-item--bad::before {
+  background: var(--bad);
+}
+
+.legend-item--tick::before {
+  width: 3px;
+  height: 0.9rem;
+}
+
+.legend-item--node::before {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid var(--accent-pale);
+  border-radius: 50%;
+  background: var(--lens);
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 0.875rem;
+  background: linear-gradient(var(--tile-top), var(--tile-bottom));
+  box-shadow: 0 0 1.6rem var(--glow-warm);
+}
+
+.logo img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+}
+
+.logo--large {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+.logo--small {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.65rem;
+  box-shadow: none;
+}
+
+.drawing {
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.drawing text {
+  fill: var(--ink);
+  font-weight: 600;
+}
+
+.luminous {
+  stroke-width: 2.2;
+  filter: drop-shadow(0 0 5px var(--tone-glow));
+}
+
+.luminous--gold {
+  --tone: var(--accent-line);
+  --tone-glow: var(--glow);
+  stroke: var(--tone);
+}
+
+.luminous--blue {
+  --tone: var(--cool);
+  --tone-glow: var(--cool-glow);
+  stroke: var(--tone);
+}
+
+.luminous--bad {
+  --tone: var(--bad);
+  --tone-glow: var(--bad);
+  stroke: var(--tone);
+}
+
+.strand {
+  stroke-width: 1;
+  stroke-opacity: 0.5;
+}
+
+.strand--cool {
+  stroke: color-mix(in oklab, var(--cool-glow), var(--cool));
+}
+
+.strand--warm {
+  stroke: var(--accent-line);
+}
+
+.axis {
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.limit {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 6;
+}
+
+.line--faint {
+  stroke-opacity: 0.55;
+}
+
+.line--strong {
+  stroke-width: 3;
+}
+
+.line--thin {
+  stroke-width: 1.3;
+}
+
+.line--pale {
+  stroke: var(--beam-core);
+}
+
+.aura {
+  stroke: none;
+  filter: blur(22px);
+  opacity: 0.3;
+}
+
+.aura--cool {
+  fill: var(--cool-glow);
+}
+
+.aura--warm {
+  fill: var(--glow);
+  opacity: 0.45;
+}
+
+.drawn-node {
+  filter: drop-shadow(0 0 8px var(--glow));
+}
+
+.drawn-node circle {
+  fill: var(--lens-mid);
+  stroke: var(--accent-pale);
+  stroke-width: 2.4;
+}
+
+.drawn-node .drawn-node-heart {
+  fill: var(--lens-light);
+  stroke: none;
+}
+
+.bar--deep {
+  fill: color-mix(in oklab, var(--cool-glow) 80%, var(--cool));
+}
+
+.bar--cool {
+  fill: var(--cool);
+}
+
+.bar--warm {
+  fill: var(--accent);
+}
+
+.bar--muted {
+  fill: color-mix(in oklab, var(--ink) 28%, transparent);
+}
+
+.spot {
+  fill: var(--ink);
+}
+
+.spot--warm {
+  fill: var(--accent-text);
+}
+
+.spot--cool {
+  fill: var(--cool-pale);
+}
+
+.guess {
+  stroke: var(--cool-pale);
+  stroke-width: 1.6;
+  stroke-opacity: 0.7;
+  stroke-dasharray: 3 5;
+}
+
+.contrast-ring {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+:root[data-contrast="more"] .strand {
+  stroke-opacity: 0.8;
+}
