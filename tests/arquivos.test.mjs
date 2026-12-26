@@ -20,7 +20,7 @@ const scripts = codeOf(".js");
 const pages = DOCUMENTS.map(({ html }) => html).join("\n");
 
 function localPaths(html) {
-  const single = ["src", "href", "content"].flatMap((name) => attributeValues(html, name)).map((value) => value.replace(SITE_PREFIX, ""));
+  const single = ["src", "href", "content", "data-light"].flatMap((name) => attributeValues(html, name)).map((value) => value.replace(SITE_PREFIX, ""));
   const sets = attributeValues(html, "srcset").flatMap((value) => value.split(",").map((candidate) => candidate.trim().split(/\s+/)[0]));
   return [...new Set([...single, ...sets].filter((path) => path.startsWith("/assets/")).map((path) => path.split("?")[0]))];
 }
@@ -37,6 +37,14 @@ const weight = (files) => files.reduce((sum, file) => sum + gzipSize(file), 0);
 for (const { name, html } of DOCUMENTS) {
   test(`${name}: todo arquivo que a página aponta existe`, () => {
     assert.deepEqual(localPaths(html).filter((path) => !existsSync(`${ROOT}${path}`)), []);
+  });
+}
+
+for (const { name, html } of DOCUMENTS) {
+  test(`${name}: toda classe usada em um desenho tem estilo nas folhas da página`, () => {
+    const styles = localPaths(html).filter((path) => path.endsWith(".css")).map((path) => read(path.slice(1))).join("\n");
+    const drawn = (html.match(/<svg\b[\s\S]*?<\/svg>/g) ?? []).flatMap((svg) => attributeValues(svg, "class")).flatMap((value) => value.split(/\s+/));
+    assert.deepEqual([...new Set(drawn)].filter((name) => !new RegExp(`\\.${name}(?![\\w-])`).test(styles)), []);
   });
 }
 

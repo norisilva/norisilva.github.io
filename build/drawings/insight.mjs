@@ -7,7 +7,7 @@ const SPIKE_REACH = 28;
 
 const metric = (x) => 80 - Math.sin((x + 128) / 31) * 5 - Math.sin((x + 128) / 11.5 + 1) * 3 - 62 * Math.exp(-(((x - SPIKE_X) / 20) ** 2));
 
-const bar = ({ x, y, width, height = 10, tone }) => html`<rect class="bar bar--${tone}" x="${x}" y="${y}" width="${width}" height="${height}" rx="${height / 2}"/>`;
+const bar = ({ x, y, width, height = 10, tone }) => html`<rect class="bar--${tone}" x="${x}" y="${y}" width="${width}" height="${height}" rx="${height / 2}"/>`;
 
 const TRACES = [
   { x: 0, y: 126, width: 410, tone: "deep" },

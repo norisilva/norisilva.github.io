@@ -2,6 +2,8 @@ const GITHUB = "https://github.com/norisilva";
 
 export const SITE = "https://norisilva.github.io";
 
+export const OWNER = "Nori Silva";
+
 export const EXTERNAL = Object.freeze({
   github: GITHUB,
   repositories: `${GITHUB}?tab=repositories`,

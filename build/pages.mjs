@@ -1,14 +1,17 @@
 import en from "../content/en.mjs";
-import { SITE } from "../content/links.mjs";
+import { OWNER, SITE } from "../content/links.mjs";
 import { projects } from "../content/projects/index.mjs";
 import pt from "../content/pt.mjs";
 import { toText } from "./html.mjs";
 import { createStamp } from "./stamp.mjs";
-import { document, person } from "./views/document.mjs";
+import { homeData, projectData } from "./structured-data.mjs";
+import { document } from "./views/document.mjs";
 import { home } from "./views/home/index.mjs";
 import { projectPage } from "./views/project/index.mjs";
 
 const LANGUAGES = { pt, en };
+
+const shareOf = (name, alt) => ({ image: `/assets/img/share/${name}.jpg`, alt });
 
 const fileOf = (path) => `${path.slice(1)}index.html`;
 
@@ -25,10 +28,10 @@ function homePage(language, context) {
     path: t.root,
     title: t.meta.title,
     description: t.meta.description,
-    styles: ["drawings", "home"],
-    share: `home-${language}`,
+    styles: ["drawings", "home", "people"],
+    share: shareOf(`home-${language}`, `${OWNER}: ${t.hero.title}`),
     type: "profile",
-    structuredData: person(t),
+    structuredData: homeData(t),
   };
   return { path: t.root, html: toText(document({ ...page, main: home(page) })) };
 }
@@ -41,14 +44,13 @@ function projectPageOf(project, language, context) {
     project,
     paths: { pt: pathIn(pt), en: pathIn(en) },
     path: pathIn(t),
-    title: `${project.name} · Nori Silva`,
-    description: project.lead,
+    title: `${project.search.title} · ${OWNER}`,
+    description: project.search.description,
     styles: project.scenes ? ["drawings", "project", "engine"] : ["project"],
-    share: `${project.slug}-${language}`,
+    share: shareOf(`${project.slug}-${language}`, `${project.name}: ${project.tag}`),
     type: "article",
-    structuredData: { "@type": "CreativeWork", name: project.name, description: project.lead, url: `${SITE}${pathIn(t)}`, author: person(t) },
   };
-  return { path: page.path, html: toText(document({ ...page, main: projectPage(page) })) };
+  return { path: page.path, html: toText(document({ ...page, structuredData: projectData(page), main: projectPage(page) })) };
 }
 
 function pagesIn(language, stamped) {
@@ -63,7 +65,7 @@ const alternateLink = (language, path) => `    <xhtml:link rel="alternate" hrefl
 
 function sitemap(portuguese, english) {
   const entries = portuguese.flatMap((page, index) => {
-    const links = [alternateLink("pt-BR", page.path), alternateLink("en", english[index].path)].join("\n");
+    const links = [alternateLink("pt-BR", page.path), alternateLink("en", english[index].path), alternateLink("x-default", page.path)].join("\n");
     return [page, english[index]].map(({ path }) => `  <url>\n    <loc>${SITE}${path}</loc>\n${links}\n  </url>`);
   });
   return `<?xml version="1.0" encoding="UTF-8"?>

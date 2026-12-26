@@ -3,6 +3,7 @@ import { paintBursts } from "./burst.js";
 import { followPointerOnCards } from "./card-glow.js";
 import { keepPlaceOnLanguageSwitch, switchLanguage } from "./language-switch.js";
 import { cyclePreference, startPreferences } from "./preferences.js";
+import { prepareTalk, toggleTalk } from "./talk.js";
 import { paintTerrain } from "./terrain.js";
 import { announce } from "./toast.js";
 
@@ -33,6 +34,7 @@ const actions = {
   "copy-email": copyEmail,
   "show-whatsapp": showWhatsapp,
   "switch-language": switchLanguage,
+  "toggle-talk": toggleTalk,
   "cycle-pref": (source) => announce(cyclePreference(source.dataset.pref)),
 };
 
@@ -60,6 +62,7 @@ startPreferences();
 showAppleKeys();
 keepPlaceOnLanguageSwitch();
 followPointerOnCards();
+prepareTalk();
 drawBeam();
 paintBursts();
 paintTerrain();

@@ -1,8 +1,9 @@
-import { EXTERNAL } from "../../content/links.mjs";
+import { EXTERNAL, OWNER } from "../../content/links.mjs";
+import { brandMark } from "../drawings/brand.mjs";
 import { html, raw } from "../html.mjs";
 
-const NAVIGATION = ["career", "method", "agents", "projects", "content"];
-const SEARCHABLE = ["career", "pace", "method", "insight", "agents", "community", "accessibility", "projects", "content", "partnership"];
+const NAVIGATION = ["career", "people", "method", "agents", "projects", "content"];
+const SEARCHABLE = ["career", "people", "pace", "method", "insight", "agents", "community", "accessibility", "projects", "content", "partnership"];
 
 const personIcon = raw('<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="3" r="1.4"/><path d="M3 6h10M8 6v4M8 10l-2.5 4.5M8 10l2.5 4.5"/></svg>');
 const searchIcon = raw('<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>');
@@ -20,7 +21,7 @@ function languageLinks({ t, paths }) {
 
 export const header = ({ t, paths }) => html`<header class="site-header">
   <div class="wrap header-bar">
-    <a class="brand" href="${t.root}">Nori Silva</a>
+    <a class="brand" href="${t.root}">${brandMark()} ${OWNER}</a>
     <nav class="site-nav" aria-label="${t.ui.sections}">
       ${NAVIGATION.map((name) => html`<a href="${sectionLink(t, name)}">${t[name].nav}</a>`)}
     </nav>

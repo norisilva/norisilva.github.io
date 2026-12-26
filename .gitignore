@@ -3,3 +3,4 @@ capturas/
 node_modules/
 .wrangler/
 .dev.vars*
+content/videos/

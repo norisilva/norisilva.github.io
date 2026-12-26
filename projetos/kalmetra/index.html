@@ -3,18 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kalmetra · Nori Silva</title>
-<meta name="description" content="Plataforma aberta de engenharia de telemetria, com replay determinístico e um módulo dedicado à acessibilidade.">
+<title>Kalmetra: plataforma aberta de telemetria de jogos · Nori Silva</title>
+<meta name="description" content="Plataforma aberta de telemetria de jogos, com API REST, SDKs em Python e TypeScript, replay determinístico e um módulo dedicado à acessibilidade.">
+<meta name="robots" content="max-image-preview:large">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#05070d">
 <link rel="canonical" href="https://norisilva.github.io/projetos/kalmetra/">
 <link rel="alternate" hreflang="pt-BR" href="https://norisilva.github.io/projetos/kalmetra/">
 <link rel="alternate" hreflang="en" href="https://norisilva.github.io/en/projects/kalmetra/">
 <link rel="alternate" hreflang="x-default" href="https://norisilva.github.io/projetos/kalmetra/">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script>
   (function (root) {
     var saved = {};
+    root.setAttribute("data-scripted", "on");
     try {
       saved = JSON.parse(localStorage.getItem("ns:prefs")) || {};
       ["theme","contrast","motion","scale"].forEach(function (name) {
@@ -27,18 +31,19 @@
   })(document.documentElement);
 </script>
 <link rel="preload" href="/assets/fonts/onest-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/tokens.css?v=d44969e6">
-<link rel="stylesheet" href="/assets/css/site.css?v=d44969e6">
-<link rel="stylesheet" href="/assets/css/project.css?v=d44969e6">
-<script type="importmap">{"imports":{"/assets/js/beam-path.js":"/assets/js/beam-path.js?v=d44969e6","/assets/js/beam.js":"/assets/js/beam.js?v=d44969e6","/assets/js/burst-worker.js":"/assets/js/burst-worker.js?v=d44969e6","/assets/js/burst.js":"/assets/js/burst.js?v=d44969e6","/assets/js/card-glow.js":"/assets/js/card-glow.js?v=d44969e6","/assets/js/filaments.js":"/assets/js/filaments.js?v=d44969e6","/assets/js/landscape.js":"/assets/js/landscape.js?v=d44969e6","/assets/js/language-switch.js":"/assets/js/language-switch.js?v=d44969e6","/assets/js/main.js":"/assets/js/main.js?v=d44969e6","/assets/js/painter.js":"/assets/js/painter.js?v=d44969e6","/assets/js/palette.js":"/assets/js/palette.js?v=d44969e6","/assets/js/partnership.js":"/assets/js/partnership.js?v=d44969e6","/assets/js/preferences.js":"/assets/js/preferences.js?v=d44969e6","/assets/js/prefs.js":"/assets/js/prefs.js?v=d44969e6","/assets/js/random.js":"/assets/js/random.js?v=d44969e6","/assets/js/search.js":"/assets/js/search.js?v=d44969e6","/assets/js/stage.js":"/assets/js/stage.js?v=d44969e6","/assets/js/terrain-worker.js":"/assets/js/terrain-worker.js?v=d44969e6","/assets/js/terrain.js":"/assets/js/terrain.js?v=d44969e6","/assets/js/toast.js":"/assets/js/toast.js?v=d44969e6"}}</script>
-<script type="module" src="/assets/js/main.js?v=d44969e6"></script>
+<link rel="stylesheet" href="/assets/css/tokens.css?v=ab5456a5">
+<link rel="stylesheet" href="/assets/css/site.css?v=ab5456a5">
+<link rel="stylesheet" href="/assets/css/project.css?v=ab5456a5">
+<script type="importmap">{"imports":{"/assets/js/beam-path.js":"/assets/js/beam-path.js?v=ab5456a5","/assets/js/beam.js":"/assets/js/beam.js?v=ab5456a5","/assets/js/burst-worker.js":"/assets/js/burst-worker.js?v=ab5456a5","/assets/js/burst.js":"/assets/js/burst.js?v=ab5456a5","/assets/js/card-glow.js":"/assets/js/card-glow.js?v=ab5456a5","/assets/js/clock.js":"/assets/js/clock.js?v=ab5456a5","/assets/js/filaments.js":"/assets/js/filaments.js?v=ab5456a5","/assets/js/landscape.js":"/assets/js/landscape.js?v=ab5456a5","/assets/js/language-switch.js":"/assets/js/language-switch.js?v=ab5456a5","/assets/js/main.js":"/assets/js/main.js?v=ab5456a5","/assets/js/painter.js":"/assets/js/painter.js?v=ab5456a5","/assets/js/palette.js":"/assets/js/palette.js?v=ab5456a5","/assets/js/partnership.js":"/assets/js/partnership.js?v=ab5456a5","/assets/js/preferences.js":"/assets/js/preferences.js?v=ab5456a5","/assets/js/prefs.js":"/assets/js/prefs.js?v=ab5456a5","/assets/js/random.js":"/assets/js/random.js?v=ab5456a5","/assets/js/scene.js":"/assets/js/scene.js?v=ab5456a5","/assets/js/search.js":"/assets/js/search.js?v=ab5456a5","/assets/js/stage.js":"/assets/js/stage.js?v=ab5456a5","/assets/js/talk.js":"/assets/js/talk.js?v=ab5456a5","/assets/js/terrain-worker.js":"/assets/js/terrain-worker.js?v=ab5456a5","/assets/js/terrain.js":"/assets/js/terrain.js?v=ab5456a5","/assets/js/toast.js":"/assets/js/toast.js?v=ab5456a5"}}</script>
+<script type="module" src="/assets/js/main.js?v=ab5456a5" onerror="document.documentElement.removeAttribute('data-scripted')"></script>
 <meta property="og:type" content="article">
-<meta property="og:title" content="Kalmetra · Nori Silva">
-<meta property="og:description" content="Plataforma aberta de engenharia de telemetria, com replay determinístico e um módulo dedicado à acessibilidade.">
+<meta property="og:title" content="Kalmetra: plataforma aberta de telemetria de jogos · Nori Silva">
+<meta property="og:description" content="Plataforma aberta de telemetria de jogos, com API REST, SDKs em Python e TypeScript, replay determinístico e um módulo dedicado à acessibilidade.">
 <meta property="og:url" content="https://norisilva.github.io/projetos/kalmetra/">
 <meta property="og:image" content="https://norisilva.github.io/assets/img/share/kalmetra-pt.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kalmetra: Telemetria aberta">
 <meta property="og:site_name" content="Nori Silva">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:locale:alternate" content="en_US">
@@ -46,37 +51,43 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "CreativeWork",
-  "name": "Kalmetra",
-  "description": "Plataforma aberta de engenharia de telemetria, com replay determinístico e um módulo dedicado à acessibilidade.",
-  "url": "https://norisilva.github.io/projetos/kalmetra/",
-  "author": {
-    "@type": "Person",
-    "name": "Nori Silva",
-    "jobTitle": "Especialista em Engenharia de Software",
-    "url": "https://norisilva.github.io/",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Uberlândia",
-      "addressRegion": "MG",
-      "addressCountry": "BR"
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Nori Silva",
+          "item": "https://norisilva.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kalmetra",
+          "item": "https://norisilva.github.io/projetos/kalmetra/"
+        }
+      ]
     },
-    "knowsAbout": [
-      "Engenharia de software",
-      "Arquitetura evolutiva",
-      "Liderança técnica",
-      "Engenharia agêntica",
-      "Observabilidade",
-      "Acessibilidade"
-    ],
-    "sameAs": [
-      "https://www.linkedin.com/in/norisilva/",
-      "https://github.com/norisilva",
-      "https://medium.com/@eng.nori.silva",
-      "https://www.youtube.com/@eng.norisilva",
-      "https://www.hackerrank.com/profile/engnorisilva"
-    ]
-  }
+    {
+      "@type": "CreativeWork",
+      "name": "Kalmetra",
+      "description": "Plataforma aberta de telemetria de jogos, com API REST, SDKs em Python e TypeScript, replay determinístico e um módulo dedicado à acessibilidade.",
+      "url": "https://norisilva.github.io/projetos/kalmetra/",
+      "image": "https://norisilva.github.io/assets/img/share/kalmetra-pt.jpg",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@id": "https://norisilva.github.io/#site"
+      },
+      "author": {
+        "@type": "Person",
+        "@id": "https://norisilva.github.io/#nori",
+        "name": "Nori Silva",
+        "url": "https://norisilva.github.io/"
+      },
+      "sameAs": "https://norisilva.github.io/kalmetra/"
+    }
+  ]
 }
 </script>
 </head>
@@ -84,9 +95,13 @@
 <a class="skip" href="#principal">Pular para o conteúdo</a>
 <header class="site-header">
   <div class="wrap header-bar">
-    <a class="brand" href="/">Nori Silva</a>
+    <a class="brand" href="/"><svg class="mark" viewBox="9 8 46 48" aria-hidden="true">
+<g class="mark-origin"><path class="mark-threads" d="M15 21.5C25 24.5 38 41 49 50M15 27.3C25.7 30.3 37.3 42.7 49 50M15 33.2C26.3 36.2 36.7 44.3 49 50M15 39C27 42 36 46 49 50"/><path d="M15 51V14"/></g>
+<g class="mark-way"><path d="M15 14C24 18 38 40 49 50V14"/><path class="mark-heart" d="M15 14C24 18 38 40 49 50V14"/></g>
+</svg> Nori Silva</a>
     <nav class="site-nav" aria-label="Seções">
       <a href="/#trajetoria">Trajetória</a>
+<a href="/#pessoas">Lado humano</a>
 <a href="/#metodo">Método</a>
 <a href="/#agentes">Times agênticos</a>
 <a href="/#projetos">Projetos</a>
@@ -372,6 +387,7 @@
   </p>
   <template>
   <a data-find="Seção" href="/#trajetoria">Trajetória</a>
+<a data-find="Seção" href="/#pessoas">Lado humano</a>
 <a data-find="Seção" href="/#entrega">Ritmo de entrega</a>
 <a data-find="Seção" href="/#metodo">Método</a>
 <a data-find="Seção" href="/#observabilidade">Observabilidade e IA</a>

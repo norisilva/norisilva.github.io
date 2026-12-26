@@ -150,6 +150,91 @@
   stroke: var(--tone);
 }
 
+.light-source {
+  position: absolute;
+}
+
+.light--gold {
+  --light: var(--accent-line);
+  --light-heart: var(--beam-core);
+  --light-glow: var(--glow);
+  --lens-tone: var(--lens-mid);
+  --lens-edge: var(--lens-deep);
+}
+
+.light--cool {
+  --light: var(--cool);
+  --light-heart: color-mix(in oklab, var(--cool-pale), var(--lens-light) 55%);
+  --light-glow: var(--cool-glow);
+  --lens-tone: var(--cool);
+  --lens-edge: var(--cool-glow);
+}
+
+.lens-heart {
+  stop-color: var(--lens-light);
+}
+
+.lens-middle {
+  stop-color: var(--lens-tone);
+}
+
+.lens-rim {
+  stop-color: var(--lens-edge);
+}
+
+.pool-heart,
+.pool-middle,
+.pool-rim {
+  stop-color: var(--light-glow);
+}
+
+.pool-heart {
+  stop-opacity: 0.55;
+}
+
+.pool-middle {
+  stop-opacity: 0.16;
+}
+
+.pool-rim {
+  stop-opacity: 0;
+}
+
+.lit {
+  stroke: none;
+}
+
+.glow-halo {
+  stroke: var(--light-glow);
+}
+
+.glow-edge {
+  stroke: var(--light);
+  stroke-opacity: 0.85;
+}
+
+.glow-heart {
+  stroke: var(--light-heart);
+}
+
+.glow--dashed {
+  stroke-dasharray: 9 7;
+}
+
+.glow--dotted {
+  stroke-dasharray: 2 7;
+}
+
+.orb-ring {
+  stroke: var(--light);
+  stroke-opacity: 0.75;
+  stroke-width: 1.5;
+}
+
+.orb-ring--far {
+  stroke-opacity: 0.35;
+}
+
 .strand {
   stroke-width: 1;
   stroke-opacity: 0.5;
@@ -258,6 +343,10 @@
 .contrast-ring {
   stroke: var(--ink);
   stroke-width: 3;
+}
+
+:root[data-contrast="more"] .glow-halo {
+  display: none;
 }
 
 :root[data-contrast="more"] .strand {

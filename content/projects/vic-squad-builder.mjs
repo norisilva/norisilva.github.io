@@ -115,6 +115,10 @@ export default {
   ],
   pt: {
     name: "Vic Squad Builder",
+    search: {
+      title: "Vic Squad Builder: times agênticos no repositório",
+      description: "Projeta, monta e governa times agênticos dentro do repositório. Papéis de produto, arquitetura, desenvolvimento e QA, com aprovação humana em cada fase.",
+    },
     tag: "Fábrica de times agênticos",
     brief: "Projeta, monta e governa times agênticos, com revisão humana no fluxo.",
     lead: "Projeta, monta e governa times agênticos dentro do repositório, com revisão humana em cada fase.",
@@ -135,6 +139,10 @@ export default {
   },
   en: {
     name: "Vic Squad Builder",
+    search: {
+      title: "Vic Squad Builder: agentic teams in your repository",
+      description: "Designs, assembles and governs agentic teams inside the repository. Product, architecture, development and QA roles, with human approval in every phase.",
+    },
     tag: "Agentic team factory",
     brief: "Designs, assembles and governs agentic teams, with human review in the flow.",
     lead: "Designs, assembles and governs agentic teams inside the repository, with human review in every phase.",

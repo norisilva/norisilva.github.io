@@ -28,6 +28,12 @@ export const section = ({ content, alternate, name, body }) => html`<section cla
   </div>
 </section>`;
 
+export const figureCard = ({ drawing, title, summary }) => html`<li class="card figure-card">
+  <div class="figure">${drawing}</div>
+  <h3>${title}</h3>
+  <p>${summary}</p>
+</li>`;
+
 export function cover({ slug, alt, eager = false, sizes }) {
   const source = (width) => `/assets/img/projects/${slug}-${width}.webp`;
   const loading = eager ? html`fetchpriority="high"` : html`loading="lazy"`;

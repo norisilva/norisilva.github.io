@@ -66,6 +66,10 @@ export default {
   ],
   pt: {
     name: "Ultimate Apex\u00a0· OpenApex",
+    search: {
+      title: "Ultimate Apex e OpenApex: telemetria para simulador",
+      description: "Telemetria, voz e acessibilidade para quem corre em simulador. OpenApex, a edição aberta, e Ultimate Apex, a completa, com motor de decisão próprio.",
+    },
     tag: "Assistente de corrida em duas edições",
     siteLabel: "Visitar o OpenApex",
     brief: "Telemetria, voz e acessibilidade para quem corre em simulador. Uma edição aberta para a comunidade e uma completa, com motor de decisão próprio.",
@@ -122,6 +126,10 @@ export default {
   },
   en: {
     name: "Ultimate Apex\u00a0· OpenApex",
+    search: {
+      title: "Ultimate Apex and OpenApex: sim racing telemetry",
+      description: "Telemetry, voice and accessibility for sim racers. OpenApex, the open edition, and Ultimate Apex, the complete one, with its own decision engine.",
+    },
     tag: "Race assistant in two editions",
     siteLabel: "Visit OpenApex",
     brief: "Telemetry, voice and accessibility for sim racers. An open edition for the community and a complete one, with its own decision engine.",

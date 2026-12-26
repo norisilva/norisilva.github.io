@@ -48,6 +48,10 @@ export default {
   ],
   pt: {
     name: ENGINE.name,
+    search: {
+      title: `${ENGINE.name}: motor de decisão para rotas`,
+      description: "Motor de decisão para tudo o que se move em uma rota. Calcula o percurso, mede o risco em milhares de simulações e cria submotores especializados.",
+    },
     tag: "Motor de decisão agnóstico, código fechado",
     brief: "Motor de decisão para tudo o que se move em uma rota. Os add-ons criam submotores especializados, cada um com infraestrutura e escala próprias.",
     lead: "Motor de decisão para tudo o que se move em uma rota. Com os dados da rota e do que se move nela, calcula o percurso e mede o risco. Os add-ons criam submotores especializados e independentes.",
@@ -202,6 +206,10 @@ export default {
   },
   en: {
     name: ENGINE.name,
+    search: {
+      title: `${ENGINE.name}: decision engine for routes`,
+      description: "Decision engine for anything that moves along a route. It computes the path, measures risk over thousands of simulations and adds specialized sub-engines.",
+    },
     tag: "Agnostic decision engine, closed source",
     brief: "Decision engine for anything that moves along a route. Add-ons create specialized sub-engines, each with its own infrastructure and scale.",
     lead: "Decision engine for anything that moves along a route. From the data of the route and of what moves along it, it computes the path and measures the risk. Add-ons create specialized, independent sub-engines.",

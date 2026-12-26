@@ -9,7 +9,7 @@ import { DOCUMENTS, PAGES, attributeValues, externalLinks, projectFile, read, vi
 
 const PUBLISHED_LINKS = JSON.parse(read("tests/fixtures/enderecos-publicados.json"));
 const PROTECTED_NAMES = new Set(JSON.parse(read("tests/fixtures/nomes-protegidos.json")));
-const PORTUGUESE_SECTIONS = ["inicio", "trajetoria", "entrega", "metodo", "observabilidade", "agentes", "comunidade", "acessibilidade", "projetos", "conteudo", "parceria"];
+const PORTUGUESE_SECTIONS = ["inicio", "trajetoria", "pessoas", "entrega", "metodo", "observabilidade", "agentes", "comunidade", "acessibilidade", "projetos", "conteudo", "parceria"];
 const PHONE = /(?:\+55|wa\.me|whatsapp\.com|\(?\b34\)?[\s-]?9\d{4}[\s-]?\d{4})/i;
 const FORMER_ENGINE_NAMES = /agnostic-decision-engine|Agnostic Decision Engine/;
 const home = PAGES[0];

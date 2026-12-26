@@ -87,6 +87,36 @@ export default {
       { period: "2008 to 2015", company: "Data Solution", role: "From support to senior software engineer", summary: "Authored CMS, in-house cloud and the first ERPs." },
     ],
   },
+  people: {
+    id: "people",
+    nav: "Human side",
+    title: "Teaching is part of the journey",
+    lede: "I started at 13, on my own. Since then, what I learn becomes classes, articles, talks and mentoring.",
+    values: [
+      { title: "Shared knowledge", summary: "Open code, articles and talks. No information locked inside a single person." },
+      { title: "Teams that complete each other", summary: "Product, architecture, quality and operations in the same conversation." },
+      { title: "Leadership that develops people", summary: "Everyone grows until they can teach the next person." },
+    ],
+    talk: {
+      title: "How to get into tech today",
+      detail: "45-second video, with English captions",
+      label: "Nori Silva talks about how to get into tech today",
+      about: "Nori Silva explains why the easiest way into tech today is through a product squad, and why it pays to be multidisciplinary.",
+      play: "Watch the video",
+      pause: "Pause the video",
+      position: "Video position",
+      failed: "The video did not load. Please try again.",
+      captions: { file: "entrar-na-area.en.vtt", label: "English" },
+    },
+    person: {
+      title: "The person before the title",
+      facts: [
+        { drawing: "family", title: "Married, father of three", summary: "At home I practice patience, listening and priorities every day." },
+        { drawing: "learning", title: "Self-taught", summary: "Curiosity as a method: study, test and share what I found." },
+        { drawing: "gesture", title: "Focal dystonia", summary: "I live with this motor disability.", link: { label: "Accessibility", rest: "is part of everything I build." } },
+      ],
+    },
+  },
   pace: {
     id: "delivery",
     title: "Delivery pace",
@@ -244,7 +274,7 @@ export default {
     id: "community",
     nav: "Community",
     title: "Community since 2003",
-    lede: "I have been in tech since I was 13. Teaching people who are just getting started has always been part of the work.",
+    lede: "Forums, columns, classes and mentoring, always open to people who are just getting started.",
     entries: [
       { name: "MrDesigners.com", role: "Founder", from: 2003, to: 2006 },
       { name: "Okmasters.com.br", role: "Cofounder", from: 2004, to: 2007 },

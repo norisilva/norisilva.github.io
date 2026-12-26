@@ -65,6 +65,10 @@ export default {
   ],
   pt: {
     name: "squad-engine",
+    search: {
+      title: "squad-engine: times agênticos sem chave de API",
+      description: "Motor aberto que leva times agênticos a assistentes de código via chat, em qualquer domínio. Roda no próprio repositório, com Git e Python, sem chave de API.",
+    },
     tag: "Motor aberto para times agênticos",
     brief: "Leva times agênticos para assistentes de código via chat, em qualquer domínio.",
     lead: "Leva times agênticos para assistentes de código via chat, em qualquer domínio, sem chave de API.",
@@ -84,6 +88,10 @@ export default {
   },
   en: {
     name: "squad-engine",
+    search: {
+      title: "squad-engine: agentic teams with no API key",
+      description: "Open engine that brings agentic teams to chat-based coding assistants, in any domain. Runs inside the repository with Git and Python, with no API key.",
+    },
     tag: "Open engine for agentic teams",
     brief: "Brings agentic teams to chat-based coding assistants, in any domain.",
     lead: "Brings agentic teams to chat-based coding assistants, in any domain, with no API key.",

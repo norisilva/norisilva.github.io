@@ -110,6 +110,9 @@
   --filament-warm: oklch(92% 0.08 84);
   --filament-blend: lighter;
   --filament-strength: 1.25;
+  --scene: dark;
+  --scene-blend: lighten;
+  --scene-cover: url("/assets/img/entrar-na-area.webp") 50% / cover no-repeat;
 
   --edge-alpha: 8%;
   --line: color-mix(in oklab, var(--ink) var(--line-alpha), transparent);
@@ -187,6 +190,9 @@
 
     --filament-blend: source-over;
     --filament-strength: 0.75;
+    --scene: light;
+    --scene-blend: darken;
+    --scene-cover: url("/assets/img/entrar-na-area-claro.webp") 50% / cover no-repeat;
   }
 
   :root[data-theme="system"] {
@@ -197,6 +203,9 @@
     :root[data-theme="system"] {
       --filament-blend: source-over;
       --filament-strength: 0.75;
+      --scene: light;
+      --scene-blend: darken;
+      --scene-cover: url("/assets/img/entrar-na-area-claro.webp") 50% / cover no-repeat;
     }
   }
 }

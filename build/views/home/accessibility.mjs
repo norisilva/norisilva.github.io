@@ -1,12 +1,6 @@
 import { accessibilityDrawing } from "../../drawings/accessibility.mjs";
 import { html } from "../../html.mjs";
-import { section, sectionHead, way } from "../components.mjs";
-
-const card = ({ drawing, title, summary }) => html`<li class="card figure-card">
-  <div class="figure">${accessibilityDrawing(drawing)}</div>
-  <h3>${title}</h3>
-  <p>${summary}</p>
-</li>`;
+import { figureCard, section, sectionHead, way } from "../components.mjs";
 
 export const accessibility = ({ t, other }) =>
   section({
@@ -16,7 +10,7 @@ export const accessibility = ({ t, other }) =>
     body: html`${sectionHead(t.accessibility)}
 <div class="trio-area">
   <ul class="trio">
-    ${t.accessibility.items.map(card)}
+    ${t.accessibility.items.map((item) => figureCard({ ...item, drawing: accessibilityDrawing(item.drawing) }))}
   </ul>
   ${way("trio-in")}
   ${way("trio-out", "start")}

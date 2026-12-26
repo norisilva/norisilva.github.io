@@ -87,6 +87,36 @@ export default {
       { period: "2008 a 2015", company: "Data Solution", role: "Do suporte a engenheiro de software sênior", summary: "CMS autoral, nuvem própria e os primeiros ERPs." },
     ],
   },
+  people: {
+    id: "pessoas",
+    nav: "Lado humano",
+    title: "Ensinar faz parte do caminho",
+    lede: "Comecei aos 13 anos, por conta própria. Desde então, o que aprendo vira aula, artigo, palestra e mentoria.",
+    values: [
+      { title: "Conhecimento compartilhado", summary: "Código, artigos e palestras abertos. Nenhuma informação presa em uma só pessoa." },
+      { title: "Times que se completam", summary: "Produto, arquitetura, qualidade e operação na mesma conversa." },
+      { title: "Liderança que forma", summary: "Cada pessoa cresce até conseguir ensinar a próxima." },
+    ],
+    talk: {
+      title: "Como entrar na área hoje",
+      detail: "Vídeo de 45 segundos, com legenda",
+      label: "Nori Silva fala sobre como entrar na área de tecnologia hoje",
+      about: "Nori Silva explica por que o caminho mais fácil para entrar em tecnologia hoje é um squad de produto, e por que vale ser multidisciplinar.",
+      play: "Assistir ao vídeo",
+      pause: "Pausar o vídeo",
+      position: "Posição do vídeo",
+      failed: "O vídeo não carregou. Tente de novo.",
+      captions: { file: "entrar-na-area.pt.vtt", label: "Português" },
+    },
+    person: {
+      title: "A pessoa antes do cargo",
+      facts: [
+        { drawing: "family", title: "Casado, pai de três", summary: "Em casa pratico todo dia paciência, escuta e prioridade." },
+        { drawing: "learning", title: "Autodidata", summary: "Curiosidade como método: estudar, testar e contar o que descobri." },
+        { drawing: "gesture", title: "Distonia focal", summary: "Convivo com essa deficiência motora.", link: { label: "Acessibilidade", rest: "entra em tudo o que construo." } },
+      ],
+    },
+  },
   pace: {
     id: "entrega",
     title: "Ritmo de entrega",
@@ -244,7 +274,7 @@ export default {
     id: "comunidade",
     nav: "Comunidade",
     title: "Comunidade desde 2003",
-    lede: "Estou em tecnologia desde os 13 anos. Ensinar quem está começando sempre fez parte do trabalho.",
+    lede: "Fóruns, colunas, aulas e mentoria, sempre abertos a quem está começando.",
     entries: [
       { name: "MrDesigners.com", role: "Fundador", from: 2003, to: 2006 },
       { name: "Okmasters.com.br", role: "Cofundador", from: 2004, to: 2007 },

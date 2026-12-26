@@ -9,8 +9,9 @@ import { insight } from "./insight.mjs";
 import { method } from "./method.mjs";
 import { pace } from "./pace.mjs";
 import { partnership } from "./partnership.mjs";
+import { people } from "./people.mjs";
 import { projects } from "./projects.mjs";
 
-const SECTIONS = [hero, career, pace, method, insight, agents, community, accessibility, projects, content, partnership];
+const SECTIONS = [hero, career, people, pace, method, insight, agents, community, accessibility, projects, content, partnership];
 
 export const home = (page) => html`${SECTIONS.map((section) => section(page))}`;

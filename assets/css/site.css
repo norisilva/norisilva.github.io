@@ -192,9 +192,43 @@ main .wrap {
 }
 
 .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
   margin-inline-end: auto;
   font-size: 1.125rem;
   font-weight: 600;
+  white-space: nowrap;
+}
+
+.mark {
+  flex: none;
+  width: 2rem;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mark-origin {
+  stroke: var(--cool);
+  stroke-width: 4.4;
+  filter: drop-shadow(0 0 0.2rem var(--cool-glow));
+}
+
+.mark-threads {
+  stroke-width: 1.7;
+}
+
+.mark-way {
+  stroke: var(--accent-line);
+  stroke-width: 5.4;
+  filter: drop-shadow(0 0 0.25rem var(--glow));
+}
+
+.mark-heart {
+  stroke: var(--beam-core);
+  stroke-width: 2.2;
 }
 
 .site-nav {
@@ -909,6 +943,40 @@ kbd {
   }
 }
 
+@container page (max-width: 25.99rem) {
+  .header-bar {
+    gap: 0.75rem;
+  }
+
+  .brand {
+    gap: 0.45rem;
+  }
+
+  .mark {
+    width: 1.7rem;
+  }
+}
+
+@container page (max-width: 23.99rem) {
+  .tools {
+    gap: 0.4rem;
+  }
+
+  .lang a {
+    padding-inline: 0.4rem;
+  }
+}
+
+@container page (max-width: 21.99rem) {
+  .brand {
+    white-space: normal;
+  }
+
+  .mark {
+    display: none;
+  }
+}
+
 @container page (max-width: 18rem) {
   .header-bar {
     gap: 0.5rem;
@@ -1017,6 +1085,22 @@ kbd {
     top: 32.5rem;
     width: 4.75rem;
     height: 4.75rem;
+  }
+}
+
+@container page (min-width: 70rem) and (max-width: 77.99rem) {
+  .header-bar,
+  .site-nav {
+    gap: 1.9cqi;
+  }
+
+  .tool-label,
+  .tool kbd {
+    display: none;
+  }
+
+  .tool .icon {
+    display: block;
   }
 }
 

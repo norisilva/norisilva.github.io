@@ -1,10 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
     <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#fff3d6"/>
       <stop offset="1" stop-color="#f0b429"/>
     </linearGradient>
   </defs>
-  <rect width="32" height="32" rx="8" fill="#05070d"/>
-  <path d="M10 22V10l12 12V10" fill="none" stroke="url(#gold)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect width="64" height="64" rx="16" fill="#05070d"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 51V14" stroke="#67b7ff" stroke-width="6"/>
+    <path d="M15 31C26 34 37 44 49 50" stroke="#67b7ff" stroke-width="3"/>
+    <path d="M15 14C24 18 38 40 49 50V14" stroke="url(#gold)" stroke-width="7"/>
+  </g>
 </svg>
