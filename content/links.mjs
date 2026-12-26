@@ -4,6 +4,8 @@ export const SITE = "https://norisilva.github.io";
 
 export const OWNER = "Nori Silva";
 
+export const GOOGLE_VERIFICATION = "dYSvd_XJjvh_Gs0yC3Tznkue_HFLiag_6O5tX53G-CA";
+
 export const EXTERNAL = Object.freeze({
   github: GITHUB,
   repositories: `${GITHUB}?tab=repositories`,

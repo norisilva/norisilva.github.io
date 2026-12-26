@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { projects } from "../content/projects/index.mjs";
-import { SITE } from "../content/links.mjs";
+import { GOOGLE_VERIFICATION, SITE } from "../content/links.mjs";
 import talk from "../content/talk.mjs";
 import { DOCUMENTS, PAGES, ROOT, read } from "./helpers.mjs";
 
@@ -115,6 +115,11 @@ test("o ícone existe em PNG para os buscadores e para a tela inicial do celular
   assert.equal(width % SMALLEST_ICON, 0);
   assert.match(home.pt, new RegExp(`href="${links.icon}" type="image/png" sizes="${width}x${height}"`));
   assert.deepEqual(pngSize(links["apple-touch-icon"]), [180, 180]);
+});
+
+test("o início prova ao Google Search Console de quem é o site", () => {
+  assert.match(GOOGLE_VERIFICATION, /^[\w-]{43}$/);
+  assert.equal(metaOf(home.pt, "google-site-verification"), GOOGLE_VERIFICATION);
 });
 
 test("o mapa do site traz toda página com os dois idiomas e o padrão", () => {

@@ -1,5 +1,5 @@
 import { OPTIONS, STORAGE_KEY } from "../../assets/js/prefs.js";
-import { OWNER, SITE } from "../../content/links.mjs";
+import { GOOGLE_VERIFICATION, OWNER, SITE } from "../../content/links.mjs";
 import { html, raw } from "../html.mjs";
 import { beamStrokes } from "../drawings/svg.mjs";
 import { ergonomics, footer, header, palette } from "./chrome.mjs";
@@ -55,6 +55,7 @@ export function document(page) {
 <title>${title}</title>
 <meta name="description" content="${description}">
 <meta name="robots" content="max-image-preview:large">
+<meta name="google-site-verification" content="${GOOGLE_VERIFICATION}">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#05070d">
 <link rel="canonical" href="${SITE}${path}">
