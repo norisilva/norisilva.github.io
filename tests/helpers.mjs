@@ -23,6 +23,10 @@ export const DOCUMENTS = Object.freeze(PAGES.flatMap(({ name, files, pt, en }) =
   { name: `${name} em inglês`, language: "en", file: files.en, html: en },
 ]));
 
+export const RESUME = Object.freeze({ name: "currículo", file: "curriculo/index.html", html: read("curriculo/index.html") });
+
+export const EVERY_PAGE = Object.freeze([...DOCUMENTS, RESUME]);
+
 export const gzipSize = (relativePath) => gzipSync(readFileSync(new URL(`../${relativePath}`, import.meta.url))).length;
 
 export function visibleText(html) {

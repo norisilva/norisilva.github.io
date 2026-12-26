@@ -71,11 +71,11 @@ export default {
     id: "career",
     nav: "Career",
     title: "Career",
-    lede: "Over two decades across healthcare, the public sector and finance. Ever closer to people.",
+    lede: "Over two decades across healthcare, the Central Bank of Brazil and major banks. Ever closer to people.",
     roles: [
       { period: "2025 to today", company: "Bradesco", role: "Chapter Leader and software engineering specialist", summary: "Technical leadership, microservices, SRE and governance." },
       { period: "2021 to 2025", company: "Itaú Unibanco", role: "Senior software engineer", summary: "Microservices and APIs in a high-criticality environment." },
-      { period: "2021", company: "Cast group", role: "Senior fullstack engineer", summary: "Financial sector with Java, Angular, DDD and BDD." },
+      { period: "2021", company: "Cast group", role: "Senior fullstack engineer", summary: "Work at the Central Bank of Brazil, with Java, Angular, DDD and BDD." },
       { period: "2020 to 2021", company: "Colaborador.tech", role: "Founding partner", summary: "Agile, low-cost and high-impact delivery." },
       {
         period: "2016 to 2021",

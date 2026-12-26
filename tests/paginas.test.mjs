@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import { renderSite } from "../build/pages.mjs";
-import { DOCUMENTS, ROOT, attributeValues, read, visibleText } from "./helpers.mjs";
+import { EVERY_PAGE, RESUME, ROOT, attributeValues, read, visibleText } from "./helpers.mjs";
 
 const INLINE = "span|a|strong|em|b|i|abbr|kbd|time|dt|dd|li|td|th|button|label|small|code";
 
@@ -23,7 +23,7 @@ test("nenhuma página abandonada fica no disco", () => {
   assert.deepEqual(onDisk.filter((file) => !generated.has(file)), []);
 });
 
-for (const { name, html } of DOCUMENTS) {
+for (const { name, html } of EVERY_PAGE) {
   test(`${name}: um título principal e nenhum nível pulado`, () => {
     const levels = [...html.matchAll(/<h([1-6])\b/g)].map((match) => Number(match[1]));
     assert.equal(levels.filter((level) => level === 1).length, 1);
@@ -35,7 +35,7 @@ for (const { name, html } of DOCUMENTS) {
 
   test(`${name}: toda imagem tem texto alternativo e tamanho declarado`, () => {
     const images = html.match(/<img\b[^>]*>/g) ?? [];
-    assert.ok(images.length > 0);
+    assert.equal(images.length > 0, html !== RESUME.html);
     for (const image of images) for (const pattern of [/\salt="[^"]*"/, /\swidth="\d+"/, /\sheight="\d+"/]) assert.match(image, pattern);
   });
 
@@ -65,7 +65,7 @@ for (const { name, html } of DOCUMENTS) {
 
 test("toda ligação entre páginas chega a uma página e a uma seção que existem", () => {
   const files = new Map(renderSite(new URL("../", import.meta.url)).map(({ file, text }) => [`/${file.replace("index.html", "")}`, text]));
-  for (const { name, html } of DOCUMENTS) {
+  for (const { name, html } of EVERY_PAGE) {
     for (const href of attributeValues(html, "href").filter((value) => value.startsWith("/") && !value.startsWith("/assets/"))) {
       const [path, id] = href.split("#");
       assert.ok(files.has(path), `${name}: ${href}`);

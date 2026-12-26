@@ -5,7 +5,7 @@ import en from "../content/en.mjs";
 import { ENGINE } from "../content/engine.mjs";
 import { projects } from "../content/projects/index.mjs";
 import pt from "../content/pt.mjs";
-import { DOCUMENTS, PAGES, attributeValues, externalLinks, projectFile, read, visibleText } from "./helpers.mjs";
+import { EVERY_PAGE, PAGES, attributeValues, externalLinks, projectFile, read, visibleText } from "./helpers.mjs";
 
 const PUBLISHED_LINKS = JSON.parse(read("tests/fixtures/enderecos-publicados.json"));
 const PROTECTED_NAMES = new Set(JSON.parse(read("tests/fixtures/nomes-protegidos.json")));
@@ -41,11 +41,11 @@ test("o motor de decisão aparece em uma só seção do início", () => {
 });
 
 test("os nomes antigos do motor saíram do site e do mapa", () => {
-  const files = [...DOCUMENTS.map(({ file }) => file), "sitemap.xml"];
+  const files = [...EVERY_PAGE.map(({ file }) => file), "sitemap.xml"];
   assert.deepEqual(files.filter((file) => FORMER_ENGINE_NAMES.test(read(file))), []);
 });
 
-for (const { name, html } of DOCUMENTS) {
+for (const { name, html } of EVERY_PAGE) {
   const text = visibleText(html);
 
   test(`${name}: nenhum telefone na página`, () => assert.doesNotMatch(html, PHONE));

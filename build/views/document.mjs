@@ -1,8 +1,9 @@
 import { OPTIONS, STORAGE_KEY } from "../../assets/js/prefs.js";
-import { GOOGLE_VERIFICATION, OWNER, SITE } from "../../content/links.mjs";
+import { GOOGLE_VERIFICATION, SITE } from "../../content/links.mjs";
 import { html, raw } from "../html.mjs";
 import { beamStrokes } from "../drawings/svg.mjs";
 import { ergonomics, footer, header, palette } from "./chrome.mjs";
+import { fontPreload, icons, preview, stylesheets } from "./head.mjs";
 
 const EARLY_PREFERENCES = raw(`<script>
   (function (root) {
@@ -26,20 +27,9 @@ const alternates = ({ pt, en }) => html`<link rel="alternate" hreflang="pt-BR" h
 <link rel="alternate" hreflang="en" href="${SITE}${en}">
 <link rel="alternate" hreflang="x-default" href="${SITE}${pt}">`;
 
-function socialTags({ t, other, title, description, path, share, type }) {
-  return html`<meta property="og:type" content="${type}">
-<meta property="og:title" content="${title}">
-<meta property="og:description" content="${description}">
-<meta property="og:url" content="${SITE}${path}">
-<meta property="og:image" content="${SITE}${share.image}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${share.alt}">
-<meta property="og:site_name" content="${OWNER}">
+const socialTags = ({ t, other, path, ...page }) => html`${preview({ ...page, url: `${SITE}${path}` })}
 <meta property="og:locale" content="${t.locale}">
-<meta property="og:locale:alternate" content="${other.locale}">
-<meta name="twitter:card" content="summary_large_image">`;
-}
+<meta property="og:locale:alternate" content="${other.locale}">`;
 
 const beam = html`<svg class="beam" data-beam aria-hidden="true"><defs><path id="beam-ray" data-ray d=""/></defs>
 ${beamStrokes("beam-ray")}
@@ -60,12 +50,10 @@ export function document(page) {
 <meta name="theme-color" content="#05070d">
 <link rel="canonical" href="${SITE}${path}">
 ${alternates(paths)}
-<link rel="icon" href="/assets/favicon.png" type="image/png" sizes="192x192">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+${icons}
 ${EARLY_PREFERENCES}
-<link rel="preload" href="/assets/fonts/onest-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-${["tokens", "site", ...styles].map((name) => html`<link rel="stylesheet" href="${stamped(`/assets/css/${name}.css`)}">`)}
+${fontPreload}
+${stylesheets(["tokens", "site", ...styles], stamped)}
 ${stamped.importMap}
 <script type="module" src="${stamped("/assets/js/main.js")}" onerror="document.documentElement.removeAttribute('data-scripted')"></script>
 ${socialTags(page)}

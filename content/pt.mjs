@@ -71,11 +71,11 @@ export default {
     id: "trajetoria",
     nav: "Trajetória",
     title: "Trajetória",
-    lede: "Mais de duas décadas entre saúde, setor público e setor financeiro. Cada vez mais perto das pessoas.",
+    lede: "Mais de duas décadas entre saúde, Banco Central e grandes bancos. Cada vez mais perto das pessoas.",
     roles: [
       { period: "2025 a hoje", company: "Bradesco", role: "Chapter Leader e especialista em engenharia de software", summary: "Liderança técnica, microsserviços, SRE e governança." },
       { period: "2021 a 2025", company: "Itaú Unibanco", role: "Engenheiro de software sênior", summary: "Microsserviços e APIs em ambiente de alta criticidade." },
-      { period: "2021", company: "Cast group", role: "Engenheiro fullstack sênior", summary: "Setor financeiro com Java, Angular, DDD e BDD." },
+      { period: "2021", company: "Cast group", role: "Engenheiro fullstack sênior", summary: "Atuação no Banco Central, com Java, Angular, DDD e BDD." },
       { period: "2020 a 2021", company: "Colaborador.tech", role: "Sócio fundador", summary: "Entregas ágeis de baixo custo e alto impacto." },
       {
         period: "2016 a 2021",

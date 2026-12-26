@@ -2,12 +2,14 @@ import en from "../content/en.mjs";
 import { OWNER, SITE } from "../content/links.mjs";
 import { projects } from "../content/projects/index.mjs";
 import pt from "../content/pt.mjs";
+import resume from "../content/resume.mjs";
 import { toText } from "./html.mjs";
 import { createStamp } from "./stamp.mjs";
 import { homeData, projectData } from "./structured-data.mjs";
 import { document } from "./views/document.mjs";
 import { home } from "./views/home/index.mjs";
 import { projectPage } from "./views/project/index.mjs";
+import { resumePage } from "./views/resume.mjs";
 
 const LANGUAGES = { pt, en };
 
@@ -79,6 +81,7 @@ export function renderSite(root) {
   const stamped = createStamp(root);
   const portuguese = pagesIn("pt", stamped);
   const english = pagesIn("en", stamped);
-  const documents = [...portuguese, ...english].map(({ path, html }) => ({ file: fileOf(path), text: html }));
+  const unlisted = { path: resume.path, html: toText(resumePage({ resume, stamped })) };
+  const documents = [...portuguese, ...english, unlisted].map(({ path, html }) => ({ file: fileOf(path), text: html }));
   return [...documents, { file: "sitemap.xml", text: sitemap(portuguese, english) }];
 }

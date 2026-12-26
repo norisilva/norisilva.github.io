@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { test } from "node:test";
-import { DOCUMENTS, ROOT, attributeValues, gzipSize, read } from "./helpers.mjs";
+import { EVERY_PAGE, ROOT, attributeValues, gzipSize, read } from "./helpers.mjs";
 
 const KB = 1024;
 const SITE_PREFIX = "https://norisilva.github.io";
@@ -17,7 +17,7 @@ const assets = filesIn("assets");
 const codeOf = (extension) => assets.filter((file) => file.endsWith(extension)).map(read).join("\n");
 const css = codeOf(".css");
 const scripts = codeOf(".js");
-const pages = DOCUMENTS.map(({ html }) => html).join("\n");
+const pages = EVERY_PAGE.map(({ html }) => html).join("\n");
 
 function localPaths(html) {
   const single = ["src", "href", "content", "data-light"].flatMap((name) => attributeValues(html, name)).map((value) => value.replace(SITE_PREFIX, ""));
@@ -34,13 +34,13 @@ function staticGraph(name, seen = new Set()) {
 
 const weight = (files) => files.reduce((sum, file) => sum + gzipSize(file), 0);
 
-for (const { name, html } of DOCUMENTS) {
+for (const { name, html } of EVERY_PAGE) {
   test(`${name}: todo arquivo que a página aponta existe`, () => {
     assert.deepEqual(localPaths(html).filter((path) => !existsSync(`${ROOT}${path}`)), []);
   });
 }
 
-for (const { name, html } of DOCUMENTS) {
+for (const { name, html } of EVERY_PAGE) {
   test(`${name}: toda classe usada em um desenho tem estilo nas folhas da página`, () => {
     const styles = localPaths(html).filter((path) => path.endsWith(".css")).map((path) => read(path.slice(1))).join("\n");
     const drawn = (html.match(/<svg\b[\s\S]*?<\/svg>/g) ?? []).flatMap((svg) => attributeValues(svg, "class")).flatMap((value) => value.split(/\s+/));
@@ -71,7 +71,7 @@ test("o JavaScript inicial fica abaixo de 10 KB comprimido e o total abaixo de 2
   assert.ok(weight(all) < 25 * KB, `${weight(all)} bytes`);
 });
 
-for (const { name, file, html } of DOCUMENTS) {
+for (const { name, file, html } of EVERY_PAGE) {
   test(`${name}: menos de 16 KB de CSS e de 40 KB de HTML, comprimidos`, () => {
     const sheets = localPaths(html).filter((path) => path.endsWith(".css")).map((path) => path.slice(1));
     assert.ok(sheets.length > 0);
