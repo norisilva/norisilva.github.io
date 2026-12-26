@@ -28,9 +28,9 @@ const introduction = (resume) => html`<header>
   <p class="intro">${resume.intro}</p>
   <ul class="contact">
     <li class="invitation">${resume.invitation} <a href="${SITE}/">${written(SITE)}</a></li>
+    <li class="place">${resume.place}</li>
     <li data-phone hidden></li>
     ${[EXTERNAL.email, EXTERNAL.linkedin, EXTERNAL.github].map(contact)}
-    <li>${resume.place}</li>
   </ul>
 </header>`;
 

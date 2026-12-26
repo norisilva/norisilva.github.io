@@ -14,7 +14,7 @@ export default {
   role: roles[0].role,
   intro: "Mais de duas décadas entre saúde, Banco Central e grandes bancos. Lidero times, cuido da arquitetura e pesquiso como unir pessoas e IA.",
   invitation: "Conheça meu portfólio:",
-  place: "Uberlândia, MG",
+  place: "Residência em Belo Horizonte e Uberlândia, MG",
   print: { visual: "Salvar em PDF", plain: "Versão para papel" },
   facts: [
     { value: "20+", label: "anos em tecnologia" },

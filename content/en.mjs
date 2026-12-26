@@ -57,7 +57,7 @@ export default {
     kicker: "Software engineering · Technical leadership · Agentic teams",
     title: "Writing code got cheap.",
     thesis: "The engineering work is forming good hypotheses, measuring and delivering value that lasts.",
-    intro: "I'm Nori Silva, from Uberlândia, Brazil. I lead teams as Chapter Leader and research how to bring people and AI together in engineering.",
+    intro: "I'm Nori Silva, originally from Belo Horizonte, now living in Uberlândia, Brazil. I lead teams as Chapter Leader and research how to bring people and AI together in engineering.",
     seeProjects: "See the projects",
     seeCareer: "See the career",
     facts: [

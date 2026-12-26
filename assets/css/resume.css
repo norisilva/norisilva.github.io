@@ -171,13 +171,19 @@ h3 {
 .contact {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   gap: 0.5rem 1rem;
   margin-top: 1rem;
   color: var(--ink);
 }
 
-.invitation {
+.invitation,
+.place {
   flex-basis: 100%;
+  text-wrap: balance;
+}
+
+.invitation {
   font-size: 1.0625rem;
   font-weight: 600;
 }
@@ -448,8 +454,13 @@ section + section,
   }
 
   .invitation {
+    flex-basis: auto;
     font-size: 14.5px;
     line-height: 20px;
+  }
+
+  .place {
+    flex-basis: 50%;
   }
 
   .facts {

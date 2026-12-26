@@ -26,7 +26,7 @@ test("o telefone do link só é aceito com país, DDD e número", () => {
 });
 
 test("o texto começa por nome, cargo e contato, e segue a ordem de leitura", () => {
-  const landmarks = ["Nori Silva", pt.career.roles[0].role, "norisilva.github.io", "20+", "Trajetória", "Pesquisa e produtos próprios", "Formação", "Como eu lidero", "Tecnologias", "Certificações", "Ensino e comunidade"];
+  const landmarks = ["Nori Silva", pt.career.roles[0].role, "norisilva.github.io", "Residência em Belo Horizonte e Uberlândia, MG", "20+", "Trajetória", "Pesquisa e produtos próprios", "Formação", "Como eu lidero", "Tecnologias", "Certificações", "Ensino e comunidade"];
   const positions = landmarks.map((landmark) => text.indexOf(landmark));
   assert.ok(!positions.includes(-1), landmarks[positions.indexOf(-1)]);
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
