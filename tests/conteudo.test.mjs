@@ -4,6 +4,7 @@ import { readdirSync } from "node:fs";
 import { test } from "node:test";
 import en from "../content/en.mjs";
 import { ENGINE } from "../content/engine.mjs";
+import { EXTERNAL } from "../content/links.mjs";
 import { projects } from "../content/projects/index.mjs";
 import pt from "../content/pt.mjs";
 import { DOCUMENTS, EVERY_PAGE, HOME, PAGES, attributeValues, externalLinks, projectFile, read, visibleText } from "./helpers.mjs";
@@ -175,4 +176,15 @@ test("a linha de dados é a mesma nas duas línguas e traz os bancos e fluxos do
   const missing = ["PostgreSQL", "Aurora", "DynamoDB", "Kinesis", "Athena"].filter((item) => !dataOf(pt, "Dados").includes(item));
   assert.deepEqual(missing, []);
   assert.equal(dataOf(en, "Data"), dataOf(pt, "Dados"));
+});
+
+test("os artigos vêm em ordem: a série no blog do Bradesco, os do LinkedIn e o Medium", () => {
+  const { strategyDiagnosis, strategyTurn, resilience, dataWithCqrs, medium } = EXTERNAL;
+  const expected = [strategyDiagnosis, strategyTurn, resilience, dataWithCqrs, medium];
+  assert.ok(expected.every(Boolean));
+  for (const { content } of [pt, en]) {
+    const urls = content.talks.items.map(({ url }) => url);
+    const start = urls.indexOf(strategyDiagnosis);
+    assert.deepEqual(urls.slice(start, start + expected.length), expected);
+  }
 });

@@ -317,6 +317,10 @@ export default {
       items: [
         { group: "talk", name: "Architecture as Code", summary: "Fitness functions and guardrails for senior engineers.", url: EXTERNAL.evolutionaryDemo },
         { group: "talk", name: "Java Streams and Clean Code", summary: "Concise and readable Java code.", url: EXTERNAL.javaStreamsTalk },
+        { group: "content", name: "Strategic by design: the diagnosis", summary: "Part 1 of the series on the Bradesco technology blog, in Portuguese.", url: EXTERNAL.strategyDiagnosis },
+        { group: "content", name: "Strategic by design: the turnaround", summary: "Part 2 of the series on the Bradesco technology blog, in Portuguese.", url: EXTERNAL.strategyTurn },
+        { group: "content", name: "From simplicity to resilience", summary: "LinkedIn article on task scheduling in Java microservices, in Portuguese.", url: EXTERNAL.resilience },
+        { group: "content", name: "Transactional and analytical data platform", summary: "LinkedIn article on high performance with CQRS on Azure, in Portuguese.", url: EXTERNAL.dataWithCqrs },
         { group: "content", name: "Articles on Medium", summary: "Domain Driven Design and evolutionary architecture.", url: EXTERNAL.medium },
         { group: "content", name: "YouTube channel", summary: "Technical content in video.", url: EXTERNAL.youtube },
       ],
