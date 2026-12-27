@@ -325,10 +325,11 @@ export default {
       title: "Technologies",
       items: [
         { name: "Languages", summary: "Java 17, 21 and 25+, Python, Node.js, TypeScript, Go, C# and Lua" },
+        { name: "Frameworks", summary: "Spring Boot, Quarkus, Django, Flask +" },
         { name: "Interfaces", summary: "Angular, React and JavaScript without a framework" },
-        { name: "Architecture", summary: "Hexagonal, DDD, microservices, events and API first" },
+        { name: "Architecture", summary: "Hexagonal, Clean Architecture, DDD, MVC, microservices, events and API first" },
         { name: "Data and AI", summary: "Kafka, Redis, MongoDB, SQL Server, DuckDB, Apache Iceberg, NumPy and Agno" },
-        { name: "Cloud and quality", summary: "AWS, Azure, Quarkus, ArchUnit, TDD, BDD and SRE" },
+        { name: "Cloud and quality", summary: "AWS, Azure, ArchUnit, TDD, BDD and SRE" },
       ],
     },
   },
