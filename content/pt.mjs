@@ -53,7 +53,6 @@ export default {
   },
   hero: {
     id: "inicio",
-    kicker: "Engenharia de software · Liderança técnica · Times agênticos",
     title: "Escrever código ficou barato.",
     thesis: "O trabalho de engenharia é formular boas hipóteses, medir e entregar valor que se sustenta.",
     intro: "Sou Nori Silva, natural de Belo Horizonte, atualmente morando em Uberlândia. Lidero times como Chapter Leader e pesquiso como unir pessoas e IA na engenharia.",

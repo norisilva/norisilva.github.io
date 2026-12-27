@@ -6,6 +6,7 @@ import { layoutSky } from "../assets/js/sky-layout.js";
 import { OPENING, SCENES, birthFront, presence, sceneAt } from "../assets/js/sky-timeline.js";
 import en from "../content/en.mjs";
 import pt from "../content/pt.mjs";
+import { HOME, read } from "./helpers.mjs";
 
 const DEGREE = Math.PI / 180;
 const near = (value, expected, tolerance) => assert.ok(Math.abs(value - expected) <= tolerance, `${value} longe de ${expected}`);
@@ -165,4 +166,8 @@ test("a órbita e as luas não saem da tela", () => {
     assert.ok(Math.max(...steps) < screen.width && Math.min(...steps) > 0, `${screen.width}`);
     assert.ok(screen.core.x + moonReach < screen.width, `${screen.width}`);
   }
+});
+
+test("debaixo do céu vem direto o título, sem linha que pareça legenda do desenho", () => {
+  for (const file of Object.values(HOME)) assert.match(read(file), /<div class="hero-copy">\s*<h1 /);
 });

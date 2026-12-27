@@ -9,7 +9,6 @@ export const hero = ({ t, other }) => html`<section class="hero" id="${t.hero.id
   ${way("rail")}
   <div class="wrap">
     <div class="hero-copy">
-      <p class="kicker">${t.hero.kicker}</p>
       <h1 id="${t.hero.id}-titulo">${t.hero.title}</h1>
       <p class="thesis">${t.hero.thesis}</p>
       <p class="intro">${t.hero.intro}</p>
