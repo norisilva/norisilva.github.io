@@ -11,7 +11,7 @@ const ITEMS = [
   item("Monza", "Circuito"),
   item("Arquitetura como Código", "Palestra"),
   item("Java Streams e Clean Code", "Palestra"),
-  item("Copiar e-mail", "Ação"),
+  item("Squad-engine", "Projeto"),
 ];
 const labels = (items) => items.map((entry) => entry.label);
 
@@ -27,7 +27,7 @@ test("busca vazia devolve tudo, na ordem da página", () => {
 });
 
 test("quem começa com o texto vem antes de quem só o contém", () => {
-  assert.deepEqual(labels(rank(ITEMS, "co")), ["Contato", "Copiar e-mail", "Arquitetura como Código", "Java Streams e Clean Code", "Mônaco"]);
+  assert.deepEqual(labels(rank(ITEMS, "co")), ["Contato", "Arquitetura como Código", "Java Streams e Clean Code", "Mônaco"]);
 });
 
 test("começo de palavra vem antes de meio de palavra", () => {
@@ -51,8 +51,8 @@ test("quem só casa pelo grupo fica atrás de quem casa pelo nome, mesmo vindo a
 });
 
 test("palavra com hífen é encontrada com e sem ele", () => {
-  assert.deepEqual(labels(rank(ITEMS, "email")), ["Copiar e-mail"]);
-  assert.deepEqual(labels(rank(ITEMS, "e-mail")), ["Copiar e-mail"]);
+  assert.deepEqual(labels(rank(ITEMS, "squadengine")), ["Squad-engine"]);
+  assert.deepEqual(labels(rank(ITEMS, "squad-engine")), ["Squad-engine"]);
 });
 
 test("sem resultado, a lista vem vazia", () => {

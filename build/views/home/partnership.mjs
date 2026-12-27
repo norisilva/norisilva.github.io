@@ -5,7 +5,7 @@ import { core, outline, way } from "../components.mjs";
 
 const shield = raw('<svg class="shield" viewBox="0 0 46 46" aria-hidden="true"><path d="M23 4l15 6v11c0 10-6.5 17-15 21C14.5 38 8 31 8 21V10z"/><path d="M16 22l5 5 9-10"/></svg>');
 
-const whatsappCard = ({ whatsapp }, { email }) => html`<div class="card invitation" data-whatsapp data-site-key="${WHATSAPP.siteKey}" data-endpoint="${WHATSAPP.endpoint}">
+const whatsappCard = ({ whatsapp }) => html`<div class="card invitation" data-whatsapp data-site-key="${WHATSAPP.siteKey}" data-endpoint="${WHATSAPP.endpoint}">
   ${shield}
   <div class="invitation-copy">
     <h3>${whatsapp.title}</h3>
@@ -13,21 +13,18 @@ const whatsappCard = ({ whatsapp }, { email }) => html`<div class="card invitati
     <p role="status" data-status data-checking="${whatsapp.checking}" data-failed="${whatsapp.failed}"></p>
   </div>
   <button class="button needs-js" type="button" data-action="show-whatsapp">${whatsapp.reveal}</button>
-  <a class="button button--primary" data-conversation rel="nofollow noopener" href="${EXTERNAL.email}" hidden>${whatsapp.open}</a>
-  <noscript>${outline(EXTERNAL.email, email)}</noscript>
+  <a class="button button--primary" data-conversation rel="nofollow noopener" href="${EXTERNAL.linkedin}" hidden>${whatsapp.open}</a>
+  <noscript>${outline(EXTERNAL.linkedin, "LinkedIn")}</noscript>
   <div class="challenge" data-challenge></div>
 </div>`;
 
-const channelsCard = ({ channels }, { email }) => html`<div class="card invitation">
+const channelsCard = ({ channels }) => html`<div class="card invitation">
   ${shield}
   <div class="invitation-copy">
     <h3>${channels.title}</h3>
     <p>${channels.summary}</p>
   </div>
-  <div class="actions">
-    ${outline(EXTERNAL.linkedin, "LinkedIn")}
-    ${outline(EXTERNAL.email, email)}
-  </div>
+  ${outline(EXTERNAL.linkedin, "LinkedIn")}
 </div>`;
 
 export const partnership = ({ t, other }) => html`<section class="section partnership" id="${t.partnership.id}" data-alt="${other.partnership.id}" aria-labelledby="${t.partnership.id}-titulo">
@@ -37,6 +34,6 @@ export const partnership = ({ t, other }) => html`<section class="section partne
   <div class="wrap">
     <h2 id="${t.partnership.id}-titulo">${t.partnership.title}</h2>
     <p class="lede">${t.partnership.lede}</p>
-    ${WHATSAPP.siteKey ? whatsappCard(t.partnership, t.ui) : channelsCard(t.partnership, t.ui)}
+    ${WHATSAPP.siteKey ? whatsappCard(t.partnership) : channelsCard(t.partnership)}
   </div>
 </section>`;

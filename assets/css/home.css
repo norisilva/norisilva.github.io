@@ -938,11 +938,6 @@
   font-size: var(--text-small);
 }
 
-.invitation .actions {
-  gap: 0.75rem;
-  margin: 0;
-}
-
 .shield {
   width: 2.9rem;
   fill: none;

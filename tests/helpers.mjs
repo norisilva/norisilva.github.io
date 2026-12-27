@@ -46,7 +46,7 @@ export function numbers(html) {
 
 export const attributeValues = (html, attribute) => [...html.matchAll(new RegExp(`\\s${attribute}="([^"]*)"`, "g"))].map((match) => match[1]);
 
-export const externalLinks = (html) => [...new Set(attributeValues(html.replace(/<head>[\s\S]*?<\/head>/, ""), "href").filter((href) => /^(https?:|mailto:)/.test(href)))].sort();
+export const externalLinks = (html) => [...new Set(attributeValues(html.replace(/<head>[\s\S]*?<\/head>/, ""), "href").filter((href) => /^https?:/.test(href)))].sort();
 
 export function shape(html) {
   const body = html.slice(html.indexOf("<body"));

@@ -1,16 +1,19 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { readdirSync } from "node:fs";
 import { test } from "node:test";
 import en from "../content/en.mjs";
 import { ENGINE } from "../content/engine.mjs";
 import { projects } from "../content/projects/index.mjs";
 import pt from "../content/pt.mjs";
-import { EVERY_PAGE, PAGES, attributeValues, externalLinks, projectFile, read, visibleText } from "./helpers.mjs";
+import { DOCUMENTS, EVERY_PAGE, PAGES, attributeValues, externalLinks, projectFile, read, visibleText } from "./helpers.mjs";
 
 const PUBLISHED_LINKS = JSON.parse(read("tests/fixtures/enderecos-publicados.json"));
 const PROTECTED_NAMES = new Set(JSON.parse(read("tests/fixtures/nomes-protegidos.json")));
 const PORTUGUESE_SECTIONS = ["inicio", "trajetoria", "pessoas", "entrega", "metodo", "observabilidade", "agentes", "comunidade", "acessibilidade", "projetos", "conteudo", "parceria"];
 const PHONE = /(?:\+55|wa\.me|whatsapp\.com|\(?\b34\)?[\s-]?9\d{4}[\s-]?\d{4})/i;
+const EMAIL = /mailto:|&#(?:64|x40);|[\w.+-]+@[\w-]+\.[a-z]{2,}/i;
+const SERVED_TEXT = ["sitemap.xml", "robots.txt", ...["js", "css"].flatMap((folder) => readdirSync(new URL(`../assets/${folder}`, import.meta.url)).map((file) => `assets/${folder}/${file}`))];
 const FORMER_ENGINE_NAMES = /agnostic-decision-engine|Agnostic Decision Engine/;
 const home = PAGES[0];
 
@@ -29,6 +32,14 @@ test("todo endereço da versão publicada continua no início", () => {
     const current = new Set(externalLinks(home[language]));
     assert.deepEqual(PUBLISHED_LINKS.filter((link) => !current.has(link)), []);
   }
+});
+
+for (const { name, html } of DOCUMENTS) {
+  test(`${name}: nenhum e-mail exposto`, () => assert.doesNotMatch(html, EMAIL));
+}
+
+test("nenhum e-mail nos scripts, nos estilos, no mapa do site nem no robots.txt", () => {
+  assert.deepEqual(SERVED_TEXT.filter((file) => EMAIL.test(read(file))), []);
 });
 
 test("a carreira vem antes dos projetos", () => {

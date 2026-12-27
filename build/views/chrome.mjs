@@ -46,7 +46,6 @@ export const footer = ({ t }) => html`<footer class="site-footer">
         <li><a href="${EXTERNAL.youtube}">YouTube</a></li>
         <li><a href="${EXTERNAL.linkedin}">LinkedIn</a></li>
         <li><a href="${EXTERNAL.hackerrank}">HackerRank</a></li>
-        <li><a href="${EXTERNAL.email}">${t.ui.email}</a></li>
       </ul>
     </nav>
     <p class="manifesto">${t.ui.manifesto.before} <a href="${EXTERNAL.manifesto}" lang="en">${t.ui.manifesto.name}</a></p>
@@ -72,7 +71,6 @@ function commands({ t, projects }) {
   ${SEARCHABLE.map((name) => html`<a data-find="${groups.section}" href="${sectionLink(t, name)}">${t[name].nav ?? t[name].title}</a>`)}
   ${projects.map((project) => html`<a data-find="${groups.project}" href="${t.projectsRoot}${project.slug}/">${project.name}</a>`)}
   <button type="button" data-find="${groups.action}" data-action="switch-language">${actions.switchLanguage}</button>
-  <button type="button" data-find="${groups.action}" data-action="copy-email" data-toast="${actions.emailCopied}">${actions.copyEmail}</button>
   <a data-find="${groups.action}" href="${EXTERNAL.github}">${actions.openGithub}</a>
   <a data-find="${groups.action}" href="${EXTERNAL.linkedin}">${actions.openLinkedin}</a>
   ${t.preferences.map(({ name }) => html`<button type="button" data-find="${groups.action}" data-action="cycle-pref" data-pref="${name}" ${name === "theme" && themeSupport}>${actions.cycle[name]}</button>`)}

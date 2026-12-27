@@ -27,7 +27,6 @@ export default {
     soon: "Em breve",
     to: "a",
     manifesto: { before: "Signatário do", name: "Manifesto for Software Craftsmanship" },
-    email: "E-mail",
     links: "Links",
   },
   preferences: [
@@ -45,8 +44,6 @@ export default {
     groups: { section: "Seção", project: "Projeto", action: "Ação", talk: "Palestra", content: "Conteúdo", circuit: "Circuito" },
     actions: {
       switchLanguage: "Mudar para inglês",
-      copyEmail: "Copiar e-mail",
-      emailCopied: "E-mail copiado",
       openGithub: "Abrir o GitHub",
       openLinkedin: "Abrir o LinkedIn",
       cycle: { theme: "Alternar tema", contrast: "Alternar contraste", motion: "Alternar movimento", scale: "Alternar escala do texto" },
@@ -346,7 +343,7 @@ export default {
       reveal: "Mostrar o WhatsApp",
       checking: "Verificação em andamento. Se aparecer um desafio, conclua para continuar.",
       open: "Abrir a conversa",
-      failed: "A verificação não respondeu. Tente de novo ou use o e-mail.",
+      failed: "A verificação não respondeu. Tente de novo ou use o LinkedIn.",
     },
     channels: {
       title: "Canais para parcerias",

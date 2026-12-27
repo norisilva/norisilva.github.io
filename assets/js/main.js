@@ -7,21 +7,9 @@ import { prepareTalk, toggleTalk } from "./talk.js";
 import { paintTerrain } from "./terrain.js";
 import { announce } from "./toast.js";
 
-const MAIL_SCHEME = "mailto:";
-
 async function openPalette() {
   const palette = await import("./palette.js");
   palette.openPalette(actions);
-}
-
-async function copyEmail(source) {
-  const { href } = document.querySelector(`a[href^="${MAIL_SCHEME}"]`);
-  try {
-    await navigator.clipboard.writeText(href.slice(MAIL_SCHEME.length));
-    announce(source.dataset.toast);
-  } catch {
-    location.assign(href);
-  }
 }
 
 async function showWhatsapp(source) {
@@ -31,7 +19,6 @@ async function showWhatsapp(source) {
 
 const actions = {
   "open-palette": openPalette,
-  "copy-email": copyEmail,
   "show-whatsapp": showWhatsapp,
   "switch-language": switchLanguage,
   "toggle-talk": toggleTalk,
