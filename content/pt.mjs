@@ -332,7 +332,7 @@ export default {
         { name: "Arquitetura", summary: "Hexagonal, Clean Architecture, DDD, MVC, microsserviços, eventos +" },
         { name: "Dados", summary: "Kafka, Kinesis, PostgreSQL, Aurora, DynamoDB, MongoDB, Redis, SQL Server, Athena, DuckDB, Apache Iceberg, NumPy +" },
         { name: "Matemática", summary: "Probabilidade, estatística, geometria, simulação de Monte Carlo +" },
-        { name: "Física e astronomia", summary: "Extensão na UFSC, relatividade restrita e geral, cosmologia, aeronáutica, fundamentos de mecânica quântica +" },
+        { name: "Física e astronomia", summary: "Relatividade restrita e geral, cosmologia, aeronáutica, fundamentos de mecânica quântica +" },
         { name: "IA", summary: "SDD, times agênticos, guardrails, evals, human-in-the-loop, NLP, MCP +" },
         { name: "Nuvem e qualidade", summary: "AWS, Azure, ArchUnit, TDD, BDD, SRE +" },
       ],

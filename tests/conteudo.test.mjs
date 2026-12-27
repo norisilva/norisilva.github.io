@@ -159,13 +159,14 @@ test("toda lista de tecnologias termina com o sinal de mais, sem deixar o sinal 
 
 test("a ciência estudada por ele tem linha própria e aparece no título da lista", () => {
   const expected = [
-    [pt, "Tecnologias e ciência", "Física e astronomia", ["UFSC", "relatividade restrita e geral", "cosmologia", "aeronáutica", "mecânica quântica"]],
-    [en, "Technology and science", "Physics and astronomy", ["UFSC", "special and general relativity", "cosmology", "aeronautics", "quantum mechanics"]],
+    [pt, "Tecnologias e ciência", "Física e astronomia", ["Relatividade restrita e geral", "cosmologia", "aeronáutica", "mecânica quântica"]],
+    [en, "Technology and science", "Physics and astronomy", ["Special and general relativity", "cosmology", "aeronautics", "quantum mechanics"]],
   ];
   for (const [{ content }, title, name, subjects] of expected) {
     const { summary } = content.stack.items.find((item) => item.name === name) ?? { summary: "" };
     assert.equal(content.stack.title, title);
     assert.deepEqual(subjects.filter((subject) => !summary.includes(subject)), []);
+    assert.doesNotMatch(summary, /UFSC/);
   }
 });
 
