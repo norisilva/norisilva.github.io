@@ -56,6 +56,7 @@ export function startConversation(card) {
     },
     async message() {
       await call("message", { pass });
+      steps.answer(3, card.querySelector('[data-channel="message"] strong').textContent);
       steps.show("message-sent");
     },
   };

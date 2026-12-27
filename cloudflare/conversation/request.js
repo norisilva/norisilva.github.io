@@ -1,6 +1,6 @@
 import { isCorporate } from "./corporate-email.js";
 
-const SUBJECTS = Object.freeze(["talk", "research", "other"]);
+const SUBJECTS = Object.freeze(["talk", "mentoring", "research", "coffee", "other"]);
 const LANGUAGES = Object.freeze(["pt", "en"]);
 const EMAIL = /^[^\s@<>"]{1,64}@(?:[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?\.)+[a-z]{2,24}$/;
 const LENGTHS = Object.freeze({ name: [2, 80], company: [2, 120], message: [20, 600] });

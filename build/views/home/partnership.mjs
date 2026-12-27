@@ -3,7 +3,8 @@ import { CONVERSATION } from "../../../content/partnership.mjs";
 import { html } from "../../html.mjs";
 import { core, outline, way } from "../components.mjs";
 
-const SUBJECTS = ["talk", "research"];
+const SUBJECTS = ["talk", "mentoring", "research"];
+const OPEN_SUBJECTS = ["coffee", "other"];
 const CHANNELS = ["whatsapp", "times", "message"];
 
 const dataTexts = (texts) => Object.entries(texts).map(([name, text]) => html`data-${name}="${text}"`);
@@ -36,10 +37,11 @@ const subjectStep = ({ subject }) => step({
   name: "subject",
   title: subject.title,
   isOpen: true,
-  body: html`<div class="picks">
+  body: html`<p>${subject.note}</p>
+  <div class="picks">
     ${SUBJECTS.map((value) => pickSubject(value, subject.options[value]))}
     <a class="pick" href="${EXTERNAL.repositories}">${pickContent(subject.options.openSource)}</a>
-    ${pickSubject("other", subject.options.other)}
+    ${OPEN_SUBJECTS.map((value) => pickSubject(value, subject.options[value]))}
   </div>
   ${notice()}`,
 });
@@ -96,8 +98,8 @@ const timesStep = ({ times, ui }) => formStep({
 
 const doneStep = (name, { title, text }) => step({ name, title, body: html`<p><span data-when></span> ${text}</p>` });
 
-const trail = ({ steps, stepsLabel }) => html`<ol class="trail" aria-label="${stepsLabel}">
-  ${steps.map((label, index) => html`<li data-trail="${index === 0 ? "now" : "next"}" ${index === 0 && html`aria-current="step"`}><span>${label}</span> <strong data-answer></strong></li>`)}
+const trail = ({ steps, stepsLabel, channels }) => html`<ol class="trail" aria-label="${stepsLabel}">
+  ${steps.map((label, index) => html`<li data-trail="${index === 0 ? "now" : "next"}" ${index === 0 && html`aria-current="step"`}><span>${label}</span> <strong data-answer>${index === steps.length - 1 && channels}</strong></li>`)}
 </ol>`;
 
 const conversationCard = ({ id, conversation }) => {

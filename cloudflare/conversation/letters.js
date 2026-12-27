@@ -6,7 +6,7 @@ const WHEN = Object.freeze({ weekday: "long", day: "numeric", month: "long", hou
 const TEXTS = Object.freeze({
   pt: {
     locale: "pt-BR",
-    subjects: { talk: "Palestra", research: "Pesquisa e desenvolvimento", other: "Outro assunto" },
+    subjects: { talk: "Palestra", mentoring: "Mentoria", research: "Pesquisa e desenvolvimento", coffee: "Café e troca de ideias", other: "Outro assunto" },
     confirmation: {
       subject: "Confirme seu e-mail",
       lines: ["Olá.", "Confirme este endereço para continuar a conversa com Nori Silva."],
@@ -22,7 +22,7 @@ const TEXTS = Object.freeze({
   },
   en: {
     locale: "en-US",
-    subjects: { talk: "Talk", research: "Research and development", other: "Another subject" },
+    subjects: { talk: "Talk", mentoring: "Mentoring", research: "Research and development", coffee: "Coffee and exchange of ideas", other: "Another subject" },
     confirmation: {
       subject: "Confirm your email",
       lines: ["Hello.", "Confirm this address to continue the conversation with Nori Silva."],

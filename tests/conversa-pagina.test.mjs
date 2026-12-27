@@ -5,7 +5,8 @@ import { DOCUMENTS, HOME, attributeValues, read, visibleText } from "./helpers.m
 
 const STEPS = ["subject", "message", "person", "inbox", "choice", "times", "message-sent", "booking-sent"];
 const REASONS = ["personal", "invalid", "expired", "taken", "pending", "failed", "interaction"];
-const PREFERENCE = { pt: /a qualquer hora, de preferência fora do horário comercial/i, en: /any time, preferably outside business hours/i };
+const WHATSAPP = { pt: /conversa assíncrona, de acordo com a disponibilidade/i, en: /asynchronous conversation, according to availability/i };
+const CHANNELS = { pt: /WhatsApp.+vídeo.+mensagem/, en: /WhatsApp.+video.+message/ };
 
 const cardOf = (language) => read(HOME[language]).match(/<div class="card conversation"[\s\S]*<\/section>/)[0];
 const stepOf = (card, name) => card.split(/(?=<(?:div|form) class="step")/).find((step) => step.includes(`data-step="${name}"`));
@@ -23,12 +24,27 @@ for (const language of Object.keys(HOME)) {
     for (const name of ["subject", "person", "choice", "times"]) assert.match(stepOf(card, name), /role="alert" data-status/, name);
   });
 
+  test(`o título da seção serve para todos os assuntos em ${language}`, () => {
+    const section = read(HOME[language]).match(/<section class="section partnership"[\s\S]*?<\/h2>/)[0];
+    assert.equal(visibleText(section).trim(), { pt: "Colaboração", en: "Collaboration" }[language]);
+  });
+
+  test(`mentoria e café estão entre os assuntos, e todo assunto tem a sua pergunta em ${language}`, () => {
+    assert.match(visibleText(stepOf(card, "subject")), { pt: /Mentoria[\s\S]*Um café/, en: /Mentoring[\s\S]*A coffee/ }[language]);
+    for (const subject of attributeValues(card, "data-subject")) assert.ok(attributeValues(stepOf(card, "message"), `data-${subject}`)[0].length > 10, subject);
+  });
+
   test(`toda recusa do serviço tem um texto em ${language}`, () => {
     for (const reason of REASONS) assert.ok(attributeValues(card, `data-${reason}`)[0]?.length > 10, reason);
   });
 
-  test(`o WhatsApp avisa a preferência de horário em ${language}`, () => {
-    assert.match(visibleText(stepOf(card, "choice")), PREFERENCE[language]);
+  test(`o WhatsApp avisa que a conversa é assíncrona em ${language}`, () => {
+    assert.match(visibleText(stepOf(card, "choice")), WHATSAPP[language]);
+  });
+
+  test(`antes de pedir o e-mail, a página diz o que ele abre em ${language}`, () => {
+    for (const name of ["subject", "person", "inbox"]) assert.match(visibleText(stepOf(card, name)), CHANNELS[language], name);
+    assert.match(card.match(/<ol class="trail"[\s\S]*?<\/ol>/)[0], CHANNELS[language]);
   });
 
   test(`código aberto vai direto ao GitHub, e sem JavaScript sobram os canais públicos em ${language}`, () => {

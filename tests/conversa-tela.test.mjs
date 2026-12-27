@@ -135,7 +135,7 @@ describe("a conversa na tela, com o Chrome", { skip: !chromePath && "Chrome não
     const page = await confirm();
     await page.isAt("choice");
     assert.equal(await page.run(() => location.hash), "");
-    assert.deepEqual(await page.run(() => [...document.querySelectorAll("[data-answer]")].map((answer) => answer.textContent)), ["Palestra", MESSAGE, "Marina Costa, Empresa Exemplo", ""]);
+    assert.deepEqual(await page.run(() => [...document.querySelectorAll("[data-answer]")].map((answer) => answer.textContent)), ["Palestra", MESSAGE, "Marina Costa, Empresa Exemplo", "WhatsApp, vídeo ou mensagem"]);
     await page.click('[data-channel="times"]');
     await page.isAt("times");
     await page.click("[data-times] label:nth-child(2)");
@@ -144,6 +144,15 @@ describe("a conversa na tela, com o Chrome", { skip: !chromePath && "Chrome não
     assert.equal(world.bookings.length, 1);
     assert.equal(await page.run(() => document.activeElement.textContent), "Pedido enviado");
     assert.match(await page.run(() => document.querySelector('[data-step="booking-sent"] p').textContent), /-feira|sábado/i);
+  });
+
+  test("mandar só a mensagem fecha a trilha com o que foi escolhido", async () => {
+    const { confirm } = await visit();
+    const page = await confirm();
+    await page.isAt("choice");
+    await page.click('[data-channel="message"]');
+    await page.isAt("message-sent");
+    assert.equal(await page.run(() => [...document.querySelectorAll("[data-answer]")].at(-1).textContent), "Só a mensagem");
   });
 
   test("campo vazio não avança", async () => {
@@ -296,6 +305,26 @@ describe("a conversa na tela, com o Chrome", { skip: !chromePath && "Chrome não
     await page.click('[data-step="times"] [type="submit"]');
     await page.until('document.querySelector(\'[data-step="times"] [data-status]\').textContent');
     assert.match(await page.notice(), /não respondeu/);
+  });
+
+  test("no celular, a palavra e-mail não se parte entre duas linhas", async () => {
+    const page = await visit("/", PHONE);
+    const split = await page.run(() => {
+      const card = document.querySelector("[data-conversation]");
+      for (const step of card.querySelectorAll("[data-step]")) step.hidden = false;
+      const texts = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+      const found = [];
+      while (texts.nextNode()) {
+        for (const { index, 0: word } of texts.currentNode.data.matchAll(/e-\u2060?mail/gi)) {
+          const range = document.createRange();
+          range.setStart(texts.currentNode, index);
+          range.setEnd(texts.currentNode, index + word.length);
+          if (new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size > 1) found.push(texts.currentNode.data);
+        }
+      }
+      return found;
+    });
+    assert.deepEqual(split, []);
   });
 
   test("no celular, em inglês, nada passa da borda do cartão", async () => {

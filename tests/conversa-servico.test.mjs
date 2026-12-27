@@ -4,6 +4,7 @@ import worker, { createService } from "../cloudflare/conversation/worker.js";
 import { isCorporate } from "../cloudflare/conversation/corporate-email.js";
 import { openings } from "../cloudflare/conversation/schedule.js";
 import { openPass, sealPass } from "../cloudflare/conversation/pass.js";
+import { HOME, attributeValues, read } from "./helpers.mjs";
 
 const ORIGIN = "https://norisilva.github.io";
 const SERVICE = "https://parceria.example";
@@ -124,6 +125,18 @@ test("o pedido manda à pessoa um link de confirmação e nada chega ao dono", a
   assert.ok(linkIn(letters[0]).startsWith(`${ORIGIN}/#conversa=`));
   assert.ok(!JSON.stringify(letters[0]).includes(OWNER));
   assert.equal(calendar.length, 0);
+});
+
+test("o serviço aceita todo assunto que a página oferece", async () => {
+  const subjects = attributeValues(read(HOME.pt), "data-subject");
+  assert.ok(subjects.length > 0);
+  for (const subject of subjects) {
+    const { post, letters } = scene();
+    await post("/confirmation", { ...REQUEST, subject, token: "ficha" });
+    const pass = new URL(linkIn(letters[0])).hash.replace("#conversa=", "");
+    await post("/message", { pass });
+    assert.doesNotMatch(letters[1].subject, /undefined/, subject);
+  }
 });
 
 test("o link de confirmação vale quatro horas", async () => {

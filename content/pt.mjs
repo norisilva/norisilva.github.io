@@ -1,6 +1,8 @@
 import { ENGINE } from "./engine.mjs";
 import { EXTERNAL } from "./links.mjs";
 
+const EMAIL = "e-\u2060mail";
+
 export default {
   lang: "pt-BR",
   locale: "pt_BR",
@@ -334,45 +336,51 @@ export default {
   },
   partnership: {
     id: "parceria",
-    nav: "Pesquisa em parceria",
-    title: "Pesquisa em parceria",
-    lede: "Projetos de pesquisa e desenvolvimento, código aberto e palestras.",
+    nav: "Colaboração",
+    title: "Colaboração",
+    lede: "Palestras, mentoria, pesquisa, código aberto e troca de ideias.",
     conversation: {
       stepsLabel: "Etapas da conversa",
       steps: ["Assunto", "O pedido", "Você", "Conversa"],
+      channels: "WhatsApp, vídeo ou mensagem",
       ui: { next: "Continuar", back: "Voltar" },
       subject: {
         title: "Sobre o que você quer conversar?",
+        note: `Com o ${EMAIL} confirmado, você escolhe como continuar: WhatsApp, vídeo com hora marcada ou mensagem.`,
         options: {
           talk: { title: "Palestra", summary: "Evento, empresa ou universidade" },
+          mentoring: { title: "Mentoria", summary: "Engenharia e liderança técnica" },
           research: { title: "Pesquisa e desenvolvimento", summary: "Projeto em parceria" },
           openSource: { title: "Código aberto", summary: "Direto no GitHub" },
-          other: { title: "Outro assunto", summary: "Uma mensagem" },
+          coffee: { title: "Um café", summary: "Networking e troca de ideias" },
+          other: { title: "Outro assunto", summary: "Qualquer outro tema" },
         },
       },
       message: {
         titles: {
           talk: "Qual é o evento e o que você espera da palestra?",
+          mentoring: "O que você quer desenvolver com a mentoria?",
           research: "Qual é o projeto e onde entra a parceria?",
+          coffee: "Sobre o que você quer trocar ideias?",
           other: "Qual é o assunto?",
         },
         label: "Em poucas linhas",
       },
       person: {
-        title: "Quem é você e para onde vai a resposta?",
+        title: `Confirme seu ${EMAIL} para escolher como conversar`,
         name: "Nome",
         company: "Empresa ou instituição",
         email: "E-mail da empresa ou da universidade",
-        note: "Um link de confirmação vai para esse endereço. Seus dados servem só para responder a este pedido.",
-        submit: "Confirmar o e-mail",
+        note: "O link de confirmação abre o WhatsApp, os horários para vídeo e a opção de só mandar a mensagem. Seus dados servem só para responder a este pedido.",
+        submit: `Confirmar o ${EMAIL}`,
       },
-      inbox: { title: "Confira seu e-mail", before: "Um link foi enviado para", after: "Abra para confirmar e escolher como continuar.", back: "Corrigir o endereço" },
+      inbox: { title: `Confira seu ${EMAIL}`, before: "Um link foi enviado para", after: "Abra para escolher entre WhatsApp, vídeo ou mensagem.", back: "Corrigir o endereço" },
       choice: {
         title: "E-mail confirmado. Como prefere continuar?",
         options: {
-          whatsapp: { title: "WhatsApp", summary: "A qualquer hora, de preferência fora do horário comercial" },
+          whatsapp: { title: "WhatsApp", summary: "Conversa assíncrona, de acordo com a disponibilidade" },
           times: { title: "Marcar um horário", summary: "30 minutos, por vídeo" },
-          message: { title: "Só a mensagem", summary: "A resposta vai para o seu e-mail" },
+          message: { title: "Só a mensagem", summary: `A resposta vai para o seu ${EMAIL}` },
         },
       },
       times: {
@@ -382,15 +390,15 @@ export default {
         more: "Outras datas",
         empty: "Nenhum horário livre nas próximas duas semanas. A mensagem continua valendo.",
       },
-      messageSent: { title: "Mensagem enviada", text: "A resposta vai para o seu e-mail." },
-      bookingSent: { title: "Pedido enviado", text: "O convite com o link do vídeo chega no seu e-mail quando o horário for confirmado." },
+      messageSent: { title: "Mensagem enviada", text: `A resposta vai para o seu ${EMAIL}.` },
+      bookingSent: { title: "Pedido enviado", text: `O convite com o link do vídeo chega no seu ${EMAIL} quando o horário for confirmado.` },
       reasons: {
-        personal: "Use o e-mail da empresa ou da universidade. Sem um, a conversa pode começar pelo LinkedIn.",
+        personal: `Use o ${EMAIL} da empresa ou da universidade. Sem um, a conversa pode começar pelo LinkedIn.`,
         invalid: "Confira os campos: algum está vazio ou incompleto.",
         interaction: "Falta um clique: conclua a verificação abaixo.",
         expired: "O link de confirmação venceu. Comece de novo para receber outro.",
         taken: "Esse horário acabou de ser ocupado. Escolha outro.",
-        pending: "Já existe um horário pedido com este e-mail.",
+        pending: `Já existe um horário pedido com este ${EMAIL}.`,
         failed: "O serviço não respondeu. Tente de novo em alguns minutos.",
       },
     },
