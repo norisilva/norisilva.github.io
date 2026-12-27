@@ -393,6 +393,7 @@ export default {
       bookingSent: { title: "Request sent", text: "The invitation with the video link arrives in your email once the time is confirmed." },
       reasons: {
         personal: "Use your company or university email. Without one, the conversation can start on LinkedIn.",
+        short: "Write a little more in this field.",
         invalid: "Check the fields: one of them is empty or incomplete.",
         interaction: "One click missing: complete the verification below.",
         expired: "The confirmation link has expired. Start again to receive another one.",

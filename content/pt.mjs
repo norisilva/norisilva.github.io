@@ -395,6 +395,7 @@ export default {
       bookingSent: { title: "Pedido enviado", text: `O convite com o link do vídeo chega no seu ${EMAIL} quando o horário for confirmado.` },
       reasons: {
         personal: `Use o ${EMAIL} da empresa ou da universidade. Sem um, a conversa pode começar pelo LinkedIn.`,
+        short: "Escreva um pouco mais neste campo.",
         invalid: "Confira os campos: algum está vazio ou incompleto.",
         interaction: "Falta um clique: conclua a verificação abaixo.",
         expired: "O link de confirmação venceu. Comece de novo para receber outro.",

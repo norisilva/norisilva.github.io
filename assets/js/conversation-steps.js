@@ -20,18 +20,23 @@ export function conversationSteps(card) {
     if (reason === "personal") email.focus();
   }
 
+  function reveal() {
+    const room = innerHeight - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
+    card.scrollIntoView({ block: card.offsetHeight > room ? "start" : "nearest" });
+  }
+
   function show(name) {
     current = name;
     for (const step of card.querySelectorAll("[data-step]")) step.hidden = step.dataset.step !== name;
     markTrail(STAGES[name]);
     notify("");
     stepOf(name).querySelector("h3").focus({ preventScroll: true });
-    card.scrollIntoView({ block: "nearest" });
+    reveal();
   }
 
   function answer(stage, text) {
     card.querySelectorAll("[data-answer]")[stage].textContent = text;
   }
 
-  return { stepOf, show, notify, answer, current: () => current };
+  return { stepOf, show, reveal, notify, answer, current: () => current };
 }

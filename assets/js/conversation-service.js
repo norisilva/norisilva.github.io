@@ -1,5 +1,5 @@
 const PASS_IN_ADDRESS = "#conversa=";
-const PATIENCE_MS = 40_000;
+const PATIENCE_MS = 60_000;
 
 export class Refusal extends Error {}
 

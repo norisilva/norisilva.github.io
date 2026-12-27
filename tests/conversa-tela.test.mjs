@@ -11,6 +11,8 @@ import { ROOT } from "./helpers.mjs";
 
 const PATIENCE_MS = 10000;
 const PHONE = { width: 390, height: 844 };
+const SMALL_PHONE = { width: 360, height: 640 };
+const LARGE_TEXT = JSON.stringify({ scale: "125" });
 const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2" };
 const CAPTCHA_ADDRESS = /https:\/\/challenges[^"]+/;
 const CAPTCHA = `window.turnstile = {
@@ -161,9 +163,31 @@ describe("a conversa na tela, com o Chrome", { skip: !chromePath && "Chrome não
     await page.click('[data-step="message"] [type="submit"]');
     assert.equal(await page.run(() => document.querySelector('[data-step="message"]').hidden), false);
     assert.equal(await page.run(() => document.activeElement.name), "message");
-    await page.type(" ".repeat(30));
+    for (const text of [" ".repeat(30), `Um café${" ".repeat(30)}`, "Quero conversar com "]) {
+      await page.fill({ message: text });
+      await page.click('[data-step="message"] [type="submit"]');
+      assert.equal(await page.run(() => document.querySelector('[data-step="message"]').hidden), false, text);
+    }
+    assert.match(await page.run(() => document.activeElement.validationMessage), /um pouco mais/);
+    await page.fill({ message: `${MESSAGE} ` });
     await page.click('[data-step="message"] [type="submit"]');
-    assert.equal(await page.run(() => document.querySelector('[data-step="message"]').hidden), false);
+    await page.isAt("person");
+  });
+
+  test("com texto grande no celular, o título de cada etapa fica à vista", async () => {
+    const { confirm, run } = await visit("/", SMALL_PHONE);
+    await run((prefs) => localStorage.setItem("ns:prefs", prefs), LARGE_TEXT);
+    const page = await confirm();
+    const isTitleInView = () => page.run(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 900));
+      const { top, bottom } = document.activeElement.getBoundingClientRect();
+      return document.activeElement.matches("h3") && top >= document.querySelector("header").getBoundingClientRect().bottom && bottom <= innerHeight;
+    });
+    await page.isAt("choice");
+    assert.ok(await isTitleInView(), "escolha");
+    await page.click('[data-channel="times"]');
+    await page.isAt("times");
+    assert.ok(await isTitleInView(), "horários");
   });
 
   test("quem quer corrigir o e-mail pode voltar durante a verificação", async () => {

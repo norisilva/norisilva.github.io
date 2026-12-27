@@ -4,7 +4,7 @@ import { EXTERNAL } from "../content/links.mjs";
 import { DOCUMENTS, HOME, attributeValues, read, visibleText } from "./helpers.mjs";
 
 const STEPS = ["subject", "message", "person", "inbox", "choice", "times", "message-sent", "booking-sent"];
-const REASONS = ["personal", "invalid", "expired", "taken", "pending", "failed", "interaction"];
+const REASONS = ["short", "personal", "invalid", "expired", "taken", "pending", "failed", "interaction"];
 const WHATSAPP = { pt: /conversa assíncrona, de acordo com a disponibilidade/i, en: /asynchronous conversation, according to availability/i };
 const CHANNELS = { pt: /WhatsApp.+vídeo.+mensagem/, en: /WhatsApp.+video.+message/ };
 

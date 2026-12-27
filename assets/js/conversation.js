@@ -96,15 +96,16 @@ export function startConversation(card) {
     title.textContent = title.dataset[subject];
   }
 
-  function trim(form) {
-    for (const field of form.elements) if (field.value !== field.value.trim()) field.value = field.value.trim();
+  function checkLength(field) {
+    const isShort = field.value.trim().length < field.minLength;
+    field.setCustomValidity(isShort ? card.dataset.short : "");
   }
 
   function submit(event) {
     event.preventDefault();
     const form = event.target;
     if (isBusy()) return;
-    trim(form);
+    for (const field of form.elements) checkLength(field);
     if (!form.reportValidity()) return;
     attempt(() => submissions[steps.current()](Object.fromEntries(new FormData(form))));
   }
@@ -141,7 +142,7 @@ export function startConversation(card) {
     if (!received) return;
     pass = received;
     attempt(restore);
-    card.scrollIntoView({ block: "center" });
+    steps.reveal();
   }
 
   card.addEventListener("submit", submit);
