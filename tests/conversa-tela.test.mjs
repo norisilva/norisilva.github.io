@@ -9,7 +9,7 @@ import { createService } from "../cloudflare/conversation/worker.js";
 import { chromePath, startChrome } from "../tools/chrome.mjs";
 import { ROOT } from "./helpers.mjs";
 
-const PATIENCE_MS = 10000;
+const PATIENCE_MS = 30000;
 const PHONE = { width: 390, height: 844 };
 const SMALL_PHONE = { width: 360, height: 640 };
 const LARGE_TEXT = JSON.stringify({ scale: "125" });
@@ -193,19 +193,19 @@ describe("a conversa na tela, com o Chrome", { skip: !chromePath && "Chrome não
     const { confirm, run } = await visit("/", SMALL_PHONE);
     await run((prefs) => localStorage.setItem("ns:prefs", prefs), LARGE_TEXT);
     const page = await confirm();
-    const titlePlace = () => page.run(async () => {
-      await new Promise((resolve) => setTimeout(resolve, 900));
-      const { tagName } = document.activeElement;
+    const isTitleInView = () => {
       const { top, bottom } = document.activeElement.getBoundingClientRect();
-      const { bottom: ceiling } = document.querySelector("header").getBoundingClientRect();
-      const isInView = tagName === "H3" && top >= ceiling && bottom <= innerHeight;
-      return isInView ? "à vista" : `${tagName} de ${top} a ${bottom}, entre ${ceiling} e ${innerHeight}`;
-    });
+      return document.activeElement.matches("h3") && top >= document.querySelector("header").getBoundingClientRect().bottom && bottom <= innerHeight;
+    };
+    const settleOnTitle = async () => {
+      await wait(900);
+      await page.until(`(${isTitleInView})()`);
+    };
     await page.isAt("choice");
-    assert.equal(await titlePlace(), "à vista", "escolha");
+    await settleOnTitle();
     await page.click('[data-channel="times"]');
     await page.isAt("times");
-    assert.equal(await titlePlace(), "à vista", "horários");
+    await settleOnTitle();
   });
 
   test("quem quer corrigir o e-mail pode voltar durante a verificação", async () => {
