@@ -2,7 +2,6 @@ import { ENGINE } from "../engine.mjs";
 
 export default {
   slug: ENGINE.slug,
-  site: null,
   area: "products",
   stack: ["Python", "NumPy", "SciPy", "Pydantic", "Polars", "DuckDB", "Parquet", "OpenTelemetry"],
   history: [
@@ -47,6 +46,7 @@ export default {
     },
   ],
   pt: {
+    site: ENGINE.sites.pt,
     name: ENGINE.name,
     search: {
       title: `${ENGINE.name}: motor de decisão para rotas`,
@@ -205,6 +205,7 @@ export default {
     },
   },
   en: {
+    site: ENGINE.sites.en,
     name: ENGINE.name,
     search: {
       title: `${ENGINE.name}: decision engine for routes`,

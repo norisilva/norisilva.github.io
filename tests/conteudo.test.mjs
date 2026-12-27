@@ -98,13 +98,14 @@ test("os bancos de dados corporativos não aparecem em porcentagem", () => {
   }
 });
 
-test("projeto com site leva ao site, projeto sem site mostra que vem em breve", () => {
-  for (const { slug, site } of projects) {
+test("a abertura de cada projeto leva ao site dele", () => {
+  for (const project of projects) {
     for (const [language, soon] of [["pt", "Em breve"], ["en", "Coming soon"]]) {
-      const main = read(projectFile(language, slug)).match(/<main\b[\s\S]*<\/main>/)[0];
+      const main = read(projectFile(language, project.slug)).match(/<main\b[\s\S]*<\/main>/)[0];
       const opening = main.slice(0, main.indexOf("</section>"));
-      assert.equal(opening.includes(soon), site === null, `${slug} em ${language}`);
-      if (site) assert.ok(opening.includes(`href="${site}"`), `${slug} em ${language}`);
+      const site = project[language].site ?? project.site;
+      assert.ok(!opening.includes(soon), `${project.slug} em ${language}`);
+      assert.ok(opening.includes(`href="${site}"`), `${project.slug} em ${language}`);
     }
   }
 });

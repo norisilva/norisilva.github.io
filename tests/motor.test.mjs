@@ -152,3 +152,13 @@ for (const [language, texts] of Object.entries(TEXTS)) {
     assert.doesNotMatch(visibleText(page), MEDICAL_PROMISE);
   });
 }
+
+for (const [language, address] of [["pt", "https://dryengine.dev/"], ["en", "https://dryengine.dev/en/"]]) {
+  test(`a página do motor e o cartão do início levam ao site dele em ${language}`, () => {
+    const page = read(projectFile(language, ENGINE.slug));
+    const opening = page.match(/<section class="hero[\s\S]*?<\/section>/)[0];
+    assert.ok(attributeValues(opening, "href").includes(address));
+    assert.ok(page.includes(`"sameAs": "${address}"`));
+    assert.ok(attributeValues(read(language === "pt" ? "index.html" : "en/index.html"), "href").includes(address));
+  });
+}
