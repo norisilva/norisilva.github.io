@@ -117,6 +117,7 @@
   --edge-alpha: 8%;
   --line: color-mix(in oklab, var(--ink) var(--line-alpha), transparent);
   --line-alpha: 12%;
+  --field-edge: color-mix(in oklab, var(--ink-3) 62%, transparent);
   --glow-warm: color-mix(in oklab, var(--glow) var(--glow-alpha), transparent);
   --glow-alpha: 34%;
   --pool-warm: radial-gradient(closest-side, var(--glow-warm), color-mix(in oklab, var(--glow-warm) 45%, transparent) 38%, color-mix(in oklab, var(--glow-warm) 14%, transparent) 68%, transparent);

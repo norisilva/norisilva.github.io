@@ -1,0 +1,27 @@
+name = "parceria"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://norisilva.github.io"
+SENDER = "<NAME> <<ADDRESS>>"
+
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "2701"
+simple = { limit = 10, period = 60 }
+
+[[ratelimits]]
+name = "RECIPIENT_LIMITER"
+namespace_id = "2702"
+simple = { limit = 2, period = 60 }
+
+[[secrets_store_secrets]]
+binding = "RESEND_KEY"
+store_id = "<STORE_ID>"
+secret_name = "rsnd_tkn"
+
+[[secrets_store_secrets]]
+binding = "OWNER_EMAIL"
+store_id = "<STORE_ID>"
+secret_name = "rsnd_owner"

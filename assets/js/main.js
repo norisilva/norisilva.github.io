@@ -12,14 +12,15 @@ async function openPalette() {
   palette.openPalette(actions);
 }
 
-async function showWhatsapp(source) {
-  const { revealWhatsapp } = await import("./partnership.js");
-  await revealWhatsapp(source);
+async function prepareConversation() {
+  const card = document.querySelector("[data-conversation]");
+  if (!card) return;
+  const { startConversation } = await import("./conversation.js");
+  startConversation(card);
 }
 
 const actions = {
   "open-palette": openPalette,
-  "show-whatsapp": showWhatsapp,
   "switch-language": switchLanguage,
   "toggle-talk": toggleTalk,
   "cycle-pref": (source) => announce(cyclePreference(source.dataset.pref)),
@@ -50,6 +51,7 @@ showAppleKeys();
 keepPlaceOnLanguageSwitch();
 followPointerOnCards();
 prepareTalk();
+prepareConversation();
 drawBeam();
 paintBursts();
 paintTerrain();

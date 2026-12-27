@@ -46,6 +46,7 @@ export const footer = ({ t }) => html`<footer class="site-footer">
         <li><a href="${EXTERNAL.youtube}">YouTube</a></li>
         <li><a href="${EXTERNAL.linkedin}">LinkedIn</a></li>
         <li><a href="${EXTERNAL.hackerrank}">HackerRank</a></li>
+        <li><a href="${sectionLink(t, "partnership")}">${t.partnership.nav}</a></li>
       </ul>
     </nav>
     <p class="manifesto">${t.ui.manifesto.before} <a href="${EXTERNAL.manifesto}" lang="en">${t.ui.manifesto.name}</a></p>

@@ -11,7 +11,8 @@ As páginas são HTML estático, geradas por um script pequeno em Node, sem bibl
 | `content/` | todo o texto do site: `pt.mjs`, `en.mjs`, links, contato e um arquivo por projeto em `projects/` |
 | `build/` | o gerador: `views/` monta o HTML e `drawings/` desenha os SVG |
 | `assets/` | CSS, JavaScript, fonte, imagens e vídeo (uma versão por tema) servidos ao visitante |
-| `cloudflare/whatsapp/` | serviço que confere o captcha antes de entregar o número do WhatsApp |
+| `cloudflare/conversation/` | serviço da conversa guiada: confere captcha e e-mail, manda as cartas e fala com a agenda |
+| `google/calendar/` | script que roda na conta Google do dono: lê os horários ocupados e registra os pedidos |
 | `tests/` | conteúdo, idiomas, contraste, arquivos, peso e dados para buscadores |
 
 `index.html`, `en/`, `projetos/` e `sitemap.xml` são gerados. Não edite esses arquivos à mão.
@@ -48,12 +49,17 @@ A seção "Times agênticos" do início foi desenhada para dois projetos (`area:
 3. Renomeie a capa em `assets/img/projects/` para o endereço novo e refaça as imagens do motor em `assets/img/share/`, que mostram o nome.
 4. Rode `npm run build`, apague as pastas do endereço antigo em `projetos/` e `en/projects/` e rode `npm test`.
 
-## Contato por WhatsApp
+## Conversa guiada
 
-O número nunca entra neste repositório. Ele fica como segredo na Cloudflare e só é entregue depois da verificação.
+A pessoa escolhe o assunto, escreve o pedido e confirma um e-mail de empresa ou universidade. Só depois aparecem o WhatsApp, os horários e o envio da mensagem. O horário entra na agenda como "A confirmar", e o convite só sai quando o dono confirma.
 
-1. Na Cloudflare, crie um widget do Turnstile para `norisilva.github.io`. Ele dá uma chave pública e uma secreta.
-2. Em `cloudflare/whatsapp`, rode `npx wrangler deploy`, `npx wrangler secret put TURNSTILE_SECRET` e `npx wrangler secret put WHATSAPP_NUMBER`.
-3. Preencha `content/partnership.mjs` com a chave pública e o endereço do serviço.
+Nada é guardado em banco: o pedido viaja cifrado dentro do próprio link de confirmação, que vale por 4 horas. Nenhum horário é oferecido com menos de 4 horas de antecedência. Número, e-mail do dono e chaves são segredos na Cloudflare e nunca entram neste repositório.
 
-Enquanto esse arquivo estiver vazio, o botão do WhatsApp não aparece.
+1. **Captcha:** crie um widget do Turnstile para `norisilva.github.io` e preencha a chave pública em `content/partnership.mjs`.
+2. **Agenda:** crie um projeto em script.google.com com os dois arquivos de `google/calendar`, defina a propriedade `KEY` e publique como app da Web.
+3. **Cartas:** no Resend, verifique o domínio do remetente.
+4. **Configuração:** em `cloudflare/conversation`, copie `wrangler.example.toml` para `wrangler.toml`, que fica fora do repositório, e preencha o remetente das cartas e o cofre de segredos da conta. O cofre guarda a chave do Resend e o e-mail do dono.
+5. **Segredos do serviço:** use `npx wrangler secret put` para `TURNSTILE_SECRET`, `WHATSAPP_NUMBER`, `PASS_SECRET`, `CALENDAR_URL` e `CALENDAR_KEY`. O último é igual à propriedade `KEY`.
+6. **Publicação:** primeiro o serviço, com `npx wrangler deploy`, e logo depois o site. Na ordem contrária, a página diz que mandou o e-mail e nada sai.
+
+Os dias e as horas ficam em `cloudflare/conversation/schedule.js`, e os provedores de e-mail recusados, em `corporate-email.js`.

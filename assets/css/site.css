@@ -395,10 +395,6 @@ kbd {
   transform: scale(0.97);
 }
 
-.button:disabled {
-  opacity: 0.6;
-}
-
 .button--primary {
   padding: 1.05rem 2rem;
   background: linear-gradient(var(--accent-pale), var(--accent));

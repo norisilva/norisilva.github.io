@@ -337,17 +337,62 @@ export default {
     nav: "Research partnerships",
     title: "Research partnerships",
     lede: "Research and development projects, open source and talks.",
-    whatsapp: {
-      title: "WhatsApp for partnerships",
-      summary: "Unlocked after a check against bots.",
-      reveal: "Show WhatsApp",
-      checking: "Verification in progress. If a challenge appears, complete it to continue.",
-      open: "Open the chat",
-      failed: "The verification did not respond. Try again or use LinkedIn.",
-    },
-    channels: {
-      title: "Partnership channels",
-      summary: "Research, open source and talk proposals.",
+    conversation: {
+      stepsLabel: "Conversation steps",
+      steps: ["Subject", "The request", "You", "Conversation"],
+      ui: { next: "Continue", back: "Back" },
+      subject: {
+        title: "What would you like to talk about?",
+        options: {
+          talk: { title: "Talk", summary: "Event, company or university" },
+          research: { title: "Research and development", summary: "Joint project" },
+          openSource: { title: "Open source", summary: "Straight to GitHub" },
+          other: { title: "Another subject", summary: "A message" },
+        },
+      },
+      message: {
+        titles: {
+          talk: "What is the event and what do you expect from the talk?",
+          research: "What is the project and where does the partnership fit in?",
+          other: "What is the subject?",
+        },
+        label: "In a few lines",
+      },
+      person: {
+        title: "Who are you and where should the reply go?",
+        name: "Name",
+        company: "Company or institution",
+        email: "Company or university email",
+        note: "A confirmation link goes to this address. Your details are only used to answer this request.",
+        submit: "Confirm the email",
+      },
+      inbox: { title: "Check your email", before: "A link was sent to", after: "Open it to confirm and choose how to continue.", back: "Correct the address" },
+      choice: {
+        title: "Email confirmed. How would you like to continue?",
+        options: {
+          whatsapp: { title: "WhatsApp", summary: "Any time, preferably outside business hours" },
+          times: { title: "Book a time", summary: "30 minutes, by video" },
+          message: { title: "Just the message", summary: "The reply goes to your email" },
+        },
+      },
+      times: {
+        title: "Which time works for you?",
+        note: "A 30-minute conversation, by video. Brasília time.",
+        submit: "Request this time",
+        more: "Other dates",
+        empty: "No free times in the next two weeks. The message is still an option.",
+      },
+      messageSent: { title: "Message sent", text: "The reply goes to your email." },
+      bookingSent: { title: "Request sent", text: "The invitation with the video link arrives in your email once the time is confirmed." },
+      reasons: {
+        personal: "Use your company or university email. Without one, the conversation can start on LinkedIn.",
+        invalid: "Check the fields: one of them is empty or incomplete.",
+        interaction: "One click missing: complete the verification below.",
+        expired: "The confirmation link has expired. Start again to receive another one.",
+        taken: "That time was just taken. Choose another one.",
+        pending: "There is already a time requested with this email.",
+        failed: "The service did not respond. Try again in a few minutes.",
+      },
     },
   },
   project: {

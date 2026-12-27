@@ -5,7 +5,7 @@ import { EVERY_PAGE, ROOT, attributeValues, gzipSize, read } from "./helpers.mjs
 
 const KB = 1024;
 const SITE_PREFIX = "https://norisilva.github.io";
-const OWN_CODE = ["assets/css", "assets/js", "build", "content", "cloudflare", "tests"];
+const OWN_CODE = ["assets/css", "assets/js", "build", "content", "cloudflare", "google", "tools", "tests"];
 
 const filesIn = (folder) =>
   readdirSync(`${ROOT}/${folder}`, { recursive: true, withFileTypes: true })

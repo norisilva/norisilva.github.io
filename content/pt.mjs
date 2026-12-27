@@ -337,17 +337,62 @@ export default {
     nav: "Pesquisa em parceria",
     title: "Pesquisa em parceria",
     lede: "Projetos de pesquisa e desenvolvimento, código aberto e palestras.",
-    whatsapp: {
-      title: "WhatsApp para parcerias",
-      summary: "Liberado após uma verificação contra robôs.",
-      reveal: "Mostrar o WhatsApp",
-      checking: "Verificação em andamento. Se aparecer um desafio, conclua para continuar.",
-      open: "Abrir a conversa",
-      failed: "A verificação não respondeu. Tente de novo ou use o LinkedIn.",
-    },
-    channels: {
-      title: "Canais para parcerias",
-      summary: "Propostas de pesquisa, código aberto e palestras.",
+    conversation: {
+      stepsLabel: "Etapas da conversa",
+      steps: ["Assunto", "O pedido", "Você", "Conversa"],
+      ui: { next: "Continuar", back: "Voltar" },
+      subject: {
+        title: "Sobre o que você quer conversar?",
+        options: {
+          talk: { title: "Palestra", summary: "Evento, empresa ou universidade" },
+          research: { title: "Pesquisa e desenvolvimento", summary: "Projeto em parceria" },
+          openSource: { title: "Código aberto", summary: "Direto no GitHub" },
+          other: { title: "Outro assunto", summary: "Uma mensagem" },
+        },
+      },
+      message: {
+        titles: {
+          talk: "Qual é o evento e o que você espera da palestra?",
+          research: "Qual é o projeto e onde entra a parceria?",
+          other: "Qual é o assunto?",
+        },
+        label: "Em poucas linhas",
+      },
+      person: {
+        title: "Quem é você e para onde vai a resposta?",
+        name: "Nome",
+        company: "Empresa ou instituição",
+        email: "E-mail da empresa ou da universidade",
+        note: "Um link de confirmação vai para esse endereço. Seus dados servem só para responder a este pedido.",
+        submit: "Confirmar o e-mail",
+      },
+      inbox: { title: "Confira seu e-mail", before: "Um link foi enviado para", after: "Abra para confirmar e escolher como continuar.", back: "Corrigir o endereço" },
+      choice: {
+        title: "E-mail confirmado. Como prefere continuar?",
+        options: {
+          whatsapp: { title: "WhatsApp", summary: "A qualquer hora, de preferência fora do horário comercial" },
+          times: { title: "Marcar um horário", summary: "30 minutos, por vídeo" },
+          message: { title: "Só a mensagem", summary: "A resposta vai para o seu e-mail" },
+        },
+      },
+      times: {
+        title: "Qual horário funciona para você?",
+        note: "Conversa de 30 minutos, por vídeo. Horário de Brasília.",
+        submit: "Pedir este horário",
+        more: "Outras datas",
+        empty: "Nenhum horário livre nas próximas duas semanas. A mensagem continua valendo.",
+      },
+      messageSent: { title: "Mensagem enviada", text: "A resposta vai para o seu e-mail." },
+      bookingSent: { title: "Pedido enviado", text: "O convite com o link do vídeo chega no seu e-mail quando o horário for confirmado." },
+      reasons: {
+        personal: "Use o e-mail da empresa ou da universidade. Sem um, a conversa pode começar pelo LinkedIn.",
+        invalid: "Confira os campos: algum está vazio ou incompleto.",
+        interaction: "Falta um clique: conclua a verificação abaixo.",
+        expired: "O link de confirmação venceu. Comece de novo para receber outro.",
+        taken: "Esse horário acabou de ser ocupado. Escolha outro.",
+        pending: "Já existe um horário pedido com este e-mail.",
+        failed: "O serviço não respondeu. Tente de novo em alguns minutos.",
+      },
     },
   },
   project: {
