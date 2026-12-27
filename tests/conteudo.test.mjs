@@ -156,3 +156,22 @@ test("toda lista de tecnologias termina com o sinal de mais, sem deixar o sinal 
   for (const { content } of [pt, en]) for (const { name, summary } of content.stack.items) assert.match(summary, / \+$/, name);
   for (const language of ["pt", "en"]) assert.equal(read(HOME[language]).match(/\u00a0\+<\/dd>/g).length, pt.content.stack.items.length);
 });
+
+test("a ciência estudada por ele tem linha própria e aparece no título da lista", () => {
+  const expected = [
+    [pt, "Tecnologias e ciência", "Física e astronomia", ["UFSC", "relatividade restrita e geral", "cosmologia", "aeronáutica", "mecânica quântica"]],
+    [en, "Technology and science", "Physics and astronomy", ["UFSC", "special and general relativity", "cosmology", "aeronautics", "quantum mechanics"]],
+  ];
+  for (const [{ content }, title, name, subjects] of expected) {
+    const { summary } = content.stack.items.find((item) => item.name === name) ?? { summary: "" };
+    assert.equal(content.stack.title, title);
+    assert.deepEqual(subjects.filter((subject) => !summary.includes(subject)), []);
+  }
+});
+
+test("a linha de dados é a mesma nas duas línguas e traz os bancos e fluxos do dia a dia", () => {
+  const dataOf = ({ content }, name) => content.stack.items.find((item) => item.name === name).summary;
+  const missing = ["PostgreSQL", "Aurora", "DynamoDB", "Kinesis", "Athena"].filter((item) => !dataOf(pt, "Dados").includes(item));
+  assert.deepEqual(missing, []);
+  assert.equal(dataOf(en, "Data"), dataOf(pt, "Dados"));
+});
