@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { phoneFrom } from "../assets/js/phone.js";
 import pt from "../content/pt.mjs";
+import resume from "../content/resume.mjs";
 import { DOCUMENTS, RESUME, attributeValues, read, visibleText } from "./helpers.mjs";
 
 const { html } = RESUME;
@@ -69,4 +70,10 @@ test("o PDF sai em A4 com o visual, e a versão para papel tira os desenhos", ()
   assert.match(css, /:root\[data-paper="plain"\] \.drawing[^{]*\{\s*display: none/);
   assert.match(css.slice(css.lastIndexOf("@media print {")), /\bbody \{\s*background: none/);
   assert.deepEqual(attributeValues(html, "data-print"), ["plain", "visual"]);
+});
+
+test("toda linha de tecnologias do currículo termina com o sinal de mais, que nunca fica sozinho na linha", () => {
+  const { items } = resume.strengths.find(({ title }) => title === "Tecnologias");
+  for (const { name, summary } of items) assert.match(summary, / \+$/, name);
+  assert.equal(html.match(/\u00a0\+<\/li>/g)?.length, items.length);
 });

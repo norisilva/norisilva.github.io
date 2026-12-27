@@ -3,6 +3,8 @@ import { Refusal, clearAddress, conversationService, receivedPass } from "./conv
 import { conversationSteps } from "./conversation-steps.js";
 import { dayOf, hourOf, timesList, whenIs } from "./conversation-times.js";
 
+const oneLine = (text) => text.replace(/\s+/g, " ").trim();
+
 export function startConversation(card) {
   const call = conversationService(card.dataset.endpoint);
   const steps = conversationSteps(card);
@@ -97,7 +99,7 @@ export function startConversation(card) {
   }
 
   function checkLength(field) {
-    const isShort = field.value.trim().length < field.minLength;
+    const isShort = oneLine(field.value).length < field.minLength;
     field.setCustomValidity(isShort ? card.dataset.short : "");
   }
 
@@ -107,7 +109,8 @@ export function startConversation(card) {
     if (isBusy()) return;
     for (const field of form.elements) checkLength(field);
     if (!form.reportValidity()) return;
-    attempt(() => submissions[steps.current()](Object.fromEntries(new FormData(form))));
+    const values = Object.fromEntries([...new FormData(form)].map(([name, value]) => [name, oneLine(value)]));
+    attempt(() => submissions[steps.current()](values));
   }
 
   function press({ target }) {

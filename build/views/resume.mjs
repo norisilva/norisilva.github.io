@@ -2,6 +2,7 @@ import { EXTERNAL, OWNER, SITE } from "../../content/links.mjs";
 import { brandMark } from "../drawings/brand.mjs";
 import { bundles, careerPath } from "../drawings/resume.mjs";
 import { html } from "../html.mjs";
+import { withPlus } from "./components.mjs";
 import { fontPreload, icons, preview, stylesheets } from "./head.mjs";
 
 const written = (url) => url.replace(/^(?:https:\/\/(?:www\.)?|mailto:)/, "").replace(/\/$/, "");
@@ -12,7 +13,7 @@ const topic = ({ title, items }, drawing = "") => html`<section>
   ${drawing}
   <h2>${title}</h2>
   <ul class="topic">
-    ${items.map(({ name, summary }) => html`<li><strong>${name}:</strong> ${summary}</li>`)}
+    ${items.map(({ name, summary }) => html`<li><strong>${name}:</strong> ${withPlus(summary)}</li>`)}
   </ul>
 </section>`;
 

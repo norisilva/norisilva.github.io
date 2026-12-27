@@ -9,6 +9,8 @@ export const way = (place, shape = "curve", spot = "") => html`<i class="way way
 export const node = (size = "", shape = "curve") => html`<i class="${classes("node", size && `node--${size}`)}" ${shape && html`data-way="${shape}"`} aria-hidden="true"></i>`;
 export const core = () => html`<i class="core" data-core data-way="curve" aria-hidden="true"></i>`;
 
+export const withPlus = (summary) => summary.replace(/ \+$/, "\u00a0+");
+
 export const cta = (href, label) => html`<a class="button button--primary" href="${href}">${label}</a>`;
 export const outline = (href, label) => html`<a class="button" href="${href}">${label} ${arrowOut}</a>`;
 export const quiet = (href, label) => html`<a class="quiet" href="${href}">${label}</a>`;

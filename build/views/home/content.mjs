@@ -1,12 +1,10 @@
 import { html } from "../../html.mjs";
-import { section, sectionHead } from "../components.mjs";
+import { section, sectionHead, withPlus } from "../components.mjs";
 
 const talk = ({ group, name, summary, url }, t) => html`<li>
   <a href="${url}" data-find="${t.palette.groups[group]}">${name}</a>
   <p>${summary}</p>
 </li>`;
-
-const withPlus = (summary) => summary.replace(/ \+$/, "\u00a0+");
 
 const technology = ({ name, summary }) => html`<div><dt>${name}</dt> <dd>${withPlus(summary)}</dd></div>`;
 

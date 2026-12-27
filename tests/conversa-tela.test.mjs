@@ -174,20 +174,38 @@ describe("a conversa na tela, com o Chrome", { skip: !chromePath && "Chrome não
     await page.isAt("person");
   });
 
+  test("espaço sobrando não conta no tamanho da mensagem nem aparece na trilha", async () => {
+    const page = await visit();
+    await page.click('[data-subject="talk"]');
+    await page.fill({ message: "Palestra\n\n\n\nabril 2027" });
+    await page.click('[data-step="message"] [type="submit"]');
+    assert.equal(await page.run(() => document.querySelector('[data-step="message"]').hidden), false);
+    await page.fill({ message: MESSAGE });
+    await page.click('[data-step="message"] [type="submit"]');
+    await page.isAt("person");
+    await page.fill({ ...PERSON, name: "Marina  Costa ", company: " Empresa Exemplo " });
+    await page.click('[data-step="person"] [type="submit"]');
+    await page.isAt("inbox");
+    assert.equal(await page.run(() => document.querySelectorAll("[data-answer]")[2].textContent), "Marina Costa, Empresa Exemplo");
+  });
+
   test("com texto grande no celular, o título de cada etapa fica à vista", async () => {
     const { confirm, run } = await visit("/", SMALL_PHONE);
     await run((prefs) => localStorage.setItem("ns:prefs", prefs), LARGE_TEXT);
     const page = await confirm();
-    const isTitleInView = () => page.run(async () => {
+    const titlePlace = () => page.run(async () => {
       await new Promise((resolve) => setTimeout(resolve, 900));
+      const { tagName } = document.activeElement;
       const { top, bottom } = document.activeElement.getBoundingClientRect();
-      return document.activeElement.matches("h3") && top >= document.querySelector("header").getBoundingClientRect().bottom && bottom <= innerHeight;
+      const { bottom: ceiling } = document.querySelector("header").getBoundingClientRect();
+      const isInView = tagName === "H3" && top >= ceiling && bottom <= innerHeight;
+      return isInView ? "à vista" : `${tagName} de ${top} a ${bottom}, entre ${ceiling} e ${innerHeight}`;
     });
     await page.isAt("choice");
-    assert.ok(await isTitleInView(), "escolha");
+    assert.equal(await titlePlace(), "à vista", "escolha");
     await page.click('[data-channel="times"]');
     await page.isAt("times");
-    assert.ok(await isTitleInView(), "horários");
+    assert.equal(await titlePlace(), "à vista", "horários");
   });
 
   test("quem quer corrigir o e-mail pode voltar durante a verificação", async () => {
