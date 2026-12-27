@@ -6,7 +6,7 @@ import en from "../content/en.mjs";
 import { ENGINE } from "../content/engine.mjs";
 import { projects } from "../content/projects/index.mjs";
 import pt from "../content/pt.mjs";
-import { DOCUMENTS, EVERY_PAGE, PAGES, attributeValues, externalLinks, projectFile, read, visibleText } from "./helpers.mjs";
+import { DOCUMENTS, EVERY_PAGE, HOME, PAGES, attributeValues, externalLinks, projectFile, read, visibleText } from "./helpers.mjs";
 
 const PUBLISHED_LINKS = JSON.parse(read("tests/fixtures/enderecos-publicados.json"));
 const PROTECTED_NAMES = new Set(JSON.parse(read("tests/fixtures/nomes-protegidos.json")));
@@ -150,4 +150,9 @@ test("cada circuito do motor mantém os números publicados", () => {
     ...[...cells.matchAll(/<td>([^<]+)<\/td>/g)].map((cell) => cell[1].replace(/\D/g, "")),
   ]);
   assert.deepEqual(rows, expected);
+});
+
+test("toda lista de tecnologias termina com o sinal de mais, sem deixar o sinal sozinho na linha", () => {
+  for (const { content } of [pt, en]) for (const { name, summary } of content.stack.items) assert.match(summary, / \+$/, name);
+  for (const language of ["pt", "en"]) assert.equal(read(HOME[language]).match(/\u00a0\+<\/dd>/g).length, pt.content.stack.items.length);
 });

@@ -53,11 +53,11 @@ export default {
     {
       title: "Tecnologias",
       items: [
-        { name: "Linguagens", summary: "Java 17, 21 e 25+, Python, Node.js e TypeScript" },
-        { name: "Arquitetura", summary: "DDD, hexagonal e eventos" },
-        { name: "Nuvem e dados", summary: "AWS, Azure, Kafka, Redis, MongoDB e SQL Server" },
-        { name: "Operação", summary: "SRE, Dynatrace, Grafana, Prometheus, TDD e BDD" },
-        { name: "IA", summary: "times agênticos, MCP e pesquisa própria" },
+        { name: "Linguagens", summary: "Java 17, 21 e 25+, Python, Node.js, TypeScript +" },
+        { name: "Arquitetura", summary: "DDD, hexagonal, eventos +" },
+        { name: "Nuvem e dados", summary: "AWS, Azure, Kafka, Redis, MongoDB, SQL Server +" },
+        { name: "Operação", summary: "SRE, Dynatrace, Grafana, Prometheus, TDD, BDD +" },
+        { name: "IA", summary: "times agênticos, MCP, pesquisa própria +" },
       ],
     },
     {

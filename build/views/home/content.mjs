@@ -6,7 +6,9 @@ const talk = ({ group, name, summary, url }, t) => html`<li>
   <p>${summary}</p>
 </li>`;
 
-const technology = ({ name, summary }) => html`<div><dt>${name}</dt> <dd>${summary}</dd></div>`;
+const withPlus = (summary) => summary.replace(/ \+$/, "\u00a0+");
+
+const technology = ({ name, summary }) => html`<div><dt>${name}</dt> <dd>${withPlus(summary)}</dd></div>`;
 
 export const content = ({ t, other }) =>
   section({
