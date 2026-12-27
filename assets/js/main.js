@@ -19,6 +19,13 @@ async function prepareConversation() {
   startConversation(card);
 }
 
+async function lightSky() {
+  const canvas = document.querySelector("canvas[data-sky]");
+  if (!canvas) return;
+  const { startSky } = await import("./sky.js");
+  startSky(canvas);
+}
+
 const actions = {
   "open-palette": openPalette,
   "switch-language": switchLanguage,
@@ -54,4 +61,5 @@ prepareTalk();
 prepareConversation();
 drawBeam();
 paintBursts();
+lightSky();
 paintTerrain();

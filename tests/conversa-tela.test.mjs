@@ -1,19 +1,16 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
 import { createServer } from "node:http";
-import { extname } from "node:path";
 import { text } from "node:stream/consumers";
 import { after, before, describe, test } from "node:test";
 import { setTimeout as wait } from "node:timers/promises";
 import { createService } from "../cloudflare/conversation/worker.js";
 import { chromePath, startChrome } from "../tools/chrome.mjs";
-import { ROOT } from "./helpers.mjs";
+import { readSite, sendContent } from "./site-server.mjs";
 
 const PATIENCE_MS = 30000;
 const PHONE = { width: 390, height: 844 };
 const SMALL_PHONE = { width: 360, height: 640 };
 const LARGE_TEXT = JSON.stringify({ scale: "125" });
-const TYPES = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2" };
 const CAPTCHA_ADDRESS = /https:\/\/challenges[^"]+/;
 const CAPTCHA = `window.turnstile = {
   render(place, answer) {
@@ -52,10 +49,9 @@ const settingsFor = (origin) => {
 
 function readAsset(path, origin) {
   if (path === "/captcha-falso.js") return CAPTCHA;
-  const file = `${ROOT}${path.endsWith("/") ? `${path}index.html` : path}`;
-  if (!existsSync(file)) return null;
-  if (path === "/assets/js/captcha.js") return readFileSync(file, "utf8").replace(CAPTCHA_ADDRESS, "/captcha-falso.js");
-  return file.endsWith(".html") ? readFileSync(file, "utf8").replace(/data-endpoint="[^"]+"/, `data-endpoint="${origin}/api"`) : readFileSync(file);
+  const content = readSite(path);
+  if (path === "/assets/js/captcha.js") return content.toString().replace(CAPTCHA_ADDRESS, "/captcha-falso.js");
+  return path.endsWith("/") ? content?.toString().replace(/data-endpoint="[^"]+"/, `data-endpoint="${origin}/api"`) : content;
 }
 
 function siteServer({ world, service }) {
@@ -71,8 +67,7 @@ function siteServer({ world, service }) {
       response.writeHead(answer.status, Object.fromEntries(answer.headers)).end(await answer.text());
       return;
     }
-    const content = readAsset(pathname, origin);
-    response.writeHead(content === null ? 404 : 200, { "Content-Type": TYPES[extname(pathname) || ".html"] ?? "application/octet-stream" }).end(content);
+    sendContent(response, pathname, readAsset(pathname, origin));
   });
 }
 

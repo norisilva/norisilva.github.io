@@ -23,6 +23,15 @@ test("todo filamento tem pontos e tom entre frio e quente", () => {
   }
 });
 
+test("cada filamento vem da ponta para o núcleo, sem voltar atrás", () => {
+  for (const { points } of draw(11)) {
+    points.forEach(({ x, y, radius }, index) => {
+      assert.ok(Math.abs(Math.hypot(x, y) - radius) < 0.001);
+      assert.ok(index === 0 || radius < points[index - 1].radius);
+    });
+  }
+});
+
 test("quem alcança o núcleo termina no raio dele; os outros param antes", () => {
   for (const { reaches, points } of draw(11)) {
     const { x, y } = points.at(-1);

@@ -22,6 +22,7 @@ function pointAt(progress, filament, coreRadius) {
   const bend = swing * (1 - progress) * progress * 2 + Math.sin(progress * frequency + phase) * amplitude * (1 - progress);
   const fade = reaches ? 1 : 1 - (progress / end) ** 3;
   return {
+    radius,
     x: Math.cos(angle + bend) * radius,
     y: Math.sin(angle + bend) * radius,
     warmth: progress ** 2.6,

@@ -1,24 +1,13 @@
 import { createFilaments } from "./filaments.js";
 import { seededRandom } from "./random.js";
+import { birthFront } from "./sky-timeline.js";
 import { mix, onScene, paint } from "./stage.js";
 
 const SEED = 11;
 const STEPS = 48;
 const TIP_RADIUS = 1.1;
 
-function strokeFilament(context, { reaches, tone, points }, { cold, cool, warm }, strength) {
-  const base = mix(cold, cool, tone);
-  for (let index = 1; index < points.length; index += 1) {
-    const [previous, point] = [points[index - 1], points[index]];
-    context.strokeStyle = paint(mix(base, warm, point.warmth), point.strength * strength);
-    context.lineWidth = reaches ? 0.7 + (index / points.length) * 0.7 : 0.7;
-    context.beginPath();
-    context.moveTo(previous.x, previous.y);
-    context.lineTo(point.x, point.y);
-    context.stroke();
-  }
-  if (!reaches) dotTip(context, points.at(-1), paint(cool, 0.5 * strength));
-}
+let frame = 0;
 
 function dotTip(context, { x, y }, color) {
   context.fillStyle = color;
@@ -27,13 +16,43 @@ function dotTip(context, { x, y }, color) {
   context.fill();
 }
 
-onScene((context, scene) => {
-  const { scale, origin, fans, count, palette, colors } = scene;
+function createShoot({ reaches, tone, points }, { cold, cool, warm }, strength) {
+  const base = mix(cold, cool, tone);
+  let next = points.length - 1;
+
+  return function growTo(context, radius) {
+    if (!reaches && next === points.length - 1 && points[next].radius <= radius) dotTip(context, points[next], paint(cool, 0.5 * strength));
+    for (; next > 0 && points[next].radius <= radius; next -= 1) {
+      const [previous, point] = [points[next - 1], points[next]];
+      context.strokeStyle = paint(mix(base, warm, point.warmth), point.strength * strength);
+      context.lineWidth = reaches ? 0.7 + (next / points.length) * 0.7 : 0.7;
+      context.beginPath();
+      context.moveTo(previous.x, previous.y);
+      context.lineTo(point.x, point.y);
+      context.stroke();
+    }
+  };
+}
+
+function plantNetwork({ fans, count, palette, colors, ...options }) {
   const random = seededRandom(SEED);
+  return fans.flatMap(([from, to]) => createFilaments({ ...options, from, to, count: Math.round(count / fans.length), steps: STEPS }, random)).map((filament) => ({ reach: filament.points[0].radius, growTo: createShoot(filament, colors, palette.strength) }));
+}
+
+onScene((context, scene) => {
+  const { scale, origin, palette, isBirth } = scene;
+  const network = plantNetwork(scene);
+  const farthest = Math.max(...network.map(({ reach }) => reach));
+  const start = performance.now();
+
+  function grow(now) {
+    const front = isBirth ? birthFront((now - start) / 1000) : 1;
+    for (const { growTo } of network) growTo(context, front * farthest);
+    if (front < 1) frame = requestAnimationFrame(grow);
+  }
+
+  cancelAnimationFrame(frame);
   context.setTransform(scale, 0, 0, scale, origin.x * scale, origin.y * scale);
   context.globalCompositeOperation = palette.blend;
-  for (const [from, to] of fans) {
-    const filaments = createFilaments({ ...scene, from, to, count: Math.round(count / fans.length), steps: STEPS }, random);
-    for (const filament of filaments) strokeFilament(context, filament, colors, palette.strength);
-  }
+  grow(start);
 });

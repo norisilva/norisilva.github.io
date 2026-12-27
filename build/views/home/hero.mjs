@@ -4,6 +4,7 @@ import { core, cta, facts, quiet, way } from "../components.mjs";
 
 export const hero = ({ t, other }) => html`<section class="hero" id="${t.hero.id}" data-alt="${other.hero.id}" aria-labelledby="${t.hero.id}-titulo">
   <canvas class="burst" data-burst="hero" aria-hidden="true"></canvas>
+  <canvas class="burst" data-sky="${JSON.stringify(t.hero.sky)}" aria-hidden="true"></canvas>
   ${core()}
   ${way("rail")}
   <div class="wrap">

@@ -2,7 +2,7 @@ import { onPreferencesChange } from "./preferences.js";
 
 export const WIDE_SCREEN = 1120;
 
-const MAX_SCALE = 1.5;
+export const MAX_SCALE = 1.5;
 const RESIZE_DELAY_MS = 120;
 
 const isSupported = () => "OffscreenCanvas" in window && "transferControlToOffscreen" in HTMLCanvasElement.prototype;
@@ -13,17 +13,21 @@ function readPalette(canvas) {
   return { cold: read("--filament-cold"), cool: read("--filament-cool"), warm: read("--filament-warm"), blend: read("--filament-blend"), strength: Number(read("--filament-strength")) };
 }
 
-function readScene(canvas, describe) {
+function readScene(canvas, describe, isFirst) {
   const area = canvas.getBoundingClientRect();
-  return { ...describe(canvas, area), width: area.width, height: area.height, scale: Math.min(devicePixelRatio, MAX_SCALE), palette: readPalette(canvas) };
+  return { ...describe(canvas, area, isFirst), width: area.width, height: area.height, scale: Math.min(devicePixelRatio, MAX_SCALE), palette: readPalette(canvas) };
 }
 
 function startPainting(canvas, workerUrl, describe) {
   const worker = new Worker(workerUrl, { type: "module" });
   const surface = canvas.transferControlToOffscreen();
   let timer = 0;
+  let isFirst = true;
 
-  const paint = () => worker.postMessage({ scene: readScene(canvas, describe) });
+  const paint = () => {
+    worker.postMessage({ scene: readScene(canvas, describe, isFirst) });
+    isFirst = false;
+  };
   const paintLater = () => {
     clearTimeout(timer);
     timer = setTimeout(paint, RESIZE_DELAY_MS);

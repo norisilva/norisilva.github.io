@@ -63,6 +63,17 @@ export default {
       { value: "35+", label: "corporate projects in the last 5+ years" },
       { value: "24+", label: "R&D projects in the last 5+ years" },
     ],
+    sky: {
+      lemaitre: { name: "Lemaître", credit: "1931" },
+      taurus: { name: "Taurus", credit: "Einstein, Sobral 1919" },
+      kepler: { name: "Kepler", credit: "1609" },
+      orion: { name: "Orion", credit: "Planck, 1900" },
+      galileo: { name: "Galileo", credit: "1610" },
+      andromeda: { name: "Andromeda", credit: "Hubble, 1923" },
+      triangulum: { name: "Triangulum", credit: "Sandage, 1960" },
+      virgo: { name: "Virgo", credit: "14429 Coyne" },
+      crux: { lines: ["“If I have seen further, it is by", "standing on the shoulders of giants.”"], credit: "Isaac Newton" },
+    },
   },
   career: {
     id: "career",

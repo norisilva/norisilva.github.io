@@ -1,6 +1,6 @@
 const probe = new OffscreenCanvas(1, 1).getContext("2d", { willReadFrequently: true });
 
-function toChannels(color) {
+export function toChannels(color) {
   probe.clearRect(0, 0, 1, 1);
   probe.fillStyle = color;
   probe.fillRect(0, 0, 1, 1);

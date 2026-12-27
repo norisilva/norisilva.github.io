@@ -2,7 +2,7 @@
 
 Portfólio de Nori Silva em [norisilva.github.io](https://norisilva.github.io), em português e inglês.
 
-As páginas são HTML estático, geradas por um script pequeno em Node, sem biblioteca. O conteúdo funciona sem JavaScript, que só acrescenta o feixe de luz, os fundos pintados (raios e relevo), a busca (Ctrl K), o menu de ergonomia e os controles do vídeo. Sem ele, o vídeo usa os controles do navegador.
+As páginas são HTML estático, geradas por um script pequeno em Node, sem biblioteca. O conteúdo funciona sem JavaScript, que só acrescenta o feixe de luz, os fundos pintados (raios e relevo), o céu animado do topo, a busca (Ctrl K), o menu de ergonomia e os controles do vídeo. Sem ele, o vídeo usa os controles do navegador.
 
 ## Onde mexer
 
@@ -37,6 +37,12 @@ Os testes falham se as páginas geradas estiverem diferentes do conteúdo.
 3. Rode `npm run build` e `npm test`.
 
 A seção "Times agênticos" do início foi desenhada para dois projetos (`area: "agents"`). Os demais usam `area: "products"`.
+
+## O céu do topo
+
+Constelações reais e homenagens a cientistas acendem na rede de raios do início. As cenas e a duração de cada uma ficam em `assets/js/sky-timeline.js`, os nomes em `hero.sky`, nos dois arquivos de texto, e as estrelas em `assets/js/sky-catalog.js`. O código é carregado depois da página, para quando o topo sai da tela e não roda com movimento reduzido.
+
+As posições das estrelas e as linhas das constelações vêm do [d3-celestial](https://github.com/ofrohn/d3-celestial), de Olaf Frohn, com a licença em `licenses/d3-celestial.txt`.
 
 ## Trocar o ícone
 

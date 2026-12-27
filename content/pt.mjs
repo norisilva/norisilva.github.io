@@ -65,6 +65,17 @@ export default {
       { value: "35+", label: "projetos corporativos nos últimos 5+ anos" },
       { value: "24+", label: "projetos de P&D nos últimos 5+ anos" },
     ],
+    sky: {
+      lemaitre: { name: "Lemaître", credit: "1931" },
+      taurus: { name: "Touro", credit: "Einstein, Sobral 1919" },
+      kepler: { name: "Kepler", credit: "1609" },
+      orion: { name: "Órion", credit: "Planck, 1900" },
+      galileo: { name: "Galileu", credit: "1610" },
+      andromeda: { name: "Andrômeda", credit: "Hubble, 1923" },
+      triangulum: { name: "Triângulo", credit: "Sandage, 1960" },
+      virgo: { name: "Virgem", credit: "14429 Coyne" },
+      crux: { lines: ["“Se vi mais longe, foi por estar", "sobre ombros de gigantes.”"], credit: "Isaac Newton" },
+    },
   },
   career: {
     id: "trajetoria",

@@ -64,11 +64,18 @@ test("CSS e módulos usam um só carimbo de versão", () => {
   assert.equal(new Set(stamps).size, 1);
 });
 
-test("o JavaScript inicial fica abaixo de 10 KB comprimido e o total abaixo de 25 KB", () => {
-  const initial = [...staticGraph("main.js")].map((name) => `assets/js/${name}`);
+test("comprimido, o JavaScript inicial fica abaixo de 10 KB, o céu do topo abaixo de 14 KB e o resto todo abaixo de 25 KB", () => {
+  const graphOf = (entry) => [...staticGraph(entry)].map((name) => `assets/js/${name}`);
+  const initial = graphOf("main.js");
   assert.ok(weight(initial) < 10 * KB, `${weight(initial)} bytes`);
-  const all = assets.filter((file) => file.endsWith(".js"));
-  assert.ok(weight(all) < 25 * KB, `${weight(all)} bytes`);
+  const sky = graphOf("sky.js").filter((file) => !initial.includes(file));
+  assert.ok(weight(sky) < 14 * KB, `${weight(sky)} bytes`);
+  const others = assets.filter((file) => file.endsWith(".js") && !sky.includes(file));
+  assert.ok(weight(others) < 25 * KB, `${weight(others)} bytes`);
+});
+
+test("o céu do topo só é carregado depois da página", () => {
+  assert.ok(![...staticGraph("main.js")].includes("sky.js"));
 });
 
 for (const { name, file, html } of EVERY_PAGE) {

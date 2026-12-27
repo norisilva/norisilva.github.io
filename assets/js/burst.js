@@ -1,4 +1,5 @@
 import { WIDE_SCREEN, paintWhenNear } from "./painter.js";
+import { isMotionReduced } from "./preferences.js";
 
 const BURSTS = Object.freeze({
   hero: { fans: [[228, 398]], count: 1500, reaching: 0.2, spread: 900, coreRadius: 34, waviness: 1 },
@@ -16,12 +17,13 @@ const BURSTS = Object.freeze({
   },
 });
 
-function describeBurst(canvas, area) {
+function describeBurst(canvas, area, isFirst) {
   const heart = canvas.parentElement.querySelector("[data-core]").getBoundingClientRect();
   const settings = BURSTS[canvas.dataset.burst];
   const isNarrow = area.width < WIDE_SCREEN;
   return {
     ...settings,
+    isBirth: isFirst && canvas.dataset.burst === "hero" && !isMotionReduced(),
     count: isNarrow ? Math.round(settings.count / 3) : settings.count,
     spread: isNarrow ? settings.spread * 0.6 : settings.spread,
     coreRadius: Math.min(settings.coreRadius, heart.width / 2),

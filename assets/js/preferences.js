@@ -5,6 +5,7 @@ const panel = document.querySelector("[data-prefs]");
 const themeColor = document.querySelector('meta[name="theme-color"]');
 const moreContrast = matchMedia("(prefers-contrast: more)");
 const lightSystem = matchMedia("(prefers-color-scheme: light)");
+const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const listeners = new Set();
 
 const resolveNow = () => resolve(chosen, { prefersMoreContrast: moreContrast.matches });
@@ -70,12 +71,13 @@ export function cyclePreference(name) {
   return describe(name);
 }
 
+export const isMotionReduced = () => current.motion === "reduced" || lessMotion.matches;
 export const onPreferencesChange = (listener) => listeners.add(listener);
 
 export function startPreferences() {
   panel?.addEventListener("change", ({ target }) => choose(target.name, target.value));
   addEventListener("storage", ({ key }) => key === STORAGE_KEY && reload());
   addEventListener("pageshow", ({ persisted }) => persisted && reload());
-  for (const query of [moreContrast, lightSystem]) query.addEventListener("change", show);
+  for (const query of [moreContrast, lightSystem, lessMotion]) query.addEventListener("change", show);
   reload();
 }
