@@ -290,7 +290,7 @@ export default {
       { name: "ScriptBrasil", role: "Columnist and moderator", from: 2004, to: 2009 },
       { name: "DMOZ, the Open Directory Project", role: "Volunteer editor", from: 2008, to: 2010 },
       { name: "Vocational classes", role: "PHP, Java, Web Design", from: 2011, to: 2013 },
-      { name: "Free mentoring", role: "Volunteer mentor", from: 2022, to: 2026, closed: "tip-mentoring" },
+      { name: "Free mentoring", role: "Volunteer mentor", from: 2022, to: 2026 },
     ],
   },
   accessibility: {

@@ -776,17 +776,12 @@
   display: block;
 }
 
-.comet p > .comet-head,
 .ledger-head {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem 0.65rem;
   font-size: var(--text-body);
-}
-
-.comet-head strong {
-  display: inline;
 }
 
 .comet p > span {
@@ -1673,11 +1668,6 @@
     text-align: end;
   }
 
-  .comet--current .comet-head {
-    justify-content: flex-end;
-  }
-
-  .comet--current .closed-tip,
   .quartet > :last-child .closed-tip {
     left: auto;
     right: 0;

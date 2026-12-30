@@ -195,7 +195,7 @@ test("projetos com repositorio privado mostram selo de codigo fechado com toolti
     const html = home[language];
     for (const repo of closedRepos) assert.ok(!html.includes(`${EXTERNAL.github}/${repo}`), `${repo} em ${language}`);
     const tips = [...html.matchAll(/role="tooltip">([^<]+)<\/span>/g)].map((match) => match[1]);
-    assert.equal(tips.length, 7, language);
+    assert.equal(tips.length, 6, language);
     for (const tip of tips) assert.equal(tip, copy.ui.closedSourceReason, language);
   }
 });
