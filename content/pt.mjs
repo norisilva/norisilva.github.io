@@ -26,6 +26,8 @@ export default {
     visitSite: "Visitar o site",
     seeProject: "Ver o projeto",
     seeOnGithub: "Ver no GitHub",
+    closedSource: "Codigo fechado",
+    closedSourceReason: "Este projeto segue privado por enquanto, depois de alguns casos de uso sem citar a autoria. Talvez volte a ficar aberto no futuro.",
     soon: "Em breve",
     to: "a",
     manifesto: { before: "Signatário do", name: "Manifesto for Software Craftsmanship" },
@@ -290,7 +292,7 @@ export default {
       { name: "ScriptBrasil", role: "Colunista e moderador", from: 2004, to: 2009 },
       { name: "DMOZ, o Open Directory Project", role: "Editor voluntário", from: 2008, to: 2010 },
       { name: "Aulas profissionalizantes", role: "PHP, Java, Web Design", from: 2011, to: 2013 },
-      { name: "Mentoria gratuita", role: "Mentor voluntário", from: 2022, to: 2026, url: EXTERNAL.mentoring },
+      { name: "Mentoria gratuita", role: "Mentor voluntário", from: 2022, to: 2026, closed: "tip-mentoring" },
     ],
   },
   accessibility: {
@@ -310,12 +312,12 @@ export default {
     title: "Pesquisa e produtos",
     lede: "Uma frente própria de pesquisa. O que funciona em cenário real vira alavanca para os times que lidero. Aqui estão os projetos mais recentes.",
     openSource: {
-      title: "Também em código aberto",
+      title: "Outros projetos e estudos",
       items: [
-        { name: "Tychoscope", summary: "Varredura de arquitetura e segurança em Python.", url: EXTERNAL.tychoscope },
+        { name: "Tychoscope", summary: "Varredura de arquitetura e segurança em Python.", closed: "tip-tychoscope" },
         { name: "Open Agnostic Data Platform", summary: "Plataforma de dados independente de nuvem.", url: EXTERNAL.dataPlatform },
-        { name: "Arquitetura evolutiva na prática", summary: "Fitness functions com ArchUnit no build.", url: EXTERNAL.evolutionaryDemo },
-        { name: "CarePulse Hub", summary: "Relatórios de status com motor próprio de IA.", url: EXTERNAL.carePulse },
+        { name: "Arquitetura evolutiva na prática", summary: "Fitness functions com ArchUnit no build.", closed: "tip-evolutionary-demo" },
+        { name: "CarePulse Hub", summary: "Relatórios de status com motor próprio de IA.", closed: "tip-carepulse" },
       ],
       all: "Ver todos os repositórios",
     },
@@ -327,8 +329,8 @@ export default {
     talks: {
       title: "Palestras e conteúdo",
       items: [
-        { group: "talk", name: "Arquitetura como Código", summary: "Fitness functions e guardrails para engenheiros seniores.", url: EXTERNAL.evolutionaryDemo },
-        { group: "talk", name: "Java Streams e Clean Code", summary: "Código Java conciso e legível.", url: EXTERNAL.javaStreamsTalk },
+        { group: "talk", name: "Arquitetura como Código", summary: "Fitness functions e guardrails para engenheiros seniores.", closed: "tip-talk-architecture" },
+        { group: "talk", name: "Java Streams e Clean Code", summary: "Código Java conciso e legível.", closed: "tip-talk-java-streams" },
         { group: "content", name: "Estratégico por design: o diagnóstico", summary: "Parte 1 da série no blog de tecnologia do Bradesco.", url: EXTERNAL.strategyDiagnosis },
         { group: "content", name: "Estratégico por design: a virada", summary: "Parte 2 da série no blog de tecnologia do Bradesco.", url: EXTERNAL.strategyTurn },
         { group: "content", name: "Da simplicidade à resiliência", summary: "Artigo no LinkedIn sobre agendamento de tarefas em microsserviços Java.", url: EXTERNAL.resilience },

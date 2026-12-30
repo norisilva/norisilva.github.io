@@ -24,6 +24,8 @@ export default {
     visitSite: "Visit the site",
     seeProject: "See the project",
     seeOnGithub: "View on GitHub",
+    closedSource: "Closed source",
+    closedSourceReason: "Kept private for now after a few cases of reuse without attribution. It may open up again in the future.",
     soon: "Coming soon",
     to: "to",
     manifesto: { before: "Signatory of the", name: "Manifesto for Software Craftsmanship" },
@@ -288,7 +290,7 @@ export default {
       { name: "ScriptBrasil", role: "Columnist and moderator", from: 2004, to: 2009 },
       { name: "DMOZ, the Open Directory Project", role: "Volunteer editor", from: 2008, to: 2010 },
       { name: "Vocational classes", role: "PHP, Java, Web Design", from: 2011, to: 2013 },
-      { name: "Free mentoring", role: "Volunteer mentor", from: 2022, to: 2026, url: EXTERNAL.mentoring },
+      { name: "Free mentoring", role: "Volunteer mentor", from: 2022, to: 2026, closed: "tip-mentoring" },
     ],
   },
   accessibility: {
@@ -308,12 +310,12 @@ export default {
     title: "Research and products",
     lede: "A research track of my own. What works in real scenarios becomes leverage for the teams I lead. These are the most recent projects.",
     openSource: {
-      title: "Also open source",
+      title: "Other projects and studies",
       items: [
-        { name: "Tychoscope", summary: "Architecture and security scans for Python.", url: EXTERNAL.tychoscope },
+        { name: "Tychoscope", summary: "Architecture and security scans for Python.", closed: "tip-tychoscope" },
         { name: "Open Agnostic Data Platform", summary: "Data platform independent of any cloud.", url: EXTERNAL.dataPlatform },
-        { name: "Evolutionary architecture in practice", summary: "Fitness functions with ArchUnit in the build.", url: EXTERNAL.evolutionaryDemo },
-        { name: "CarePulse Hub", summary: "Status reports with a purpose-built AI engine.", url: EXTERNAL.carePulse },
+        { name: "Evolutionary architecture in practice", summary: "Fitness functions with ArchUnit in the build.", closed: "tip-evolutionary-demo" },
+        { name: "CarePulse Hub", summary: "Status reports with a purpose-built AI engine.", closed: "tip-carepulse" },
       ],
       all: "See all repositories",
     },
@@ -325,8 +327,8 @@ export default {
     talks: {
       title: "Talks and content",
       items: [
-        { group: "talk", name: "Architecture as Code", summary: "Fitness functions and guardrails for senior engineers.", url: EXTERNAL.evolutionaryDemo },
-        { group: "talk", name: "Java Streams and Clean Code", summary: "Concise and readable Java code.", url: EXTERNAL.javaStreamsTalk },
+        { group: "talk", name: "Architecture as Code", summary: "Fitness functions and guardrails for senior engineers.", closed: "tip-talk-architecture" },
+        { group: "talk", name: "Java Streams and Clean Code", summary: "Concise and readable Java code.", closed: "tip-talk-java-streams" },
         { group: "content", name: "Strategic by design: the diagnosis", summary: "Part 1 of the series on the Bradesco technology blog, in Portuguese.", url: EXTERNAL.strategyDiagnosis },
         { group: "content", name: "Strategic by design: the turnaround", summary: "Part 2 of the series on the Bradesco technology blog, in Portuguese.", url: EXTERNAL.strategyTurn },
         { group: "content", name: "From simplicity to resilience", summary: "LinkedIn article on task scheduling in Java microservices, in Portuguese.", url: EXTERNAL.resilience },

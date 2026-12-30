@@ -679,8 +679,82 @@
   letter-spacing: -0.03em;
 }
 
-.kyberloop .more {
-  margin-top: 0.4rem;
+.kyberloop .closed-source {
+  margin-top: 0.9rem;
+}
+
+.kyberloop .closed-tip {
+  left: 50%;
+  transform: translate(-50%, 0.35rem);
+}
+
+.kyberloop .closed-source:is(:hover, :focus-within, .is-open) .closed-tip {
+  transform: translate(-50%, 0);
+}
+
+.closed-source {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.closed-source:is(:hover, :focus-within, .is-open) {
+  z-index: 20;
+}
+
+.card:has(.closed-source:is(:hover, :focus-within, .is-open)) {
+  z-index: 5;
+}
+
+.closed-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 99px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink-2);
+  font-size: var(--text-label);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.closed-badge:is(:hover, :focus-visible) {
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+  color: var(--ink);
+}
+
+.closed-badge .glyph {
+  width: 0.85rem;
+  height: 0.85rem;
+  color: var(--accent-text);
+}
+
+.closed-tip {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 0.65rem);
+  z-index: 25;
+  width: max-content;
+  max-width: min(21rem, calc(100vw - 3rem));
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-small);
+  font-size: var(--text-label);
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: start;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(0.35rem);
+  transition: opacity var(--dur-1) var(--ease), transform var(--dur-1) var(--ease);
+}
+
+.closed-source:is(:hover, :focus-within, .is-open) .closed-tip {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 .community {
@@ -702,14 +776,21 @@
   display: block;
 }
 
-.comet p > span {
-  font-size: var(--text-small);
+.comet p > .comet-head,
+.ledger-head {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  font-size: var(--text-body);
 }
 
-.comet a {
-  text-decoration: underline;
-  text-decoration-color: var(--accent-line);
-  text-underline-offset: 0.25em;
+.comet-head strong {
+  display: inline;
+}
+
+.comet p > span {
+  font-size: var(--text-small);
 }
 
 .comet-trail {
@@ -826,6 +907,11 @@
 
 .card--link .more {
   margin-top: auto;
+}
+
+.card--link .closed-source {
+  margin-top: auto;
+  align-self: flex-start;
 }
 
 .card--link .more::after {
@@ -1585,6 +1671,16 @@
   .comet--current p {
     padding-inline: 0 calc(100% - var(--start) + 1.4rem);
     text-align: end;
+  }
+
+  .comet--current .comet-head {
+    justify-content: flex-end;
+  }
+
+  .comet--current .closed-tip,
+  .quartet > :last-child .closed-tip {
+    left: auto;
+    right: 0;
   }
 
   .comet .node {

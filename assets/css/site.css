@@ -704,7 +704,8 @@ kbd {
 
 .panel,
 .palette,
-.toast {
+.toast,
+.closed-tip {
   border: 1px solid var(--line);
   background: var(--surface-1);
   box-shadow: 0 1.5rem 4rem var(--shadow);
@@ -1140,6 +1141,8 @@ kbd {
   .button,
   .lang,
   .tool,
+  .closed-badge,
+  .closed-tip,
   .segmented label:has(:checked) {
     outline: 1px solid CanvasText;
   }
@@ -1171,6 +1174,7 @@ kbd {
   .site-header,
   .needs-js,
   .toast,
+  .closed-tip,
   .burst,
   .beam,
   .core,

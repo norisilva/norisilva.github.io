@@ -22,11 +22,5 @@ export const EXTERNAL = Object.freeze({
   hackerrank: "https://www.hackerrank.com/profile/engnorisilva",
   email: "mailto:norivan.oliveira@gmail.com",
   manifesto: "https://manifesto.softwarecraftsmanship.org/",
-  kyberloop: `${GITHUB}/kyberloop`,
-  tychoscope: `${GITHUB}/tychoscope`,
   dataPlatform: `${SITE}/open-agnostic-data-platform/`,
-  evolutionaryDemo: `${GITHUB}/demo-arquitetura-evolutiva`,
-  carePulse: `${GITHUB}/community-care-pulse-hub`,
-  javaStreamsTalk: `${GITHUB}/community-talk-java-streams-clean-code`,
-  mentoring: `${GITHUB}/community-mainframe-to-spring-migration`,
 });

@@ -1,7 +1,6 @@
-import { EXTERNAL } from "../../../content/links.mjs";
 import { forkDrawing } from "../../drawings/scenery.mjs";
 import { html } from "../../html.mjs";
-import { cover, more, moreOut, node, projectAction, section, sectionHead, way } from "../components.mjs";
+import { closedSource, cover, more, node, projectAction, section, sectionHead, way } from "../components.mjs";
 
 const SIDES = ["left", "right"];
 const SCREEN_SIZES = "(min-width: 70rem) 520px, calc(100vw - 4rem)";
@@ -34,7 +33,7 @@ export function agents({ t, other, projects }) {
 <article class="card kyberloop">
   <h3>${kyberloop.title}</h3>
   <p>${kyberloop.summary}</p>
-  ${moreOut(EXTERNAL.kyberloop, t.ui.seeOnGithub)}
+  ${closedSource("tip-kyberloop", t)}
   ${way("card-bottom")}
 </article>`,
   });

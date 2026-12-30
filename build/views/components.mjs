@@ -4,6 +4,7 @@ const COVER = { small: 640, large: 1280, ratio: 0.625 };
 
 export const arrowOut = raw('<svg class="glyph" viewBox="0 0 15 15" aria-hidden="true"><path d="M3 12 12 3M5 3h7v7"/></svg>');
 export const chevron = raw('<svg class="glyph chevron" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 4l5 5 5-5"/></svg>');
+const lockGlyph = raw('<svg class="glyph" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>');
 
 export const way = (place, shape = "curve", spot = "") => html`<i class="way way--${place}"${spot && html` style="${spot}"`} data-way="${shape}" aria-hidden="true"></i>`;
 export const node = (size = "", shape = "curve") => html`<i class="${classes("node", size && `node--${size}`)}" ${shape && html`data-way="${shape}"`} aria-hidden="true"></i>`;
@@ -16,6 +17,10 @@ export const outline = (href, label) => html`<a class="button" href="${href}">${
 export const quiet = (href, label) => html`<a class="quiet" href="${href}">${label}</a>`;
 export const more = (href, label) => html`<a class="more" href="${href}">${label} <span aria-hidden="true">→</span></a>`;
 export const moreOut = (href, label) => html`<a class="more" href="${href}">${label} ${arrowOut}</a>`;
+export const closedSource = (id, t) => html`<span class="closed-source" data-closed-tip>
+  <button class="closed-badge" type="button" aria-describedby="${id}">${lockGlyph} ${t.ui.closedSource}</button>
+  <span class="closed-tip" id="${id}" role="tooltip">${t.ui.closedSourceReason}</span>
+</span>`;
 
 export const logo = (name, size) => html`<span class="${classes("logo", size && `logo--${size}`)}"><img src="/assets/img/logos/${name}.svg" alt="" width="36" height="36" loading="lazy" decoding="async"></span>`;
 

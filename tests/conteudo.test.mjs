@@ -188,3 +188,14 @@ test("os artigos vêm em ordem: a série no blog do Bradesco, os do LinkedIn e o
     assert.deepEqual(urls.slice(start, start + expected.length), expected);
   }
 });
+
+test("projetos com repositorio privado mostram selo de codigo fechado com tooltip explicativo nos dois idiomas", () => {
+  const closedRepos = ["kyberloop", "tychoscope", "demo-arquitetura-evolutiva", "community-care-pulse-hub", "community-talk-java-streams-clean-code", "community-mainframe-to-spring-migration"];
+  for (const [language, copy] of [["pt", pt], ["en", en]]) {
+    const html = home[language];
+    for (const repo of closedRepos) assert.ok(!html.includes(`${EXTERNAL.github}/${repo}`), `${repo} em ${language}`);
+    const tips = [...html.matchAll(/role="tooltip">([^<]+)<\/span>/g)].map((match) => match[1]);
+    assert.equal(tips.length, 7, language);
+    for (const tip of tips) assert.equal(tip, copy.ui.closedSourceReason, language);
+  }
+});

@@ -1,6 +1,6 @@
 import { EXTERNAL } from "../../../content/links.mjs";
 import { html } from "../../html.mjs";
-import { arrowOut, cover, more, moreOut, node, projectAction, section, sectionHead } from "../components.mjs";
+import { arrowOut, closedSource, cover, more, moreOut, node, projectAction, section, sectionHead } from "../components.mjs";
 
 const SCREEN_SIZES = "(min-width: 70rem) 600px, calc(100vw - 4rem)";
 
@@ -22,6 +22,13 @@ const row = (project, index, t) => {
 };
 
 const openSourceCard = (item, t) => {
+  if (item.closed) {
+    return html`<li class="card card--link">
+  <h4>${item.name}</h4>
+  <p>${item.summary}</p>
+  ${closedSource(item.closed, t)}
+</li>`;
+  }
   const label = item.url.startsWith(EXTERNAL.github) ? t.ui.seeOnGithub : t.ui.visitSite;
   return html`<li class="card card--link">
   <h4>${item.name}</h4>
