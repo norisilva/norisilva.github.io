@@ -27,7 +27,7 @@ export default {
     seeProject: "Ver o projeto",
     seeOnGithub: "Ver no GitHub",
     closedSource: "Codigo fechado",
-    closedSourceReason: "Este projeto segue privado por enquanto, depois de alguns casos de uso sem citar a autoria. Talvez volte a ficar aberto no futuro.",
+    closedSourceReason: "Este projeto segue privado por enquanto, depois de alguns casos de uso sem citar a autoria. Talvez volte a ficar aberto no futuro. Se for colega de trabalho ou tiver interesse real no projeto, basta mandar uma mensagem no privado que libero o acesso.",
     soon: "Em breve",
     to: "a",
     manifesto: { before: "Signatário do", name: "Manifesto for Software Craftsmanship" },
