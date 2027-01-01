@@ -2,7 +2,7 @@ import { CYCLES, NORWRIGHT_SINCE } from "../../../content/evolution.mjs";
 import { cyclesDrawing } from "../../drawings/cycles.mjs";
 import { norwrightDrawing } from "../../drawings/norwright.mjs";
 import { html } from "../../html.mjs";
-import { curatedBadge, cover, more, node, projectAction, section, sectionHead, way } from "../components.mjs";
+import { curatedBadge, cover, more, node, projectAccess, projectAction, section, sectionHead, way } from "../components.mjs";
 import { longDate, shortDate } from "../dates.mjs";
 
 const PHASES = ["engine", "factory"];
@@ -23,6 +23,7 @@ const phase = (project, t, name) => html`<article class="phase phase--${name}">
     ${projectAction(project, t)}
     ${more(`${t.projectsRoot}${project.slug}/`, t.ui.seeProject)}
   </div>
+  ${projectAccess(project, t)}
 </article>`;
 
 const norwright = (content, t) => html`<article class="card norwright">
@@ -31,7 +32,7 @@ const norwright = (content, t) => html`<article class="card norwright">
   <p>${content.summary}</p>
   <p class="adoption">${content.reach}</p>
   ${norwrightDrawing(content)}
-  ${curatedBadge(t)}
+  <div class="actions">${curatedBadge(t)}</div>
 </article>`;
 
 const cycle = ({ date, commit }, { title, summary }, index, t) => html`<li style="--index: ${index}">

@@ -1,12 +1,15 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { test } from "node:test";
-import { tokensOf } from "../assets/js/reader-paint.js";
+import { languageName, quotedLines, tokensOf } from "../assets/js/reader-paint.js";
 import { CONVERSATION } from "../content/partnership.mjs";
-import { EVOLUTIONARY_ARCHITECTURE, REPOSITORIES } from "../content/repositories.mjs";
+import { REPOSITORIES } from "../content/repositories.mjs";
 import { ACCESS_PAGE, DOCUMENTS, READER_PAGE, attributeValues, read, visibleText } from "./helpers.mjs";
 
-const STEPS = ["repository", "affinity", "unfit", "reason", "person", "inbox", "review", "sent"];
+const ITEMS = Object.keys(REPOSITORIES);
+const each = (name) => ITEMS.map((item) => `${name}/${item}`);
+const OPEN_STEPS = ["choice", ...each("repository")];
+const STEPS = [...OPEN_STEPS, ...each("affinity"), "unfit", "reason", "person", "inbox", "review", "sent"];
 const REASONS = ["short", "personal", "invalid", "unfit", "expired", "failed", "off", "interaction"];
 
 const stepOf = (html, name) => html.split(/(?=<(?:div|form) class="step")/).find((step) => step.includes(`data-step="${name}"`));
@@ -14,26 +17,32 @@ const metaOf = (html, name) => html.match(new RegExp(`<meta name="${name}" conte
 
 for (const language of ["pt", "en"]) {
   const html = ACCESS_PAGE[language];
-  const repository = REPOSITORIES[EVOLUTIONARY_ARCHITECTURE][language];
 
-  test(`o pedido começa pelo repositório e o resto fica escondido em ${language}`, () => {
+  test(`sem JavaScript, a escolha e os repositórios aparecem, e o resto fica escondido em ${language}`, () => {
     assert.deepEqual(attributeValues(html, "data-step"), STEPS);
-    for (const name of STEPS) assert.equal(/^<[^>]*\shidden/.test(stepOf(html, name)), name !== "repository", name);
+    for (const name of STEPS) assert.equal(/^<[^>]*\shidden/.test(stepOf(html, name)), !OPEN_STEPS.includes(name), name);
     for (const name of STEPS) assert.match(stepOf(html, name), /<h2 [^>]*tabindex="-1"/, name);
-  });
-
-  test(`sem JavaScript, o pedido mostra repositório e tecnologias e diz do que precisa em ${language}`, () => {
-    const text = visibleText(stepOf(html, "repository"));
-    for (const expected of [repository.name, repository.finds, ...repository.technologies]) assert.ok(text.includes(expected), expected);
     assert.match(html, /<p class="without-script">[^<]*JavaScript/);
   });
 
-  test(`as opções da página são as que o serviço conhece em ${language}`, () => {
-    const affinity = stepOf(html, "affinity");
-    const offered = [...affinity.matchAll(/<input type="radio" name="([^"]+)" value="([^"]+)" required>/g)].map(([, name, value]) => `${name}=${value}`);
-    assert.deepEqual(offered, REPOSITORIES[EVOLUTIONARY_ARCHITECTURE].pt.questions.flatMap(({ id, options }) => Object.keys(options).map((option) => `${id}=${option}`)));
-    assert.equal(attributeValues(html, "data-item")[0], EVOLUTIONARY_ARCHITECTURE);
+  test(`a página diz que o acesso é rápido, para estudo, e que vale também para quem usa agentes em ${language}`, () => {
+    const lede = visibleText(html.match(/<p class="lede">[\s\S]*?<\/p>/)[0]);
+    for (const expected of { pt: ["rápido", "estudar", "agentes de IA"], en: ["quick", "study", "AI agents"] }[language]) assert.ok(lede.toLowerCase().includes(expected.toLowerCase()), expected);
   });
+
+  for (const item of ITEMS) {
+    const repository = REPOSITORIES[item][language];
+
+    test(`${item} tem escolha, tecnologias, perguntas e base em ${language}`, () => {
+      assert.ok(attributeValues(stepOf(html, "choice"), "href").includes(`#${item}`));
+      const presentation = stepOf(html, `repository/${item}`);
+      assert.ok(attributeValues(presentation, "id").includes(item));
+      for (const expected of [repository.name, repository.finds, ...repository.technologies]) assert.ok(visibleText(presentation).includes(visibleText(expected)), expected);
+      const offered = [...stepOf(html, `affinity/${item}`).matchAll(/<input type="radio" name="([^"]+)" value="([^"]+)" required>/g)].map(([, name, value]) => `${name}=${value}`);
+      assert.deepEqual(offered, REPOSITORIES[item].pt.questions.flatMap(({ id, options }) => Object.keys(options).map((option) => `${id}=${option}`)));
+      assert.ok(html.includes(`<span data-base="${item}" hidden>${repository.base}</span>`));
+    });
+  }
 
   test(`toda recusa do pedido tem um texto em ${language}`, () => {
     for (const reason of REASONS) assert.ok(attributeValues(html, `data-${reason}`)[0]?.length > 10, reason);
@@ -73,6 +82,16 @@ test("o conteúdo público traz só a pergunta e as opções, sem dizer qual res
 
 const painted = (line, language) => tokensOf(line, language).filter(([kind]) => kind).map(([kind, text]) => `${kind}:${text}`);
 
+test("cada repositório tem três perguntas, iguais nos dois idiomas, e a última é sobre o uso", () => {
+  const shapeOf = ({ questions }) => questions.map(({ id, options }) => [id, Object.keys(options)]);
+  for (const [item, { pt, en }] of Object.entries(REPOSITORIES)) {
+    assert.deepEqual(shapeOf(pt), shapeOf(en), item);
+    assert.deepEqual([pt.questions.length, pt.questions[2].id], [3, "use"], item);
+    for (const question of pt.questions) assert.equal(Object.keys(question.options).length, 3, `${item} ${question.id}`);
+    assert.ok(pt.questions.every(({ id }) => !["name", "company", "email", "reason", "agreed"].includes(id)), item);
+  }
+});
+
 test("o realce marca só comentário, aspas, anotação e palavra reservada, sem perder texto", () => {
   assert.deepEqual(painted('static final ArchRule regra = a("..dominio..") // nota "x"', "java"), ["keyword:static", "keyword:final", 'quote:"..dominio.."', 'comment:// nota "x"']);
   assert.deepEqual(painted("    @ArchTest", "java"), ["mark:@ArchTest"]);
@@ -81,5 +100,21 @@ test("o realce marca só comentário, aspas, anotação e palavra reservada, sem
   assert.deepEqual(painted('cd "$(dirname "$0")/.." # volta', "sh").at(-1), "comment:# volta");
   assert.deepEqual(painted('"${1:?a}" "${2:-b#c}"', "sh"), ['quote:"${1:?a}"', 'quote:"${2:-b#c}"']);
   assert.deepEqual(painted("# ADR-001: a classe `final`", "md"), []);
+  assert.deepEqual(painted("def passo(valor: str) -> None:  # nota", "py"), ["keyword:def", "keyword:None", "comment:# nota"]);
+  assert.deepEqual(painted("@dataclass(frozen=True)", "py"), ["mark:@dataclass", "keyword:True"]);
+  assert.deepEqual(painted("export interface Evento { nome: string }", "ts"), ["keyword:export", "keyword:interface", "keyword:string"]);
+  assert.deepEqual(painted('  Quando o pedido "a" chega', "feature"), ["keyword:Quando", 'quote:"a"']);
+  assert.deepEqual(painted("  @contrato", "feature"), ["mark:@contrato"]);
   for (const line of ['a "aspas abertas', "const url = `${BASE}/x`;", "<b>&</b>", ""]) assert.equal(tokensOf(line, "js").map(([, text]) => text).join(""), line);
+});
+
+test("o texto entre aspas triplas do Python é comentário do começo ao fim", () => {
+  const lines = ['"""Regras do pacote.', "for each item in the list", '"""', "import os", 'def passo():', '    """Uma linha."""', "    return None"];
+  assert.deepEqual(quotedLines(lines, "py"), [true, true, true, false, false, true, false]);
+  assert.deepEqual(quotedLines(['String texto = """', "class"], "java"), [false, false]);
+});
+
+test("toda extensão que o leitor recebe tem nome", () => {
+  const names = ["a.java", "a.js", "a.sh", "a.md", "a.py", "a.ts", "a.feature"].map(languageName);
+  assert.deepEqual(names, ["Java", "JavaScript", "Shell", "Markdown", "Python", "TypeScript", "Gherkin"]);
 });

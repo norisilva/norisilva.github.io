@@ -1,11 +1,13 @@
-import { OPEN_PATHS } from "../../content/access.mjs";
+import { EXTERNAL } from "../../content/links.mjs";
 import { CONVERSATION } from "../../content/partnership.mjs";
 import { html } from "../html.mjs";
 import { chips } from "./components.mjs";
 import { sectionLink } from "./menu.mjs";
 import { back, dataTexts, formStep, notice, personFields, step, submit, trail } from "./steps.mjs";
 
+const CHOICE_ID = "repositorios";
 const PERSON_ID = "pedido";
+const TECHNOLOGIES_SHOWN = 3;
 
 const heading = (title) => html`<h2 tabindex="-1">${title}</h2>`;
 
@@ -14,19 +16,32 @@ const part = (title, body) => html`<div>
   ${body}
 </div>`;
 
-const repositoryStep = ({ texts: { repository: labels, deal }, repository }) => step({
-  name: "repository",
-  heading: heading(repository.name),
+const pick = (href, { title, summary }) => html`<a class="pick" href="${href}"><strong>${title}</strong> <small>${summary}</small></a>`;
+
+const choiceStep = ({ texts: { choice }, repositories }) => step({
+  name: "choice",
+  id: CHOICE_ID,
+  heading: heading(choice.title),
   isOpen: true,
-  body: html`<p>${repository.summary}</p>
+  body: html`<div class="picks picks--three">
+    ${repositories.map(({ item, name, technologies }) => pick(`#${item}`, { title: name, summary: technologies.slice(0, TECHNOLOGIES_SHOWN).join(", ") }))}
+  </div>
+  ${notice()}`,
+});
+
+const repositoryStep = ({ repository: labels, deal }, { item, name, summary, technologies, helps, finds }) => step({
+  name: `repository/${item}`,
+  id: item,
+  heading: heading(name),
+  isOpen: true,
+  body: html`<p>${summary}</p>
   <div class="about">
-    ${part(labels.technologies, chips(repository.technologies))}
-    ${part(labels.helps, html`<p>${repository.helps}</p>`)}
-    ${part(labels.finds, html`<p>${repository.finds}</p>`)}
+    ${part(labels.technologies, chips(technologies))}
+    ${part(labels.helps, html`<p>${helps}</p>`)}
+    ${part(labels.finds, html`<p>${finds}</p>`)}
     ${part(labels.deal, html`<p>${deal}</p>`)}
   </div>
-  ${notice()}
-  <div class="step-actions needs-js"><button class="button button--primary" type="button" data-go="affinity">${labels.begin}</button></div>`,
+  <div class="step-actions needs-js"><button class="button button--primary" type="button" data-go="affinity">${labels.begin}</button> <a class="quiet" href="#${CHOICE_ID}">${labels.others}</a></div>`,
 });
 
 const question = ({ id, title, options }, index) => html`<fieldset class="question">
@@ -36,24 +51,22 @@ const question = ({ id, title, options }, index) => html`<fieldset class="questi
   </div>
 </fieldset>`;
 
-const affinityStep = ({ texts: { affinity, ui }, repository }) => formStep({
-  name: "affinity",
+const affinityStep = ({ affinity, ui }, { item, questions }) => formStep({
+  name: `affinity/${item}`,
   heading: heading(affinity.title),
-  body: html`${repository.questions.map(question)}
+  body: html`${questions.map(question)}
   ${notice()}
   <div class="step-actions">${submit(ui.next)} ${back(ui, "repository")}</div>`,
 });
 
-const suggestion = (href, { title, summary }) => html`<a class="pick" href="${href}"><strong>${title}</strong> <small>${summary}</small></a>`;
-
-const unfitStep = ({ t, texts: { unfit, ui }, repository }) => step({
+const unfitStep = ({ t, texts: { unfit, ui }, repositories }) => step({
   name: "unfit",
   heading: heading(unfit.title),
-  body: html`<p>${repository.base} ${unfit.text}</p>
+  body: html`<p>${repositories.map(({ item, base }) => html`<span data-base="${item}" hidden>${base}</span>`)} ${unfit.text}</p>
   <div class="picks">
-    ${suggestion(OPEN_PATHS.articles, unfit.options.articles)}
-    ${suggestion(sectionLink(t, "partnership"), unfit.options.mentoring)}
-    ${suggestion(OPEN_PATHS.repositories, unfit.options.repositories)}
+    ${pick(EXTERNAL.medium, unfit.options.articles)}
+    ${pick(sectionLink(t, "partnership"), unfit.options.mentoring)}
+    ${pick(`#${CHOICE_ID}`, unfit.options.repositories)}
   </div>
   <div class="step-actions">${back(ui, "affinity")}</div>`,
 });
@@ -88,6 +101,7 @@ const reviewStep = ({ texts: { review } }) => formStep({
   name: "review",
   heading: heading(review.title),
   body: html`<dl class="summary">
+    ${summaryRow("repository", review.repository)}
     ${summaryRow("reason", review.reason)}
     ${summaryRow("person", review.person)}
     ${summaryRow("email", review.email)}
@@ -98,17 +112,19 @@ const reviewStep = ({ texts: { review } }) => formStep({
 
 const sentStep = ({ texts: { sent } }) => step({ name: "sent", heading: heading(sent.title), body: html`<p>${sent.text}</p>` });
 
-const STEPS = [repositoryStep, affinityStep, unfitStep, reasonStep, personStep, inboxStep, reviewStep, sentStep];
+const SHARED_STEPS = [unfitStep, reasonStep, personStep, inboxStep, reviewStep, sentStep];
 
-export const accessPage = ({ t, texts, item, repository }) => html`<section class="section access" aria-labelledby="acesso-titulo">
+export const accessPage = ({ t, texts, repositories }) => html`<section class="section access" aria-labelledby="acesso-titulo">
   <div class="wrap">
     <h1 id="acesso-titulo">${texts.heading}</h1>
     <p class="lede">${texts.lede}</p>
     <p class="without-script">${texts.withoutScript}</p>
-    <div class="card request" data-request data-item="${item}" data-site-key="${CONVERSATION.siteKey}" data-endpoint="${CONVERSATION.endpoint}" data-answered="${texts.affinity.answered}" ${dataTexts(texts.reasons)}>
+    <div class="card request" data-request data-site-key="${CONVERSATION.siteKey}" data-endpoint="${CONVERSATION.endpoint}" data-answered="${texts.affinity.answered}" ${dataTexts(texts.reasons)}>
       ${trail(texts)}
       <div class="steps">
-        ${STEPS.map((view) => view({ t, texts, repository }))}
+        ${choiceStep({ texts, repositories })}
+        ${[repositoryStep, affinityStep].map((view) => repositories.map((repository) => view(texts, repository)))}
+        ${SHARED_STEPS.map((view) => view({ t, texts, repositories }))}
       </div>
     </div>
   </div>

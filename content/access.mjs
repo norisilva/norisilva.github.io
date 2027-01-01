@@ -1,5 +1,3 @@
-import { EXTERNAL } from "./links.mjs";
-
 const EMAIL = "e-\u2060mail";
 const FAILED = { pt: "O serviço não respondeu. Tente de novo em alguns minutos.", en: "The service did not respond. Try again in a few minutes." };
 
@@ -8,13 +6,14 @@ export default {
     request: {
       path: "/acesso/",
       heading: "Acesso com curadoria",
-      meta: { title: "Acesso com curadoria ao código · Nori Silva", description: "Peça acesso ao código de Arquitetura evolutiva na prática: conheça as tecnologias, responda três perguntas e leia a seleção do autor aqui no site." },
-      lede: "Cada pessoa entra sabendo o que vai encontrar e o que fazer com isso.",
+      meta: { title: "Acesso com curadoria ao código · Nori Silva", description: "Peça acesso ao código de um dos repositórios do autor: conheça as tecnologias, responda três perguntas e leia a seleção do autor aqui no site." },
+      lede: "Um acesso rápido, para estudar ou matar a curiosidade. Compartilho com gosto, também com quem trabalha com agentes de IA. Só peço que você saiba o que está lendo e de onde veio.",
       withoutScript: "O pedido de acesso precisa de JavaScript.",
       stepsLabel: "Etapas do pedido",
       steps: ["Repositório", "Afinidade", "Motivo", "Você"],
       ui: { next: "Continuar", back: "Voltar" },
-      repository: { technologies: "Tecnologias", finds: "O que você encontra", helps: "Para aproveitar, ajuda conhecer", deal: "O combinado", begin: "Ver se combina comigo" },
+      choice: { title: "Qual repositório você quer conhecer por dentro?" },
+      repository: { technologies: "Tecnologias", finds: "O que você encontra", helps: "Para aproveitar, ajuda conhecer", deal: "O combinado", begin: "Ver se combina comigo", others: "Outro repositório" },
       deal: "Citar a autoria e não redistribuir o código.",
       affinity: { title: "Três perguntas sobre o seu dia a dia", answered: "3 respostas" },
       unfit: {
@@ -23,7 +22,7 @@ export default {
         options: {
           articles: { title: "Artigos no Medium", summary: "Domain Driven Design e arquitetura evolutiva" },
           mentoring: { title: "Mentoria gratuita", summary: "Engenharia e liderança técnica" },
-          repositories: { title: "Outro repositório", summary: "Ver os que estão abertos no GitHub" },
+          repositories: { title: "Outro repositório", summary: "Voltar à lista e escolher" },
         },
       },
       reason: { title: "Por que este repositório, e por que agora?", label: "Conte o problema que você quer resolver", agreement: "Vou citar a autoria e não vou redistribuir o código." },
@@ -36,7 +35,7 @@ export default {
         submit: `Confirmar o ${EMAIL}`,
       },
       inbox: { title: `Confira seu ${EMAIL}`, before: "Um link foi enviado para", after: "Abra para revisar e enviar o pedido.", back: "Corrigir o endereço" },
-      review: { title: "E-mail confirmado. Posso receber o pedido?", reason: "Motivo", person: "Você", email: "E-mail", submit: "Enviar o pedido" },
+      review: { title: "E-mail confirmado. Posso receber o pedido?", repository: "Repositório", reason: "Motivo", person: "Você", email: "E-mail", submit: "Enviar o pedido" },
       sent: { title: "Pedido enviado", text: `Eu leio cada pedido. A resposta chega no seu ${EMAIL}.` },
       reasons: {
         personal: `Use o ${EMAIL} da empresa ou da universidade.`,
@@ -72,13 +71,14 @@ export default {
     request: {
       path: "/en/access/",
       heading: "Curated access",
-      meta: { title: "Curated access to the code · Nori Silva", description: "Request access to the code of Evolutionary architecture in practice: see the technologies, answer three questions and read the author's selection here." },
-      lede: "Each person comes in knowing what they will find and what to do with it.",
+      meta: { title: "Curated access to the code · Nori Silva", description: "Request access to the code of one of the author's repositories: see the technologies, answer three questions and read the author's selection here." },
+      lede: "Quick access, to study or satisfy your curiosity. I share gladly, also with those who work with AI agents. I only ask that you know what you are reading and where it came from.",
       withoutScript: "The access request needs JavaScript.",
       stepsLabel: "Steps of the request",
       steps: ["Repository", "Affinity", "Reason", "You"],
       ui: { next: "Continue", back: "Back" },
-      repository: { technologies: "Technologies", finds: "What you will find", helps: "To make the most of it, it helps to know", deal: "The agreement", begin: "See if it suits me" },
+      choice: { title: "Which repository would you like to see from the inside?" },
+      repository: { technologies: "Technologies", finds: "What you will find", helps: "To make the most of it, it helps to know", deal: "The agreement", begin: "See if it suits me", others: "Another repository" },
       deal: "Credit the author and do not redistribute the code.",
       affinity: { title: "Three questions about your daily work", answered: "3 answers" },
       unfit: {
@@ -87,7 +87,7 @@ export default {
         options: {
           articles: { title: "Articles on Medium", summary: "Domain Driven Design and evolutionary architecture" },
           mentoring: { title: "Free mentoring", summary: "Engineering and technical leadership" },
-          repositories: { title: "Another repository", summary: "See the ones open on GitHub" },
+          repositories: { title: "Another repository", summary: "Go back to the list and choose" },
         },
       },
       reason: { title: "Why this repository, and why now?", label: "Tell me about the problem you want to solve", agreement: "I will credit the author and will not redistribute the code." },
@@ -100,7 +100,7 @@ export default {
         submit: "Confirm the email",
       },
       inbox: { title: "Check your email", before: "A link was sent to", after: "Open it to review and send the request.", back: "Correct the address" },
-      review: { title: "Email confirmed. Shall I receive the request?", reason: "Reason", person: "You", email: "Email", submit: "Send the request" },
+      review: { title: "Email confirmed. Shall I receive the request?", repository: "Repository", reason: "Reason", person: "You", email: "Email", submit: "Send the request" },
       sent: { title: "Request sent", text: "I read every request. The answer arrives at your email." },
       reasons: {
         personal: "Use your company or university email.",
@@ -133,5 +133,3 @@ export default {
     },
   },
 };
-
-export const OPEN_PATHS = Object.freeze({ articles: EXTERNAL.medium, repositories: EXTERNAL.repositories });

@@ -3,7 +3,7 @@ import en from "../content/en.mjs";
 import { OWNER, SITE } from "../content/links.mjs";
 import { projects } from "../content/projects/index.mjs";
 import pt from "../content/pt.mjs";
-import { EVOLUTIONARY_ARCHITECTURE, REPOSITORIES } from "../content/repositories.mjs";
+import { REPOSITORIES } from "../content/repositories.mjs";
 import resume from "../content/resume.mjs";
 import { toText } from "./html.mjs";
 import { createStamp } from "./stamp.mjs";
@@ -16,7 +16,6 @@ import { readerPage } from "./views/reader.mjs";
 import { resumePage } from "./views/resume.mjs";
 
 const LANGUAGES = { pt, en };
-const REQUESTED = EVOLUTIONARY_ARCHITECTURE;
 
 const shareOf = (name, alt) => ({ image: `/assets/img/share/${name}.jpg`, alt });
 
@@ -60,6 +59,8 @@ function projectPageOf(project, language, context) {
   return { path: page.path, html: toText(document({ ...page, structuredData: projectData(page), main: projectPage(page) })) };
 }
 
+const repositoriesIn = (language) => Object.entries(REPOSITORIES).map(([item, texts]) => ({ item, ...texts[language] }));
+
 function requestPageOf(language, context) {
   const { request: texts } = access[language];
   const page = {
@@ -74,12 +75,12 @@ function requestPageOf(language, context) {
     share: shareOf(`home-${language}`, texts.heading),
     type: "website",
   };
-  return { path: page.path, html: toText(document({ ...page, main: accessPage({ ...page, texts, item: REQUESTED, repository: REPOSITORIES[REQUESTED][language] }) })) };
+  return { path: page.path, html: toText(document({ ...page, main: accessPage({ ...page, texts, repositories: repositoriesIn(language) }) })) };
 }
 
 function readerPageOf(language, { t, stamped }) {
   const { reader: texts } = access[language];
-  const names = Object.fromEntries(Object.entries(REPOSITORIES).map(([item, repository]) => [item, repository[language].name]));
+  const names = Object.fromEntries(repositoriesIn(language).map(({ item, name }) => [item, name]));
   return { path: texts.path, html: toText(readerPage({ t, texts, names, stamped })) };
 }
 

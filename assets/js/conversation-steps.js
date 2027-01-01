@@ -23,11 +23,15 @@ export function conversationSteps(card, stages) {
     card.scrollIntoView({ block: card.offsetHeight > room ? "start" : "nearest" });
   }
 
-  function show(name) {
+  function place(name) {
     current = name;
     for (const step of card.querySelectorAll("[data-step]")) step.hidden = step.dataset.step !== name;
-    markTrail(stages[name]);
+    markTrail(stages[name.split("/")[0]]);
     notify("");
+  }
+
+  function show(name) {
+    place(name);
     stepOf(name).querySelector("h2, h3").focus({ preventScroll: true });
     reveal();
   }
@@ -36,5 +40,5 @@ export function conversationSteps(card, stages) {
     card.querySelectorAll("[data-answer]")[stage].textContent = text;
   }
 
-  return { stepOf, show, reveal, notify, answer, current: () => current };
+  return { stepOf, place, show, reveal, notify, answer, current: () => current };
 }

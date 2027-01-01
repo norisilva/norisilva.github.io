@@ -3,27 +3,31 @@ import { Refusal, clearAddress, conversationService, receivedPass } from "./conv
 import { conversationSteps } from "./conversation-steps.js";
 import { readForm } from "./step-form.js";
 
-const STAGES = Object.freeze({ repository: 0, affinity: 1, unfit: 1, reason: 2, person: 3, inbox: 3, review: 3, sent: 4 });
+const STAGES = Object.freeze({ choice: 0, repository: 0, affinity: 1, unfit: 1, reason: 2, person: 3, inbox: 3, review: 3, sent: 4 });
 const PASS_NAME = "pedido";
+const ITEM_STEPS = ["repository", "affinity"];
 
 function startRequest(card) {
-  const { item, endpoint, siteKey, answered } = card.dataset;
+  const { endpoint, siteKey, answered } = card.dataset;
   const call = conversationService(endpoint);
   const steps = conversationSteps(card, STAGES);
-  const request = { language: document.documentElement.lang.slice(0, 2), item };
-  const repositoryName = steps.stepOf("repository").querySelector("h2").textContent;
+  const request = { language: document.documentElement.lang.slice(0, 2) };
   let pass = "";
   let verification = new AbortController();
+
+  const stepNamed = (name) => (ITEM_STEPS.includes(name) ? `${name}/${request.item}` : name);
+  const show = (name) => steps.show(stepNamed(name));
+  const repositoryName = () => steps.stepOf(stepNamed("repository")).querySelector("h2").textContent;
 
   const isBusy = () => card.dataset.busy === "true";
 
   const recoveries = {
     expired() {
       clearAddress();
-      steps.show("repository");
+      show("choice");
     },
-    cancelled: () => steps.show("reason"),
-    unfit: () => steps.show("affinity"),
+    cancelled: () => show("reason"),
+    unfit: () => show("affinity"),
   };
 
   function explain(error) {
@@ -39,19 +43,25 @@ function startRequest(card) {
     card.dataset.busy = false;
   }
 
-  const showAnswers = ({ reason, name, company }) => [repositoryName, answered, reason, `${name}, ${company}`].forEach((text, stage) => steps.answer(stage, text));
+  const showAnswers = (texts) => texts.forEach((text, stage) => steps.answer(stage, text));
+
+  function choose(item) {
+    if (item !== request.item) steps.stepOf("reason").reset();
+    request.item = item;
+    for (const base of card.querySelectorAll("[data-base]")) base.hidden = base.dataset.base !== item;
+  }
 
   const submissions = {
     async affinity(answers) {
-      const { fits } = await call("access/fit", { item, answers });
+      const { fits } = await call("access/fit", { item: request.item, answers });
       Object.assign(request, { answers });
       if (fits) steps.answer(1, answered);
-      steps.show(fits ? "reason" : "unfit");
+      show(fits ? "reason" : "unfit");
     },
     async reason({ reason }) {
       Object.assign(request, { reason, agreed: true });
       steps.answer(2, reason);
-      steps.show("person");
+      show("person");
     },
     async person(person) {
       Object.assign(request, person);
@@ -65,11 +75,11 @@ function startRequest(card) {
       });
       await call("access/confirmation", { ...request, token });
       card.querySelector("[data-email]").textContent = person.email;
-      steps.show("inbox");
+      show("inbox");
     },
     async review() {
       await call("access/request", { pass });
-      steps.show("sent");
+      show("sent");
     },
   };
 
@@ -77,41 +87,65 @@ function startRequest(card) {
     event.preventDefault();
     if (isBusy()) return;
     const values = readForm(event.target, card.dataset.short);
-    if (values) attempt(() => submissions[steps.current()](values));
+    if (values) attempt(() => submissions[steps.current().split("/")[0]](values));
   }
 
-  function press({ target }) {
-    const go = target.closest("button")?.dataset.go;
+  function pressLink(event, link) {
+    if (isBusy()) event.preventDefault();
+    else if (link.hash === location.hash) follow();
+  }
+
+  function press(event) {
+    const link = event.target.closest('a[href^="#"]');
+    if (link) {
+      pressLink(event, link);
+      return;
+    }
+    const go = event.target.closest("button")?.dataset.go;
     if (!go) return;
     if (isBusy()) {
       verification.abort(new Refusal("cancelled"));
       return;
     }
-    if (go === "affinity") steps.answer(0, repositoryName);
-    steps.show(go);
+    show(go);
   }
 
   async function restore() {
     const confirmed = await call("access/pass", { pass });
     clearAddress();
-    showAnswers(confirmed);
-    const { reason, name, company, email } = confirmed;
-    for (const [field, text] of Object.entries({ reason, person: `${name}, ${company}`, email })) card.querySelector(`[data-summary="${field}"]`).textContent = text;
-    steps.show("review");
+    const { item, reason, name, company, email } = confirmed;
+    choose(item);
+    const person = `${name}, ${company}`;
+    showAnswers([repositoryName(), answered, reason, person]);
+    for (const [field, text] of Object.entries({ repository: repositoryName(), reason, person, email })) card.querySelector(`[data-summary="${field}"]`).textContent = text;
+    show("review");
   }
 
-  function resume() {
+  function openRepository(item) {
+    choose(item);
+    showAnswers([repositoryName(), "", "", ""]);
+    show("repository");
+  }
+
+  function follow() {
     const received = receivedPass(PASS_NAME);
-    if (!received) return;
-    pass = received;
-    attempt(restore);
+    if (received) {
+      pass = received;
+      attempt(restore);
+      return;
+    }
+    if (isBusy()) return;
+    const place = location.hash.slice(1);
+    if (["", steps.stepOf("choice").id].includes(place)) show("choice");
+    else if (steps.stepOf(`repository/${place}`)) openRepository(place);
   }
 
   card.addEventListener("submit", submit);
   card.addEventListener("click", press);
-  addEventListener("hashchange", resume);
+  addEventListener("hashchange", follow);
   card.dataset.busy = false;
-  resume();
+  steps.place("choice");
+  if (location.hash) follow();
 }
 
 startRequest(document.querySelector("[data-request]"));

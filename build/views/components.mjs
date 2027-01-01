@@ -18,7 +18,8 @@ export const quiet = (href, label) => html`<a class="quiet" href="${href}">${lab
 export const more = (href, label) => html`<a class="more" href="${href}">${label} <span aria-hidden="true">→</span></a>`;
 export const moreOut = (href, label) => html`<a class="more" href="${href}">${label} ${arrowOut}</a>`;
 export const curatedBadge = (t) => html`<span class="curated">${lockGlyph} ${t.ui.curated}</span>`;
-export const curatedAccess = ({ name, isRequestable }, t) => html`${curatedBadge(t)} ${isRequestable && html`<a class="more" href="${t.accessPath}">${t.ui.askAccess} <span class="visually-hidden">${name}</span> <span aria-hidden="true">→</span></a>`}`;
+export const curatedAccess = ({ name, repository }, t) => html`${curatedBadge(t)} <a class="more" href="${t.accessPath}#${repository}">${t.ui.askAccess} <span class="visually-hidden">${name}</span> <span aria-hidden="true">→</span></a>`;
+export const projectAccess = (project, t) => project.repository && html`<div class="actions">${curatedAccess(project, t)}</div>`;
 
 export const logo = (name, size) => html`<span class="${classes("logo", size && `logo--${size}`)}"><img src="/assets/img/logos/${name}.svg" alt="" width="36" height="36" loading="lazy" decoding="async"></span>`;
 

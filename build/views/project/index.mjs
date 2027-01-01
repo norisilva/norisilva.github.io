@@ -1,5 +1,5 @@
 import { html } from "../../html.mjs";
-import { core, cover, cta, facts, node, projectAction, quiet, way } from "../components.mjs";
+import { core, cover, cta, facts, node, projectAccess, projectAction, quiet, way } from "../components.mjs";
 import { engineScenes } from "./engine/index.mjs";
 import { history } from "./history.mjs";
 import { inside } from "./inside.mjs";
@@ -22,6 +22,7 @@ const opening = ({ t, project }) => html`<section class="hero project-hero" aria
         ${project.history.length > 0 && quiet(`#${t.project.history.id}`, t.project.seeHistory)}
         ${quiet(`#${t.project.inside.id}`, t.project.seeInside)}
       </div>
+      ${projectAccess(project, t)}
     </div>
     <figure class="screen project-screen">${cover({ slug: project.slug, alt: project.cover, eager: true, sizes: HERO_SIZES })}</figure>
     ${project.facts.length > 0 && facts(project.facts)}

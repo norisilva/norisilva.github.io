@@ -377,10 +377,10 @@ export default {
     openSource: {
       title: "Outros projetos e estudos",
       items: [
-        { name: "Tychoscope", summary: "Varredura de arquitetura e segurança em Python.", isCurated: true },
-        { name: "Open Agnostic Data Platform", summary: "Plataforma de dados independente de nuvem.", url: EXTERNAL.dataPlatform },
-        { name: "Arquitetura evolutiva na prática", summary: "Fitness functions com ArchUnit no build.", isCurated: true, isRequestable: true },
-        { name: "CarePulse Hub", summary: "Relatórios de status com motor próprio de IA.", isCurated: true },
+        { name: "Tychoscope", summary: "Varredura de arquitetura e segurança em Python.", repository: "tychoscope" },
+        { name: "Open Agnostic Data Platform", summary: "Plataforma de dados independente de nuvem.", url: EXTERNAL.dataPlatform, repository: "data-platform" },
+        { name: "Arquitetura evolutiva na prática", summary: "Fitness functions com ArchUnit no build.", repository: "evolutionary-architecture" },
+        { name: "CarePulse Hub", summary: "Relatórios de status com motor próprio de IA.", repository: "carepulse-hub" },
       ],
       all: "Ver todos os repositórios",
     },
@@ -392,8 +392,8 @@ export default {
     talks: {
       title: "Palestras e conteúdo",
       items: [
-        { group: "talk", name: "Arquitetura como Código", summary: "Fitness functions e guardrails para engenheiros seniores.", isCurated: true, isRequestable: true },
-        { group: "talk", name: "Java Streams e Clean Code", summary: "Código Java conciso e legível.", isCurated: true },
+        { group: "talk", name: "Arquitetura como Código", summary: "Fitness functions e guardrails para engenheiros seniores.", repository: "evolutionary-architecture" },
+        { group: "talk", name: "Java Streams e Clean Code", summary: "Código Java conciso e legível.", repository: "java-streams" },
         { group: "content", name: "Estratégico por design: o diagnóstico", summary: "Parte 1 da série no blog de tecnologia do Bradesco.", url: EXTERNAL.strategyDiagnosis },
         { group: "content", name: "Estratégico por design: a virada", summary: "Parte 2 da série no blog de tecnologia do Bradesco.", url: EXTERNAL.strategyTurn },
         { group: "content", name: "Da simplicidade à resiliência", summary: "Artigo no LinkedIn sobre agendamento de tarefas em microsserviços Java.", url: EXTERNAL.resilience },

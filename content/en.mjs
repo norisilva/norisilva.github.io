@@ -375,10 +375,10 @@ export default {
     openSource: {
       title: "Other projects and studies",
       items: [
-        { name: "Tychoscope", summary: "Architecture and security scans for Python.", isCurated: true },
-        { name: "Open Agnostic Data Platform", summary: "Data platform independent of any cloud.", url: EXTERNAL.dataPlatform },
-        { name: "Evolutionary architecture in practice", summary: "Fitness functions with ArchUnit in the build.", isCurated: true, isRequestable: true },
-        { name: "CarePulse Hub", summary: "Status reports with a purpose-built AI engine.", isCurated: true },
+        { name: "Tychoscope", summary: "Architecture and security scans for Python.", repository: "tychoscope" },
+        { name: "Open Agnostic Data Platform", summary: "Data platform independent of any cloud.", url: EXTERNAL.dataPlatform, repository: "data-platform" },
+        { name: "Evolutionary architecture in practice", summary: "Fitness functions with ArchUnit in the build.", repository: "evolutionary-architecture" },
+        { name: "CarePulse Hub", summary: "Status reports with a purpose-built AI engine.", repository: "carepulse-hub" },
       ],
       all: "See all repositories",
     },
@@ -390,8 +390,8 @@ export default {
     talks: {
       title: "Talks and content",
       items: [
-        { group: "talk", name: "Architecture as Code", summary: "Fitness functions and guardrails for senior engineers.", isCurated: true, isRequestable: true },
-        { group: "talk", name: "Java Streams and Clean Code", summary: "Concise and readable Java code.", isCurated: true },
+        { group: "talk", name: "Architecture as Code", summary: "Fitness functions and guardrails for senior engineers.", repository: "evolutionary-architecture" },
+        { group: "talk", name: "Java Streams and Clean Code", summary: "Concise and readable Java code.", repository: "java-streams" },
         { group: "content", name: "Strategic by design: the diagnosis", summary: "Part 1 of the series on the Bradesco technology blog, in Portuguese.", url: EXTERNAL.strategyDiagnosis },
         { group: "content", name: "Strategic by design: the turnaround", summary: "Part 2 of the series on the Bradesco technology blog, in Portuguese.", url: EXTERNAL.strategyTurn },
         { group: "content", name: "From simplicity to resilience", summary: "LinkedIn article on task scheduling in Java microservices, in Portuguese.", url: EXTERNAL.resilience },

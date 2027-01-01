@@ -19,6 +19,10 @@
   display: none;
 }
 
+[data-scripted] .request:not([data-busy]) [data-step^="repository/"] {
+  display: none;
+}
+
 .about {
   display: grid;
   gap: 1.5rem 2rem;

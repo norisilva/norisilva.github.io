@@ -1,6 +1,6 @@
 import { EXTERNAL } from "../../../content/links.mjs";
 import { html } from "../../html.mjs";
-import { arrowOut, cover, curatedAccess, more, moreOut, node, projectAction, section, sectionHead } from "../components.mjs";
+import { arrowOut, cover, curatedAccess, more, moreOut, node, projectAccess, projectAction, section, sectionHead } from "../components.mjs";
 
 const SCREEN_SIZES = "(min-width: 70rem) 600px, calc(100vw - 4rem)";
 
@@ -17,25 +17,17 @@ const row = (project, index, t) => {
       ${projectAction(project, t)}
       ${more(`${t.projectsRoot}${project.slug}/`, t.ui.seeProject)}
     </div>
+    ${projectAccess(project, t)}
   </div>
 </article>`;
 };
 
-const openSourceCard = (item, t) => {
-  if (item.isCurated) {
-    return html`<li class="card card--link">
+const studyCard = (item, t) => html`<li class="card card--link">
   <h4>${item.name}</h4>
   <p>${item.summary}</p>
+  ${item.url && html`<a class="more more--site" href="${item.url}" aria-label="${t.ui.visitSite}: ${item.name}">${t.ui.visitSite} ${arrowOut}</a>`}
   ${curatedAccess(item, t)}
 </li>`;
-  }
-  const label = item.url.startsWith(EXTERNAL.github) ? t.ui.seeOnGithub : t.ui.visitSite;
-  return html`<li class="card card--link">
-  <h4>${item.name}</h4>
-  <p>${item.summary}</p>
-  <a class="more" href="${item.url}" aria-label="${label}: ${item.name}">${label} ${arrowOut}</a>
-</li>`;
-};
 
 export const projects = ({ t, other, projects: all }) =>
   section({
@@ -48,7 +40,7 @@ export const projects = ({ t, other, projects: all }) =>
 </div>
 <h3 class="subhead">${t.projects.openSource.title}</h3>
 <ul class="quartet">
-  ${t.projects.openSource.items.map((item) => openSourceCard(item, t))}
+  ${t.projects.openSource.items.map((item) => studyCard(item, t))}
 </ul>
 ${moreOut(EXTERNAL.repositories, t.projects.openSource.all)}`,
   });

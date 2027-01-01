@@ -1,5 +1,6 @@
 export default {
   slug: "squad-engine",
+  repository: "squad-engine",
   site: "https://norisilva.github.io/squad-engine/",
   area: "agents",
   since: "2026-08-12",

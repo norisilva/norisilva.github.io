@@ -1,5 +1,6 @@
 export default {
   slug: "vic-squad-builder",
+  repository: "vic-squad-builder",
   site: "https://norisilva.github.io/platform-vic-squad-builder/",
   area: "agents",
   since: "2026-08-16",

@@ -80,14 +80,18 @@ describe("o acesso na tela, com o Chrome", { skip: !chromePath && "Chrome não e
   }
 
   async function answer(page, { java, rule, use }) {
-    await page.click('[data-go="affinity"]');
-    for (const [name, value] of Object.entries({ java, rule, use })) await page.click(`[name="${name}"][value="${value}"]`);
-    await page.click('[data-step="affinity"] [type="submit"]');
+    await page.isAt(`repository/${ITEM}`);
+    await page.click(`[data-step="repository/${ITEM}"] [data-go="affinity"]`);
+    const form = `[data-step="affinity/${ITEM}"]`;
+    for (const [name, value] of Object.entries({ java, rule, use })) await page.click(`${form} [name="${name}"][value="${value}"]`);
+    await page.click(`${form} [type="submit"]`);
   }
 
   test("do repositório ao pedido enviado", async () => {
     const { world, openRequest } = await stage();
     const page = await openRequest();
+    await page.isAt("choice");
+    await page.click(`[data-step="choice"] [href="#${ITEM}"]`);
     await answer(page, { java: "starting", rule: "exception", use: "study" });
     await page.isAt("reason");
     await page.fill({ reason: REASON });
@@ -103,25 +107,81 @@ describe("o acesso na tela, com o Chrome", { skip: !chromePath && "Chrome não e
     await confirmed.isAt("review");
     assert.equal(world.letters.length, 1);
     assert.equal(await confirmed.run(() => location.hash), "");
-    assert.deepEqual(await confirmed.run(() => [...document.querySelectorAll("[data-summary]")].map((place) => place.textContent)), [REASON, "Ana Exemplo, Empresa Exemplo", PERSON.email]);
+    assert.deepEqual(await confirmed.run(() => [...document.querySelectorAll("[data-summary]")].map((place) => place.textContent)), ["Arquitetura evolutiva na prática", REASON, "Ana Exemplo, Empresa Exemplo", PERSON.email]);
     await confirmed.click('[data-step="review"] [type="submit"]');
     await confirmed.isAt("sent");
     assert.equal(world.letters.length, 2);
   });
 
   test("sem afinidade, a tela mostra outros caminhos", async () => {
-    const { openRequest } = await stage();
-    const page = await openRequest();
+    const { openRequest, origin } = await stage();
+    const page = await openRequest(`${origin}/acesso/#${ITEM}`);
     await answer(page, { java: "weekly", rule: "disable", use: "study" });
     await page.isAt("unfit");
     assert.equal(await page.run(() => document.activeElement.textContent), "Este repositório ainda não é o melhor começo");
-    assert.equal(await page.run(() => document.querySelectorAll('[data-step="unfit"] a').length), 3);
+    assert.deepEqual(await page.run(() => [...document.querySelectorAll("[data-base]")].filter((base) => !base.hidden).map((base) => base.dataset.base)), [ITEM]);
+    await page.click('[data-step="unfit"] .pick:last-child');
+    await page.isAt("choice");
+  });
+
+  test("o link de cada projeto abre o próprio repositório, e voltar leva à escolha", async () => {
+    const { openRequest, origin } = await stage();
+    const page = await openRequest(`${origin}/acesso/#kalmetra`);
+    await page.isAt("repository/kalmetra");
+    await page.click('[data-step="repository/kalmetra"] [href="#repositorios"]');
+    await page.isAt("choice");
+    await page.click('[href="#tychoscope"]');
+    await page.isAt("repository/tychoscope");
+    await page.run(() => history.back());
+    await page.isAt("choice");
+    const unknown = await openRequest(`${origin}/acesso/#outro`);
+    await unknown.isAt("choice");
+  });
+
+  test("pular para o conteúdo não perde o passo, e o motivo não passa de um repositório para outro", async () => {
+    const { openRequest, origin } = await stage();
+    const page = await openRequest(`${origin}/acesso/#${ITEM}`);
+    await answer(page, { java: "starting", rule: "exception", use: "study" });
+    await page.isAt("reason");
+    await page.fill({ reason: REASON });
+    await page.run(() => document.querySelector(".skip").click());
+    await page.until('location.hash === "#principal"');
+    await page.run(() => new Promise((resolve) => setTimeout(resolve, 50)));
+    await page.isAt("reason");
+    await page.run(() => location.assign("#kalmetra"));
+    await page.isAt("repository/kalmetra");
+    assert.equal(await page.run(() => document.querySelector('[name="reason"]').value), "");
+  });
+
+  test("clique na lista com uma chamada em andamento não troca o endereço", async () => {
+    const { openRequest, origin } = await stage();
+    const page = await openRequest(`${origin}/acesso/`);
+    const address = await page.run(() => {
+      document.querySelector("[data-request]").dataset.busy = true;
+      document.querySelector('[href="#kalmetra"]').click();
+      return location.hash;
+    });
+    assert.equal(address, "");
+  });
+
+  test("no cartão com dois links, cada um recebe o próprio clique", async () => {
+    const { origin } = await stage();
+    const page = await openStage(chrome, `${origin}/`, { patience: PATIENCE_MS, ready: ".card--link .more--site" });
+    const reached = await page.run(() => {
+      const site = document.querySelector(".card--link .more--site");
+      site.scrollIntoView({ block: "center", behavior: "instant" });
+      return [site, site.parentElement.querySelector(".curated + .more")].map((link) => {
+        const { left, top, width, height } = link.getBoundingClientRect();
+        return document.elementFromPoint(left + width / 2, top + height / 2).closest("a") === link;
+      });
+    });
+    assert.deepEqual(reached, [true, true]);
   });
 
   test("link vencido volta ao começo com aviso", async () => {
     const { openRequest, origin } = await stage();
     const page = await openRequest(`${origin}/acesso/#pedido=forjado`);
-    await page.until('document.querySelector(\'[data-step="repository"] [data-status]\').textContent');
+    await page.until('document.querySelector(\'[data-step="choice"] [data-status]\').textContent');
     assert.match(await page.notice(), /venceu/);
   });
 

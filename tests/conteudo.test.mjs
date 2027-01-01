@@ -7,6 +7,7 @@ import { ENGINE } from "../content/engine.mjs";
 import { EXTERNAL } from "../content/links.mjs";
 import { projects } from "../content/projects/index.mjs";
 import pt from "../content/pt.mjs";
+import { REPOSITORIES } from "../content/repositories.mjs";
 import { DOCUMENTS, EVERY_PAGE, HOME, PAGES, attributeValues, externalLinks, projectFile, read, visibleText } from "./helpers.mjs";
 
 const PUBLISHED_LINKS = JSON.parse(read("tests/fixtures/enderecos-publicados.json"));
@@ -189,14 +190,32 @@ test("os artigos vêm em ordem: a série no blog do Bradesco, os do LinkedIn e o
   }
 });
 
-test("os seis repositórios privados mostram o selo, e só os dois de arquitetura levam ao pedido", () => {
-  const requestable = { pt: ["Arquitetura evolutiva na prática", "Arquitetura como Código"], en: ["Evolutionary architecture in practice", "Architecture as Code"] };
+const accessLinks = (html, { accessPath }) =>
+  [...html.matchAll(/<a class="more" href="([^"]+)">([\s\S]*?)<\/a>/g)]
+    .filter(([, href]) => href.startsWith(accessPath))
+    .map(([, href, label]) => [href.slice(accessPath.length + 1), visibleText(label)]);
+
+test("todo repositório com acesso mostra o selo e leva ao próprio pedido, e o Norwright mostra só o selo", () => {
+  const talks = { pt: "Arquitetura como Código", en: "Architecture as Code" };
   for (const [language, copy] of [["pt", pt], ["en", en]]) {
-    const html = home[language];
-    assert.equal(html.match(/<span class="curated">/g).length, 6, language);
-    const links = [...html.matchAll(/<a class="more" href="([^"]+)">([\s\S]*?)<\/a>/g)].filter(([, href]) => href === copy.accessPath);
-    assert.deepEqual(links.map(([, , label]) => visibleText(label)), requestable[language].map((name) => `${copy.ui.askAccess} ${name} →`), language);
-    assert.doesNotMatch(html, /role="tooltip"/);
+    const links = accessLinks(home[language], copy);
+    assert.deepEqual([...new Set(links.map(([item]) => item))].sort(), Object.keys(REPOSITORIES).sort(), language);
+    assert.equal(home[language].match(/<span class="curated">/g).length, links.length + 1, language);
+    assert.ok(links.every(([, label]) => !label.includes("Norwright")), language);
+    const names = [...Object.values(REPOSITORIES).map((repository) => repository[language].name), talks[language]];
+    assert.deepEqual(links.map(([, label]) => label).sort(), names.map((name) => `${copy.ui.askAccess} ${name} →`).sort(), language);
+    assert.doesNotMatch(home[language], /role="tooltip"/);
+  }
+});
+
+test("a página do projeto leva ao pedido, menos no Ultimate Apex e no DRY Engine", () => {
+  const offered = projects.filter(({ repository }) => repository).map(({ slug }) => slug);
+  assert.deepEqual(offered.sort(), ["kalmetra", "squad-engine", "vic-squad-builder"]);
+  for (const { slug, repository } of projects) {
+    for (const copy of [pt, en]) {
+      const html = read(`${copy.projectsRoot.slice(1)}${slug}/index.html`);
+      assert.deepEqual(accessLinks(html, copy).map(([item]) => item), repository ? [repository] : [], slug);
+    }
   }
 });
 

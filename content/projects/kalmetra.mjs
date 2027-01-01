@@ -1,5 +1,6 @@
 export default {
   slug: "kalmetra",
+  repository: "kalmetra",
   site: "https://norisilva.github.io/kalmetra/",
   area: "products",
   stack: [

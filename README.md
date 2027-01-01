@@ -73,13 +73,13 @@ Os dias e as horas ficam em `cloudflare/conversation/schedule.js`, e os provedor
 
 ## Acesso com curadoria
 
-A pessoa pede acesso em `/acesso/`, responde três perguntas, conta o motivo e confirma o e-mail. O dono recebe uma carta com um link para liberar ou recusar. Quem é liberado recebe um link pessoal de 7 dias para `/leitor/`. As duas páginas ficam fora do menu, da busca e do `sitemap.xml`.
+A pessoa escolhe um repositório em `/acesso/`, responde três perguntas, conta o motivo e confirma o e-mail. O dono recebe uma carta com um link para liberar ou recusar. Quem é liberado recebe um link pessoal de 7 dias para `/leitor/`. As duas páginas ficam fora do menu, da busca e do `sitemap.xml`.
 
 O serviço não fala com o GitHub. O leitor mostra só os arquivos que o dono escolheu e enviou ao banco. Cada abertura fica registrada, e o dono pode encerrar o acesso pelo link que recebe ao liberar. Trinta dias depois do prazo, o link do registro vence e uma tarefa diária do serviço apaga do banco o nome, a empresa, o e-mail e as aberturas.
 
 O leitor dificulta a cópia, mas não impede captura de tela, foto nem o repasse do link. Por isso a seleção nunca é o projeto inteiro.
 
-Os textos ficam em `content/access.mjs`, e a apresentação e as perguntas de cada repositório, em `content/repositories.mjs`. Nos itens de `pt.mjs` e `en.mjs`, `isCurated` mostra o selo e `isRequestable` acrescenta "Pedir acesso".
+Os textos ficam em `content/access.mjs`, e a apresentação e as perguntas de cada repositório, em `content/repositories/`, um arquivo por item. Nos itens de `pt.mjs` e `en.mjs` e nos projetos, `repository: "<item>"` mostra o selo e o link "Pedir acesso", que abre `/acesso/#<item>`.
 
 ### Preparar o serviço
 
@@ -89,9 +89,9 @@ Se o `npx` não funcionar, troque `npx wrangler` por `node <pasta do wrangler>/b
 
 1. **Banco:** `npx wrangler d1 create parceria-acesso`. Copie para o `wrangler.toml` os blocos `triggers`, `READER_LIMITER` e `ACCESS_DB` do exemplo, com o identificador que o comando mostrar. Sem o bloco `triggers`, nada é apagado.
 2. **Tabelas:** `npx wrangler d1 execute parceria-acesso --remote --file access/schema.sql`.
-3. **Respostas aceitas:** `npx wrangler secret put ACCESS_ANSWERS`, em uma linha de JSON: `{"<item>":{"<pergunta>":["<resposta>"]}}`. Passa quem acerta duas das três perguntas.
+3. **Respostas aceitas:** `npx wrangler secret put ACCESS_ANSWERS`, em uma linha de JSON: `{"<item>":{"<pergunta>":["<resposta>"]}}`. O JSON leva todos os itens de `content/repositories.mjs`. Item sem respostas ali recusa o pedido. Passa quem acerta duas das três perguntas. Para não digitar, guarde o texto em `tools/selection/answers.local.json`, que fica fora do repositório.
 4. **Serviço:** `npx wrangler deploy`.
-5. **Seleção:** envie os arquivos, como descrito abaixo.
+5. **Seleção:** envie os arquivos de cada item, como descrito abaixo.
 6. **Site:** publique por último.
 
 ### Enviar os arquivos do leitor

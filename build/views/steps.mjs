@@ -6,7 +6,7 @@ export const back = ({ back: label }, target) => html`<button class="quiet" type
 export const submit = (label) => html`<button class="button button--primary" type="submit">${label}</button>`;
 export const notice = (id) => html`<p class="conversation-notice" ${id && html`id="${id}"`} role="alert" data-status></p>`;
 
-export const step = ({ name, heading, body, isOpen = false }) => html`<div class="step" data-step="${name}" ${!isOpen && html`hidden`}>
+export const step = ({ name, id, heading, body, isOpen = false }) => html`<div class="step" ${id && html`id="${id}"`} data-step="${name}" ${!isOpen && html`hidden`}>
   ${heading}
   ${body}
 </div>`;

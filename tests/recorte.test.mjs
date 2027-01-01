@@ -120,5 +120,5 @@ test("o envio troca o recorte inteiro do item e não toca nos outros", () => {
 });
 
 test("o arquivo local com os caminhos fica fora do git", () => {
-  assert.match(read(".gitignore"), /^tools\/selection\/selection\.local\.json$/m);
+  assert.match(read(".gitignore"), /^tools\/selection\/\*\.local\.json$/m);
 });
