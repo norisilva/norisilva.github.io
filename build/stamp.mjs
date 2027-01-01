@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync } from "node:fs";
-import { html, raw } from "./html.mjs";
+import { inlineScript } from "./html.mjs";
 
 const STAMP_LENGTH = 8;
 
@@ -19,6 +19,6 @@ export function createStamp(root) {
   const stamped = (path) => `${path}?v=${version}`;
   const modules = readdirSync(new URL("assets/js/", root)).sort().map((name) => `/assets/js/${name}`);
   const imports = Object.fromEntries(modules.map((path) => [path, stamped(path)]));
-  stamped.importMap = html`<script type="importmap">${raw(JSON.stringify({ imports }))}</script>`;
+  stamped.importMap = inlineScript(JSON.stringify({ imports }), "importmap");
   return stamped;
 }

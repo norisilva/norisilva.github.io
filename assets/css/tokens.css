@@ -94,6 +94,9 @@
   --edge: color-mix(in oklab, var(--d-ink) var(--edge-alpha), transparent);
   --specular: color-mix(in oklab, var(--d-ink) 20%, transparent);
   --shadow: oklch(0% 0 0 / 0.8);
+  --paper: color-mix(in oklab, var(--d-bg) 72%, oklch(0% 0 0));
+  --watermark: color-mix(in oklab, var(--d-ink) var(--watermark-alpha), transparent);
+  --watermark-alpha: 7%;
   --beam-core: var(--d-beam-core);
   --beam-edge: var(--d-accent-text);
 
@@ -124,6 +127,7 @@
   --glow-cool: color-mix(in oklab, var(--cool-glow) var(--glow-cool-alpha), transparent);
   --glow-cool-alpha: 20%;
 
+  --font-code: "Cascadia Code", "Cascadia Mono", Consolas, ui-monospace, Menlo, monospace;
   --font-sans: "Onest Variable", "Onest Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
   --text-scale: 1;
   --text-label: 0.9375rem;
@@ -179,6 +183,8 @@
     --edge: light-dark(color-mix(in oklab, var(--l-ink) var(--edge-alpha), transparent), color-mix(in oklab, var(--d-ink) var(--edge-alpha), transparent));
     --specular: light-dark(var(--l-surface-1), color-mix(in oklab, var(--d-ink) 20%, transparent));
     --shadow: light-dark(oklch(40% 0.06 262 / 0.14), oklch(0% 0 0 / 0.8));
+    --paper: light-dark(var(--l-surface-1), color-mix(in oklab, var(--d-bg) 72%, oklch(0% 0 0)));
+    --watermark: light-dark(color-mix(in oklab, var(--l-ink) var(--watermark-alpha), transparent), color-mix(in oklab, var(--d-ink) var(--watermark-alpha), transparent));
     --beam-core: light-dark(var(--l-beam-core), var(--d-beam-core));
     --beam-edge: light-dark(var(--l-accent-line), var(--d-accent-text));
     --filament-cold: light-dark(oklch(62% 0.14 258), oklch(58% 0.2 260));

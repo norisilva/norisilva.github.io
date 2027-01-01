@@ -1,25 +1,8 @@
-import { OPTIONS, STORAGE_KEY } from "../../assets/js/prefs.js";
 import { GOOGLE_VERIFICATION, SITE } from "../../content/links.mjs";
 import { html, raw } from "../html.mjs";
 import { beamStrokes } from "../drawings/svg.mjs";
 import { ergonomics, footer, header, palette } from "./chrome.mjs";
-import { fontPreload, icons, preview, stylesheets } from "./head.mjs";
-
-const EARLY_PREFERENCES = raw(`<script>
-  (function (root) {
-    var saved = {};
-    root.setAttribute("data-scripted", "on");
-    try {
-      saved = JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)})) || {};
-      ${JSON.stringify(Object.keys(OPTIONS))}.forEach(function (name) {
-        if (typeof saved[name] === "string") root.setAttribute("data-" + name, saved[name]);
-      });
-    } catch (error) {
-      saved = {};
-    }
-    if (!saved.contrast && matchMedia("(prefers-contrast: more)").matches) root.setAttribute("data-contrast", "more");
-  })(document.documentElement);
-</script>`);
+import { EARLY_PREFERENCES, fontPreload, icons, preview, stylesheets } from "./head.mjs";
 
 const jsonLd = (data) => raw(`<script type="application/ld+json">\n${JSON.stringify(data, null, 2).replaceAll("<", "\\u003c")}\n</script>`);
 
@@ -36,7 +19,7 @@ ${beamStrokes("beam-ray")}
 </svg>`;
 
 export function document(page) {
-  const { t, paths, path, title, description, styles, structuredData, main, stamped } = page;
+  const { t, paths, path, title, description, styles, structuredData, main, stamped, script, robots = "max-image-preview:large" } = page;
   return html`<!DOCTYPE html>
 <html lang="${t.lang}">
 <head>
@@ -44,20 +27,21 @@ export function document(page) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${description}">
-<meta name="robots" content="max-image-preview:large">
+<meta name="robots" content="${robots}">
 <meta name="google-site-verification" content="${GOOGLE_VERIFICATION}">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#05070d">
 <link rel="canonical" href="${SITE}${path}">
 ${alternates(paths)}
 ${icons}
-${EARLY_PREFERENCES}
+${EARLY_PREFERENCES.markup}
 ${fontPreload}
 ${stylesheets(["tokens", "site", ...styles], stamped)}
-${stamped.importMap}
+${stamped.importMap.markup}
 <script type="module" src="${stamped("/assets/js/main.js")}" onerror="document.documentElement.removeAttribute('data-scripted')"></script>
+${script && html`<script type="module" src="${stamped(`/assets/js/${script}.js`)}"></script>`}
 ${socialTags(page)}
-${jsonLd({ "@context": "https://schema.org", "@graph": structuredData })}
+${structuredData && jsonLd({ "@context": "https://schema.org", "@graph": structuredData })}
 </head>
 <body>
 <a class="skip" href="#principal">${t.ui.skip}</a>

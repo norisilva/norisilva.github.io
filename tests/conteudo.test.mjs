@@ -189,12 +189,14 @@ test("os artigos vêm em ordem: a série no blog do Bradesco, os do LinkedIn e o
   }
 });
 
-test("projetos com repositorio privado mostram selo de codigo fechado com tooltip explicativo nos dois idiomas", () => {
+test("os seis repositórios privados mostram o selo, e só os dois de arquitetura levam ao pedido", () => {
+  const requestable = { pt: ["Arquitetura evolutiva na prática", "Arquitetura como Código"], en: ["Evolutionary architecture in practice", "Architecture as Code"] };
   for (const [language, copy] of [["pt", pt], ["en", en]]) {
     const html = home[language];
-    const tips = [...html.matchAll(/role="tooltip">([^<]+)<\/span>/g)].map((match) => match[1]);
-    assert.equal(tips.length, 6, language);
-    for (const tip of tips) assert.equal(tip, copy.ui.closedSourceReason, language);
+    assert.equal(html.match(/<span class="curated">/g).length, 6, language);
+    const links = [...html.matchAll(/<a class="more" href="([^"]+)">([\s\S]*?)<\/a>/g)].filter(([, href]) => href === copy.accessPath);
+    assert.deepEqual(links.map(([, , label]) => visibleText(label)), requestable[language].map((name) => `${copy.ui.askAccess} ${name} →`), language);
+    assert.doesNotMatch(html, /role="tooltip"/);
   }
 });
 

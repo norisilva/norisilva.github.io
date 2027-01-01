@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { DOCUMENTS, apcaContrast, customProperties, isInSrgbGamut, oklchToSrgb, parseOklch, read } from "./helpers.mjs";
 
 const tokensCss = read("assets/css/tokens.css");
-const pageCss = ["site", "drawings", "home", "book", "people", "evolution", "project", "engine", "resume"].map((name) => read(`assets/css/${name}.css`)).join("\n");
+const pageCss = ["site", "drawings", "home", "book", "people", "evolution", "project", "engine", "resume", "steps", "access", "reader"].map((name) => read(`assets/css/${name}.css`)).join("\n");
 const allCss = `${tokensCss}\n${pageCss}`;
 const blocks = customProperties(tokensCss);
 

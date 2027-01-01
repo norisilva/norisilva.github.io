@@ -18,14 +18,22 @@ export const PAGES = Object.freeze([
   ...projects.map(({ slug }) => pageOf(slug, { pt: projectFile("pt", slug), en: projectFile("en", slug) })),
 ]);
 
-export const DOCUMENTS = Object.freeze(PAGES.flatMap(({ name, files, pt, en }) => [
+export const ACCESS_PAGE = Object.freeze(pageOf("pedido de acesso", { pt: "acesso/index.html", en: "en/access/index.html" }));
+
+export const READER_PAGE = Object.freeze(pageOf("leitor", { pt: "leitor/index.html", en: "en/reader/index.html" }));
+
+const bothLanguages = ({ name, files, pt, en }) => [
   { name: `${name} em português`, language: "pt", file: files.pt, html: pt },
   { name: `${name} em inglês`, language: "en", file: files.en, html: en },
-]));
+];
+
+export const DOCUMENTS = Object.freeze(PAGES.flatMap(bothLanguages));
+
+const UNLISTED = Object.freeze([ACCESS_PAGE, READER_PAGE].flatMap(bothLanguages));
 
 export const RESUME = Object.freeze({ name: "currículo", file: "curriculo/index.html", html: read("curriculo/index.html") });
 
-export const EVERY_PAGE = Object.freeze([...DOCUMENTS, RESUME]);
+export const EVERY_PAGE = Object.freeze([...DOCUMENTS, ...UNLISTED, RESUME]);
 
 export const gzipSize = (relativePath) => gzipSync(readFileSync(new URL(`../${relativePath}`, import.meta.url))).length;
 

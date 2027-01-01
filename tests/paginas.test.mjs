@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import { renderSite } from "../build/pages.mjs";
-import { EVERY_PAGE, RESUME, ROOT, attributeValues, read, visibleText } from "./helpers.mjs";
+import { DOCUMENTS, EVERY_PAGE, ROOT, attributeValues, read, visibleText } from "./helpers.mjs";
 
 const INLINE = "span|a|strong|em|b|i|abbr|kbd|time|dt|dd|li|td|th|button|label|small|code";
 
@@ -15,7 +15,7 @@ test("as páginas no disco são as que o gerador escreve", () => {
 
 test("nenhuma página abandonada fica no disco", () => {
   const generated = new Set(renderSite(new URL("../", import.meta.url)).map(({ file }) => file));
-  const onDisk = ["projetos", "en"].flatMap((folder) =>
+  const onDisk = ["projetos", "en", "acesso", "leitor"].flatMap((folder) =>
     readdirSync(`${ROOT}/${folder}`, { recursive: true })
       .filter((file) => file.endsWith(".html"))
       .map((file) => `${folder}/${file.replaceAll("\\", "/")}`));
@@ -35,7 +35,7 @@ for (const { name, html } of EVERY_PAGE) {
 
   test(`${name}: toda imagem tem texto alternativo e tamanho declarado`, () => {
     const images = html.match(/<img\b[^>]*>/g) ?? [];
-    assert.equal(images.length > 0, html !== RESUME.html);
+    assert.equal(images.length > 0, DOCUMENTS.some((document) => document.html === html));
     for (const image of images) for (const pattern of [/\salt="[^"]*"/, /\swidth="\d+"/, /\sheight="\d+"/]) assert.match(image, pattern);
   });
 

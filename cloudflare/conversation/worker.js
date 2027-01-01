@@ -1,7 +1,11 @@
+import { OWNER_PAGES, answerAccessOwner } from "./access/owner.js";
+import { eraseExpired } from "./access/retention.js";
+import { ACCESS_ROUTES, spendVisit } from "./access/routes.js";
 import { acceptedPage, closedPage, declinedPage, failedPage, questionPage, unannouncedPage } from "./decision-page.js";
 import { bookingEntry, bookingLetter, confirmationLetter, declineLetter, greeting, invitation, messageLetter } from "./letters.js";
 import { openPass, sealPass } from "./pass.js";
-import { Refusal, mailboxOf, readRequest } from "./request.js";
+import { Refusal, isDelivered, spend, unlessRefused } from "./refusal.js";
+import { mailboxOf, readRequest } from "./request.js";
 import { endOf, horizon, isOffered, openings } from "./schedule.js";
 import { createServices } from "./services.js";
 import { readSettings } from "./settings.js";
@@ -10,11 +14,6 @@ const CONFIRMATION_LIFE = 4 * 60 * 60 * 1000;
 const HOME = Object.freeze({ pt: "/", en: "/en/" });
 
 const onceFor = (purpose, pass) => `${purpose}/${pass.slice(0, 32)}`;
-
-async function spend(limiter, key) {
-  const { success } = await limiter.limit({ key });
-  if (!success) throw new Refusal(429, "failed");
-}
 
 async function readPass({ pass }, { env, now }) {
   const content = await openPass(pass, { kind: "conversation", secret: env.PASS_SECRET, now });
@@ -63,13 +62,6 @@ async function requestBooking(body, context) {
   await isDelivered(services.mail({ to: env.OWNER_EMAIL, replyTo: request.email, ...bookingLetter(request, start, link) }));
 }
 
-function unlessRefused(error, answer) {
-  if (!(error instanceof Refusal)) throw error;
-  return answer;
-}
-
-const isDelivered = (letter) => letter.then(() => true).catch((error) => unlessRefused(error, false));
-
 const DECIDE = new Map([
   ["accept", async ({ id, request }, services) => {
     await services.calendar("accept", { id, email: request.email, ...invitation(request) });
@@ -99,6 +91,7 @@ const ROUTES = Object.freeze({
   "/whatsapp": openWhatsapp,
   "/message": sendMessage,
   "/booking": requestBooking,
+  ...ACCESS_ROUTES,
 });
 
 const corsHeaders = (origin) => ({
@@ -110,7 +103,7 @@ const corsHeaders = (origin) => ({
 });
 
 async function runRoute(route, request, context) {
-  await spend(context.env.LIMITER, request.headers.get("CF-Connecting-IP") ?? "unknown");
+  await spendVisit(context.url.pathname, context.env, request.headers.get("CF-Connecting-IP") ?? "unknown");
   const body = await request.json().catch(() => null);
   if (body === null || typeof body !== "object") throw new Refusal(400, "invalid");
   return route(body, context);
@@ -138,7 +131,8 @@ export const createService = ({ send, clock, newId }) => async (request, binding
   if (!env) return new Response(null, { status: 500 });
   const url = new URL(request.url);
   const context = { env, url, newId, now: clock(), services: createServices(send, env) };
-  return url.pathname === "/decision" ? answerOwner(request, context) : answerSite(request, context);
+  if (url.pathname === "/decision") return answerOwner(request, context);
+  return Object.hasOwn(OWNER_PAGES, url.pathname) ? answerAccessOwner(request, context) : answerSite(request, context);
 };
 
 const service = createService({ send: (url, init) => fetch(url, init), clock: Date.now, newId: () => crypto.randomUUID() });
@@ -149,4 +143,6 @@ export default {
     context.waitUntil(answer);
     return answer;
   },
+
+  scheduled: (event, env) => eraseExpired(env.ACCESS_DB, Date.now()),
 };

@@ -2,12 +2,14 @@ import { askForToken } from "./captcha.js";
 import { Refusal, clearAddress, conversationService, receivedPass } from "./conversation-service.js";
 import { conversationSteps } from "./conversation-steps.js";
 import { dayOf, hourOf, timesList, whenIs } from "./conversation-times.js";
+import { readForm } from "./step-form.js";
 
-const oneLine = (text) => text.replace(/\s+/g, " ").trim();
+const STAGES = Object.freeze({ subject: 0, message: 1, person: 2, inbox: 2, choice: 3, times: 3, "message-sent": 4, "booking-sent": 4 });
+const PASS_NAME = "conversa";
 
 export function startConversation(card) {
   const call = conversationService(card.dataset.endpoint);
-  const steps = conversationSteps(card);
+  const steps = conversationSteps(card, STAGES);
   const times = timesList(steps.stepOf("times"));
   const request = { language: document.documentElement.lang.slice(0, 2) };
   let pass = "";
@@ -98,19 +100,11 @@ export function startConversation(card) {
     title.textContent = title.dataset[subject];
   }
 
-  function checkLength(field) {
-    const isShort = oneLine(field.value).length < field.minLength;
-    field.setCustomValidity(isShort ? card.dataset.short : "");
-  }
-
   function submit(event) {
     event.preventDefault();
-    const form = event.target;
     if (isBusy()) return;
-    for (const field of form.elements) checkLength(field);
-    if (!form.reportValidity()) return;
-    const values = Object.fromEntries([...new FormData(form)].map(([name, value]) => [name, oneLine(value)]));
-    attempt(() => submissions[steps.current()](values));
+    const values = readForm(event.target, card.dataset.short);
+    if (values) attempt(() => submissions[steps.current()](values));
   }
 
   function press({ target }) {
@@ -141,7 +135,7 @@ export function startConversation(card) {
   }
 
   function resume() {
-    const received = receivedPass();
+    const received = receivedPass(PASS_NAME);
     if (!received) return;
     pass = received;
     attempt(restore);

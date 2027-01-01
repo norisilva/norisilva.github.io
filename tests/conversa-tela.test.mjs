@@ -1,24 +1,13 @@
 import assert from "node:assert/strict";
-import { createServer } from "node:http";
-import { text } from "node:stream/consumers";
 import { after, before, describe, test } from "node:test";
 import { setTimeout as wait } from "node:timers/promises";
 import { createService } from "../cloudflare/conversation/worker.js";
 import { chromePath, startChrome } from "../tools/chrome.mjs";
-import { readSite, sendContent } from "./site-server.mjs";
+import { openStage, serveSite } from "./service-site.mjs";
 
-const PATIENCE_MS = 30000;
 const PHONE = { width: 390, height: 844 };
 const SMALL_PHONE = { width: 360, height: 640 };
 const LARGE_TEXT = JSON.stringify({ scale: "125" });
-const CAPTCHA_ADDRESS = /https:\/\/challenges[^"]+/;
-const CAPTCHA = `window.turnstile = {
-  render(place, answer) {
-    if (window.isCaptchaHard) answer["before-interactive-callback"]();
-    else setTimeout(() => answer.callback("ficha"), 10);
-  },
-  remove: () => {},
-};`;
 const PERSON = { name: "Marina Costa", company: "Empresa Exemplo", email: "marina@empresa-exemplo.com.br" };
 const MESSAGE = "Semana de tecnologia da empresa, em abril, para 200 pessoas.";
 
@@ -42,35 +31,6 @@ function fakeProviders() {
   return { world, service: createService({ send, clock: () => world.now, newId: () => crypto.randomUUID() }) };
 }
 
-const settingsFor = (origin) => {
-  const limiter = { limit: async () => ({ success: true }) };
-  return { ALLOWED_ORIGIN: origin, SENDER: "a", TURNSTILE_SECRET: "b", WHATSAPP_NUMBER: "5500000000000", PASS_SECRET: "c", RESEND_KEY: "d", OWNER_EMAIL: "dono@example.org", CALENDAR_URL: "https://agenda.example", CALENDAR_KEY: "e", LIMITER: limiter, RECIPIENT_LIMITER: limiter };
-};
-
-function readAsset(path, origin) {
-  if (path === "/captcha-falso.js") return CAPTCHA;
-  const content = readSite(path);
-  if (path === "/assets/js/captcha.js") return content.toString().replace(CAPTCHA_ADDRESS, "/captcha-falso.js");
-  return path.endsWith("/") ? content?.toString().replace(/data-endpoint="[^"]+"/, `data-endpoint="${origin}/api"`) : content;
-}
-
-function siteServer({ world, service }) {
-  return createServer(async (request, response) => {
-    const origin = `http://${request.headers.host}`;
-    const { pathname } = new URL(request.url, origin);
-    if (pathname.startsWith("/api/") && world.isDown) {
-      response.writeHead(503).end();
-      return;
-    }
-    if (pathname.startsWith("/api/")) {
-      const answer = await service(new Request(`${origin}${pathname.slice(4)}`, { method: "POST", headers: { Origin: origin }, body: await text(request) }), settingsFor(origin));
-      response.writeHead(answer.status, Object.fromEntries(answer.headers)).end(await answer.text());
-      return;
-    }
-    sendContent(response, pathname, readAsset(pathname, origin));
-  });
-}
-
 describe("a conversa na tela, com o Chrome", { skip: !chromePath && "Chrome não encontrado", concurrency: true }, () => {
   let chrome;
   const servers = [];
@@ -86,31 +46,9 @@ describe("a conversa na tela, com o Chrome", { skip: !chromePath && "Chrome não
 
   async function visit(path = "/", screen) {
     const { world, service } = fakeProviders();
-    const server = siteServer({ world, service });
+    const { server, origin } = await serveSite({ world, service });
     servers.push(server);
-    await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-    const origin = `http://localhost:${server.address().port}`;
-
-    async function openAt(address) {
-      const page = await chrome.open(address, screen);
-      const until = async (check) => {
-        for (const limit = Date.now() + PATIENCE_MS; Date.now() < limit; ) {
-          if (await page.run(`() => Boolean(${check})`)) return;
-          await wait(40);
-        }
-        throw new Error(`nunca aconteceu: ${check}`);
-      };
-      const isAt = (step) => until(`document.querySelector('[data-step="${step}"]')?.hidden === false`);
-      const fill = async (values) => {
-        for (const [name, value] of Object.entries(values)) {
-          await page.run((field) => document.querySelector(`[name="${field}"]`).select(), name);
-          await page.type(value);
-        }
-      };
-      const notice = () => page.run(() => document.querySelector("[data-step]:not([hidden]) [data-status]").textContent);
-      await until('document.readyState === "complete" && document.querySelector("[data-conversation][data-busy]")');
-      return { ...page, until, isAt, fill, notice };
-    }
+    const openAt = (address) => openStage(chrome, address, { screen, ready: "[data-conversation][data-busy]" });
 
     async function askConfirmation(page) {
       await page.click('[data-subject="talk"]');

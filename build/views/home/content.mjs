@@ -1,10 +1,10 @@
 import { html } from "../../html.mjs";
-import { closedSource, section, sectionHead, withPlus } from "../components.mjs";
+import { curatedAccess, section, sectionHead, withPlus } from "../components.mjs";
 
-const talk = ({ group, name, summary, url, closed }, t) => html`<li>
+const talk = ({ group, name, summary, url, isRequestable }, t) => html`<li>
   ${url
     ? html`<a href="${url}" data-find="${t.palette.groups[group]}">${name}</a>`
-    : html`<span class="ledger-head"><strong data-find="${t.palette.groups[group]}">${name}</strong> ${closedSource(closed, t)}</span>`}
+    : html`<span class="ledger-head"><strong data-find="${t.palette.groups[group]}">${name}</strong> ${curatedAccess({ name, isRequestable }, t)}</span>`}
   <p>${summary}</p>
 </li>`;
 

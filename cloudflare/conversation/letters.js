@@ -43,7 +43,7 @@ const DECIDE = "Confirmar ou recusar";
 const PAGE_STYLE = "margin:0 auto;max-width:34rem;padding:2rem 1.25rem;font:17px/1.55 system-ui,sans-serif;color:#1d2433";
 const ACTION_STYLE = "display:inline-block;margin:.25rem .5rem .25rem 0;padding:.8rem 1.5rem;border-radius:99px;background:#ffc867;color:#2b1d00;font-weight:600;text-decoration:none";
 
-const letter = ({ subject, lines, action, note }) => ({
+export const letter = ({ subject, lines, action, note }) => ({
   subject,
   html: toText(html`<div style="${PAGE_STYLE}">
 ${lines.map((line) => html`<p>${line}</p>`)}

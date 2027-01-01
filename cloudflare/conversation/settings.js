@@ -5,8 +5,24 @@ const isInVault = (secret) => typeof secret?.get === "function";
 
 const readSecret = (secret) => (isInVault(secret) ? secret.get().catch(() => null) : secret);
 
+const isAnswerKey = (key) => Object.values(key).every((answers) => Object.values(answers).every(Array.isArray));
+
+function readAnswerKey(text) {
+  try {
+    const key = JSON.parse(text);
+    return isAnswerKey(key) ? key : null;
+  } catch {
+    return null;
+  }
+}
+
+async function readAccess({ ACCESS_ANSWERS, ACCESS_DB: database, READER_LIMITER: limiter }) {
+  const answerKey = readAnswerKey(await readSecret(ACCESS_ANSWERS));
+  return answerKey && database && limiter ? { answerKey, database, limiter } : null;
+}
+
 export async function readSettings(env) {
-  const values = await Promise.all(SECRETS.map((name) => readSecret(env[name])));
-  const settings = { ...env, ...Object.fromEntries(SECRETS.map((name, index) => [name, values[index]])) };
+  const [access, ...values] = await Promise.all([readAccess(env), ...SECRETS.map((name) => readSecret(env[name]))]);
+  const settings = { ...env, ...Object.fromEntries(SECRETS.map((name, index) => [name, values[index]])), access };
   return values.every(Boolean) && PHONE_DIGITS.test(settings.WHATSAPP_NUMBER) ? settings : null;
 }

@@ -2,6 +2,9 @@ name = "parceria"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 
+[triggers]
+crons = ["0 6 * * *"]
+
 [vars]
 ALLOWED_ORIGIN = "https://norisilva.github.io"
 SENDER = "<NAME> <<ADDRESS>>"
@@ -15,6 +18,16 @@ simple = { limit = 10, period = 60 }
 name = "RECIPIENT_LIMITER"
 namespace_id = "2702"
 simple = { limit = 2, period = 60 }
+
+[[ratelimits]]
+name = "READER_LIMITER"
+namespace_id = "2703"
+simple = { limit = 60, period = 60 }
+
+[[d1_databases]]
+binding = "ACCESS_DB"
+database_name = "parceria-acesso"
+database_id = "<DATABASE_ID>"
 
 [[secrets_store_secrets]]
 binding = "RESEND_KEY"

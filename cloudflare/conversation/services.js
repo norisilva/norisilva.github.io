@@ -1,4 +1,4 @@
-import { Refusal } from "./request.js";
+import { Refusal } from "./refusal.js";
 
 const TURNSTILE_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 const RESEND_URL = "https://api.resend.com/emails";

@@ -55,7 +55,7 @@ export const resumePage = ({ resume, stamped }) => html`<!DOCTYPE html>
 ${icons}
 ${fontPreload}
 ${stylesheets(["tokens", "resume"], stamped)}
-${stamped.importMap}
+${stamped.importMap.markup}
 <script type="module" src="${stamped("/assets/js/resume.js")}"></script>
 ${preview({ type: "profile", title: `${OWNER} · ${resume.role}`, description: resume.description, url: `${SITE}${resume.path}`, share: { image: "/assets/img/share/home-pt.jpg", alt: OWNER } })}
 </head>

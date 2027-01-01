@@ -55,37 +55,9 @@ function showAppleKeys() {
   for (const key of document.querySelectorAll("kbd[data-apple]")) key.textContent = key.dataset.apple;
 }
 
-function closeClosedTips(except = null) {
-  for (const tip of document.querySelectorAll("[data-closed-tip].is-open")) {
-    if (tip !== except) tip.classList.remove("is-open");
-  }
-}
-
-function handleClosedTipClick({ target }) {
-  const host = target instanceof Element ? target.closest("[data-closed-tip]") : null;
-  if (!host) {
-    closeClosedTips();
-    return;
-  }
-  if (!target.closest("button")) return;
-  const open = !host.classList.contains("is-open");
-  closeClosedTips(open ? host : null);
-  host.classList.toggle("is-open", open);
-}
-
-function closeClosedTipsOnEscape(event) {
-  if (event.key !== "Escape") return;
-  closeClosedTips();
-  if (document.activeElement instanceof Element && document.activeElement.closest("[data-closed-tip]")) {
-    document.activeElement.blur();
-  }
-}
-
 document.addEventListener("click", runAction);
 document.addEventListener("click", closeMenuOnChoice);
-document.addEventListener("click", handleClosedTipClick);
 document.addEventListener("keydown", openPaletteOnShortcut);
-document.addEventListener("keydown", closeClosedTipsOnEscape);
 document.documentElement.dataset.js = "on";
 startPreferences();
 showAppleKeys();

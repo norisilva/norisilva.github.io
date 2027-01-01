@@ -32,10 +32,10 @@ for (const [language, copy] of LANGUAGES) {
     for (const { commit } of CYCLES) assert.ok(cycles.includes(`<code>${commit}</code>`), commit);
   });
 
-  test(`o Norwright diz quantos projetos rodam nele e que é código fechado em ${language}`, () => {
+  test(`o Norwright diz quantos projetos rodam nele e que o acesso tem curadoria em ${language}`, () => {
     const text = visibleText(section);
     assert.match(text, /8\+/);
-    assert.ok(text.includes(copy.ui.closedSource));
+    assert.ok(text.includes(copy.ui.curated));
   });
 }
 
@@ -64,6 +64,6 @@ test("as páginas do squad-engine e do Vic contam a mesma evolução", () => {
   }
 });
 
-test("o selo de código fechado está escrito com acento", () => {
-  assert.equal(pt.ui.closedSource, "Código fechado");
+test("o selo diz Acesso com curadoria", () => {
+  assert.deepEqual([pt.ui.curated, en.ui.curated], ["Acesso com curadoria", "Curated access"]);
 });

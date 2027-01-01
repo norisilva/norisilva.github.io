@@ -1,4 +1,3 @@
-const PASS_IN_ADDRESS = "#conversa=";
 const PATIENCE_MS = 60_000;
 
 export class Refusal extends Error {}
@@ -16,6 +15,9 @@ export const conversationService = (endpoint) => async (path, content) => {
   return answer;
 };
 
-export const receivedPass = () => (location.hash.startsWith(PASS_IN_ADDRESS) ? location.hash.slice(PASS_IN_ADDRESS.length) : null);
+export function receivedPass(name) {
+  const start = `#${name}=`;
+  return location.hash.startsWith(start) ? location.hash.slice(start.length) : null;
+}
 
 export const clearAddress = () => history.replaceState(null, "", location.pathname);

@@ -5,3 +5,4 @@ node_modules/
 .dev.vars*
 content/videos/
 cloudflare/conversation/wrangler.toml
+tools/selection/selection.local.json

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-61FvlbFxP0ox4jDkdw+t+g2i7iDUhQXWUU+pVVDhT88=' 'sha256-8FTBrqGcj2/av81K0pFCOrgAuyuiPJEaVdl00QyQwMQ='; style-src 'self'; font-src 'self'; img-src 'self'; connect-src https://parceria.norisilva.workers.dev; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reader · Nori Silva</title>
+<meta name="description" content="Code reader with personal access.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="/assets/favicon.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script>
+  (function (root) {
+    var saved = {};
+    root.setAttribute("data-scripted", "on");
+    try {
+      saved = JSON.parse(localStorage.getItem("ns:prefs")) || {};
+      ["theme","contrast","motion","scale"].forEach(function (name) {
+        if (typeof saved[name] === "string") root.setAttribute("data-" + name, saved[name]);
+      });
+    } catch (error) {
+      saved = {};
+    }
+    if (!saved.contrast && matchMedia("(prefers-contrast: more)").matches) root.setAttribute("data-contrast", "more");
+  })(document.documentElement);
+</script>
+<link rel="preload" href="/assets/fonts/onest-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css?v=bead1315">
+<link rel="stylesheet" href="/assets/css/site.css?v=bead1315">
+<link rel="stylesheet" href="/assets/css/reader.css?v=bead1315">
+<script type="importmap">{"imports":{"/assets/js/access.js":"/assets/js/access.js?v=bead1315","/assets/js/astronomy.js":"/assets/js/astronomy.js?v=bead1315","/assets/js/beam-path.js":"/assets/js/beam-path.js?v=bead1315","/assets/js/beam.js":"/assets/js/beam.js?v=bead1315","/assets/js/burst-worker.js":"/assets/js/burst-worker.js?v=bead1315","/assets/js/burst.js":"/assets/js/burst.js?v=bead1315","/assets/js/captcha.js":"/assets/js/captcha.js?v=bead1315","/assets/js/card-glow.js":"/assets/js/card-glow.js?v=bead1315","/assets/js/clock.js":"/assets/js/clock.js?v=bead1315","/assets/js/conversation-service.js":"/assets/js/conversation-service.js?v=bead1315","/assets/js/conversation-steps.js":"/assets/js/conversation-steps.js?v=bead1315","/assets/js/conversation-times.js":"/assets/js/conversation-times.js?v=bead1315","/assets/js/conversation.js":"/assets/js/conversation.js?v=bead1315","/assets/js/filaments.js":"/assets/js/filaments.js?v=bead1315","/assets/js/landscape.js":"/assets/js/landscape.js?v=bead1315","/assets/js/language-switch.js":"/assets/js/language-switch.js?v=bead1315","/assets/js/main.js":"/assets/js/main.js?v=bead1315","/assets/js/painter.js":"/assets/js/painter.js?v=bead1315","/assets/js/palette.js":"/assets/js/palette.js?v=bead1315","/assets/js/phone.js":"/assets/js/phone.js?v=bead1315","/assets/js/preferences.js":"/assets/js/preferences.js?v=bead1315","/assets/js/prefs.js":"/assets/js/prefs.js?v=bead1315","/assets/js/random.js":"/assets/js/random.js?v=bead1315","/assets/js/reader-paint.js":"/assets/js/reader-paint.js?v=bead1315","/assets/js/reader.js":"/assets/js/reader.js?v=bead1315","/assets/js/resume.js":"/assets/js/resume.js?v=bead1315","/assets/js/scene.js":"/assets/js/scene.js?v=bead1315","/assets/js/search.js":"/assets/js/search.js?v=bead1315","/assets/js/sky-brush.js":"/assets/js/sky-brush.js?v=bead1315","/assets/js/sky-catalog.js":"/assets/js/sky-catalog.js?v=bead1315","/assets/js/sky-constellations.js":"/assets/js/sky-constellations.js?v=bead1315","/assets/js/sky-giants.js":"/assets/js/sky-giants.js?v=bead1315","/assets/js/sky-layout.js":"/assets/js/sky-layout.js?v=bead1315","/assets/js/sky-pulse.js":"/assets/js/sky-pulse.js?v=bead1315","/assets/js/sky-timeline.js":"/assets/js/sky-timeline.js?v=bead1315","/assets/js/sky.js":"/assets/js/sky.js?v=bead1315","/assets/js/stage.js":"/assets/js/stage.js?v=bead1315","/assets/js/step-form.js":"/assets/js/step-form.js?v=bead1315","/assets/js/talk.js":"/assets/js/talk.js?v=bead1315","/assets/js/terrain-worker.js":"/assets/js/terrain-worker.js?v=bead1315","/assets/js/terrain.js":"/assets/js/terrain.js?v=bead1315","/assets/js/toast.js":"/assets/js/toast.js?v=bead1315"}}</script>
+<script type="module" src="/assets/js/reader.js?v=bead1315"></script>
+</head>
+<body class="reader" data-reader data-endpoint="https://parceria.norisilva.workers.dev" data-names="{&quot;evolutionary-architecture&quot;:&quot;Evolutionary architecture in practice&quot;}" data-of="of" data-failed="The service did not respond. Try again in a few minutes.">
+<header class="reader-bar">
+  <a class="brand" href="/en/"><svg class="mark" viewBox="9 8 46 48" aria-hidden="true">
+<g class="mark-origin"><path class="mark-threads" d="M15 21.5C25 24.5 38 41 49 50M15 27.3C25.7 30.3 37.3 42.7 49 50M15 33.2C26.3 36.2 36.7 44.3 49 50M15 39C27 42 36 46 49 50"/><path d="M15 51V14"/></g>
+<g class="mark-way"><path d="M15 14C24 18 38 40 49 50V14"/><path class="mark-heart" d="M15 14C24 18 38 40 49 50V14"/></g>
+</svg> Nori Silva</a>
+  <h1>Reader <span class="reader-item"><span aria-hidden="true">/</span> <strong data-item-name></strong></span></h1>
+  <p class="reader-holder" hidden data-holder>Access for <strong data-name></strong>, until <span data-until></span></p>
+  <span class="curated"><svg class="glyph" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg> Curated access</span>
+</header>
+<main>
+<p class="without-script">The reader needs JavaScript.</p>
+<section class="reader-state" data-screen="entrance" hidden>
+  <span class="curated"><svg class="glyph" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg> Curated access</span>
+  <h2 tabindex="-1" data-item-name>Reader</h2>
+  <p>Access for <strong data-name></strong>, until <span data-until></span>. The agreement is to credit the author and not redistribute the code.</p>
+  <p class="reader-alert" role="alert" data-status></p>
+  <button class="button button--primary" type="button" data-press="enter">Open the reader</button>
+</section>
+<section class="reader-state" data-screen="ended" hidden>
+  <span class="curated"><svg class="glyph" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg> Curated access</span>
+  <h2 tabindex="-1" >This access has ended</h2>
+  <p>The link expired or the access was closed. To read again, send a new request.</p>
+  <a class="more" href="/en/access/">Request access <span aria-hidden="true">→</span></a>
+</section>
+<section class="reader-state" data-screen="pause" hidden>
+  <span class="curated"><svg class="glyph" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg> Curated access</span>
+  <h2 tabindex="-1" >A one-minute pause</h2>
+  <p>That was a lot of files in a short time. Reading resumes shortly, at the same point.</p>
+  <button class="button" type="button" data-press="resume">Back to the route</button>
+</section>
+<section class="reader-state" data-screen="failed" hidden>
+  <span class="curated"><svg class="glyph" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg> Curated access</span>
+  <h2 tabindex="-1" >The reader did not open</h2>
+  <p>The service did not respond. Try again in a few minutes.</p>
+  <button class="button" type="button" data-press="retry">Try again</button>
+</section>
+<div class="workspace" data-screen="workspace" data-view="route" hidden>
+<nav class="card reader-route" aria-labelledby="roteiro-titulo" data-route>
+  <span class="curated"><svg class="glyph" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg> Curated access</span>
+  <p class="eyebrow">Author's selection</p>
+  <h2 id="roteiro-titulo" tabindex="-1" data-item-name>Reader</h2>
+  <p><span data-total></span> files, in the order worth reading.</p>
+  <ol class="groups" data-groups></ol>
+  <p class="deal"><strong>The agreement</strong> Credit the author and do not redistribute the code.</p>
+  <p class="reader-holder">Access for <strong data-name></strong>, until <span data-until></span></p>
+</nav>
+<article class="card reader-file" aria-labelledby="arquivo-titulo">
+  <p class="reader-back"><button type="button" data-press="route"><span aria-hidden="true">←</span> Route</button></p>
+  <header class="file-head">
+    <p class="file-folder" data-folder></p>
+    <h2 id="arquivo-titulo" tabindex="-1" data-file>Reader</h2>
+    <ul class="file-facts">
+      <li data-language></li>
+      <li><span data-lines></span> lines</li>
+      <li data-position></li>
+    </ul>
+  </header>
+  <p class="file-note"><strong>Author's note</strong> <span data-note></span></p>
+  <div class="code" role="region" aria-labelledby="arquivo-titulo" tabindex="0" data-code>
+    <div class="watermark" aria-hidden="true" data-watermark></div>
+    <div class="lines" lang="zxx" translate="no" data-text></div>
+  </div>
+  <footer class="file-foot">
+    <p class="reader-alert" role="alert" data-status></p>
+    <p>Granted to <strong data-name></strong>, <span data-email></span></p>
+    <button class="quiet" type="button" data-press="previous">Previous </button>
+    <button class="button button--primary" type="button" data-press="next">Next <span class="wide">file</span> <span aria-hidden="true">→</span></button>
+  </footer>
+</article>
+</div>
+</main>
+<template data-group>
+  <li class="group"><h3></h3> <ul></ul></li>
+</template>
+<template data-entry>
+  <li><button type="button" data-press="open" data-index></button></li>
+</template>
+</body>
+</html>

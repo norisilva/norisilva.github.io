@@ -1,5 +1,22 @@
 import { OWNER, SITE } from "../../content/links.mjs";
-import { html } from "../html.mjs";
+import { OPTIONS, STORAGE_KEY } from "../../assets/js/prefs.js";
+import { html, inlineScript } from "../html.mjs";
+
+export const EARLY_PREFERENCES = inlineScript(`
+  (function (root) {
+    var saved = {};
+    root.setAttribute("data-scripted", "on");
+    try {
+      saved = JSON.parse(localStorage.getItem(${JSON.stringify(STORAGE_KEY)})) || {};
+      ${JSON.stringify(Object.keys(OPTIONS))}.forEach(function (name) {
+        if (typeof saved[name] === "string") root.setAttribute("data-" + name, saved[name]);
+      });
+    } catch (error) {
+      saved = {};
+    }
+    if (!saved.contrast && matchMedia("(prefers-contrast: more)").matches) root.setAttribute("data-contrast", "more");
+  })(document.documentElement);
+`);
 
 export const icons = html`<link rel="icon" href="/assets/favicon.png" type="image/png" sizes="192x192">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">

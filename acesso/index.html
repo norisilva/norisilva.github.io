@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acesso com curadoria ao código · Nori Silva</title>
+<meta name="description" content="Peça acesso ao código de Arquitetura evolutiva na prática: conheça as tecnologias, responda três perguntas e leia a seleção do autor aqui no site.">
+<meta name="robots" content="noindex">
+<meta name="google-site-verification" content="dYSvd_XJjvh_Gs0yC3Tznkue_HFLiag_6O5tX53G-CA">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05070d">
+<link rel="canonical" href="https://norisilva.github.io/acesso/">
+<link rel="alternate" hreflang="pt-BR" href="https://norisilva.github.io/acesso/">
+<link rel="alternate" hreflang="en" href="https://norisilva.github.io/en/access/">
+<link rel="alternate" hreflang="x-default" href="https://norisilva.github.io/acesso/">
+<link rel="icon" href="/assets/favicon.png" type="image/png" sizes="192x192">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script>
+  (function (root) {
+    var saved = {};
+    root.setAttribute("data-scripted", "on");
+    try {
+      saved = JSON.parse(localStorage.getItem("ns:prefs")) || {};
+      ["theme","contrast","motion","scale"].forEach(function (name) {
+        if (typeof saved[name] === "string") root.setAttribute("data-" + name, saved[name]);
+      });
+    } catch (error) {
+      saved = {};
+    }
+    if (!saved.contrast && matchMedia("(prefers-contrast: more)").matches) root.setAttribute("data-contrast", "more");
+  })(document.documentElement);
+</script>
+<link rel="preload" href="/assets/fonts/onest-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/tokens.css?v=bead1315">
+<link rel="stylesheet" href="/assets/css/site.css?v=bead1315">
+<link rel="stylesheet" href="/assets/css/steps.css?v=bead1315">
+<link rel="stylesheet" href="/assets/css/access.css?v=bead1315">
+<script type="importmap">{"imports":{"/assets/js/access.js":"/assets/js/access.js?v=bead1315","/assets/js/astronomy.js":"/assets/js/astronomy.js?v=bead1315","/assets/js/beam-path.js":"/assets/js/beam-path.js?v=bead1315","/assets/js/beam.js":"/assets/js/beam.js?v=bead1315","/assets/js/burst-worker.js":"/assets/js/burst-worker.js?v=bead1315","/assets/js/burst.js":"/assets/js/burst.js?v=bead1315","/assets/js/captcha.js":"/assets/js/captcha.js?v=bead1315","/assets/js/card-glow.js":"/assets/js/card-glow.js?v=bead1315","/assets/js/clock.js":"/assets/js/clock.js?v=bead1315","/assets/js/conversation-service.js":"/assets/js/conversation-service.js?v=bead1315","/assets/js/conversation-steps.js":"/assets/js/conversation-steps.js?v=bead1315","/assets/js/conversation-times.js":"/assets/js/conversation-times.js?v=bead1315","/assets/js/conversation.js":"/assets/js/conversation.js?v=bead1315","/assets/js/filaments.js":"/assets/js/filaments.js?v=bead1315","/assets/js/landscape.js":"/assets/js/landscape.js?v=bead1315","/assets/js/language-switch.js":"/assets/js/language-switch.js?v=bead1315","/assets/js/main.js":"/assets/js/main.js?v=bead1315","/assets/js/painter.js":"/assets/js/painter.js?v=bead1315","/assets/js/palette.js":"/assets/js/palette.js?v=bead1315","/assets/js/phone.js":"/assets/js/phone.js?v=bead1315","/assets/js/preferences.js":"/assets/js/preferences.js?v=bead1315","/assets/js/prefs.js":"/assets/js/prefs.js?v=bead1315","/assets/js/random.js":"/assets/js/random.js?v=bead1315","/assets/js/reader-paint.js":"/assets/js/reader-paint.js?v=bead1315","/assets/js/reader.js":"/assets/js/reader.js?v=bead1315","/assets/js/resume.js":"/assets/js/resume.js?v=bead1315","/assets/js/scene.js":"/assets/js/scene.js?v=bead1315","/assets/js/search.js":"/assets/js/search.js?v=bead1315","/assets/js/sky-brush.js":"/assets/js/sky-brush.js?v=bead1315","/assets/js/sky-catalog.js":"/assets/js/sky-catalog.js?v=bead1315","/assets/js/sky-constellations.js":"/assets/js/sky-constellations.js?v=bead1315","/assets/js/sky-giants.js":"/assets/js/sky-giants.js?v=bead1315","/assets/js/sky-layout.js":"/assets/js/sky-layout.js?v=bead1315","/assets/js/sky-pulse.js":"/assets/js/sky-pulse.js?v=bead1315","/assets/js/sky-timeline.js":"/assets/js/sky-timeline.js?v=bead1315","/assets/js/sky.js":"/assets/js/sky.js?v=bead1315","/assets/js/stage.js":"/assets/js/stage.js?v=bead1315","/assets/js/step-form.js":"/assets/js/step-form.js?v=bead1315","/assets/js/talk.js":"/assets/js/talk.js?v=bead1315","/assets/js/terrain-worker.js":"/assets/js/terrain-worker.js?v=bead1315","/assets/js/terrain.js":"/assets/js/terrain.js?v=bead1315","/assets/js/toast.js":"/assets/js/toast.js?v=bead1315"}}</script>
+<script type="module" src="/assets/js/main.js?v=bead1315" onerror="document.documentElement.removeAttribute('data-scripted')"></script>
+<script type="module" src="/assets/js/access.js?v=bead1315"></script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Acesso com curadoria ao código · Nori Silva">
+<meta property="og:description" content="Peça acesso ao código de Arquitetura evolutiva na prática: conheça as tecnologias, responda três perguntas e leia a seleção do autor aqui no site.">
+<meta property="og:url" content="https://norisilva.github.io/acesso/">
+<meta property="og:image" content="https://norisilva.github.io/assets/img/share/home-pt.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Acesso com curadoria">
+<meta property="og:site_name" content="Nori Silva">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+</head>
+<body>
+<a class="skip" href="#principal">Pular para o conteúdo</a>
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="brand" href="/"><svg class="mark" viewBox="9 8 46 48" aria-hidden="true">
+<g class="mark-origin"><path class="mark-threads" d="M15 21.5C25 24.5 38 41 49 50M15 27.3C25.7 30.3 37.3 42.7 49 50M15 33.2C26.3 36.2 36.7 44.3 49 50M15 39C27 42 36 46 49 50"/><path d="M15 51V14"/></g>
+<g class="mark-way"><path d="M15 14C24 18 38 40 49 50V14"/><path class="mark-heart" d="M15 14C24 18 38 40 49 50V14"/></g>
+</svg> Nori Silva</a>
+    <nav class="site-nav" aria-label="Seções">
+      <a href="/#trajetoria">Trajetória</a>
+<a href="/#livro">Livro</a>
+<a href="/#agentes">Times agênticos</a>
+<a href="/#projetos">Projetos</a>
+<a href="/#parceria">Colaboração</a>
+    </nav>
+    <div class="tools">
+      <nav class="lang" aria-label="Idioma">
+  <a href="/acesso/" lang="pt-BR" hreflang="pt-BR" title="Português" aria-current="page">PT</a>
+  <a href="/en/access/" lang="en" hreflang="en" title="English" data-switch-language>EN</a>
+</nav>
+      <button class="tool tool--wide needs-js" type="button" popovertarget="ergonomia" aria-label="Ergonomia e acessibilidade">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="3" r="1.4"/><path d="M3 6h10M8 6v4M8 10l-2.5 4.5M8 10l2.5 4.5"/></svg> <span class="tool-label">Ergonomia</span>
+      </button>
+      <button class="tool needs-js" type="button" data-action="open-palette" aria-keyshortcuts="Control+K Meta+K">
+        <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg> <span class="visually-hidden">Buscar e executar comandos</span> <kbd data-apple="⌘K">Ctrl K</kbd>
+      </button>
+      <button class="tool menu-button" type="button" popovertarget="menu" aria-label="Menu com todas as seções">
+  <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path class="menu-lines" d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/><path class="menu-cross" d="m4 4 8 8m0-8-8 8"/></svg> <span class="menu-label">Menu</span>
+</button>
+    </div>
+  </div>
+  <nav class="panel menu" id="menu" popover aria-label="Menu com todas as seções" data-menu>
+  <div>
+  <p class="menu-title" id="menu-carreira">Carreira e pessoas</p>
+  <ul aria-labelledby="menu-carreira">
+    <li><a href="/#trajetoria"><strong>Trajetória</strong> <span>Empresas, papéis e anos</span></a></li>
+<li><a href="/#pessoas"><strong>Lado humano</strong> <span>Ensino, vídeo e mentoria</span></a></li>
+<li><a href="/#comunidade"><strong>Comunidade</strong> <span>Fóruns, aulas e mentoria</span></a></li>
+<li><a href="/#acessibilidade"><strong>Acessibilidade</strong> <span>Tecnologia para todos</span></a></li>
+  </ul>
+</div>
+<div>
+  <p class="menu-title" id="menu-trabalho">Como eu trabalho</p>
+  <ul aria-labelledby="menu-trabalho">
+    <li><a href="/#metodo"><strong>Método</strong> <span>Da hipótese à entrega</span></a></li>
+<li><a href="/#entrega"><strong>Entregas</strong> <span>Ritmo medido em números</span></a></li>
+<li><a href="/#observabilidade"><strong>Observabilidade</strong> <span>Do alerta até a causa</span></a></li>
+<li><a href="/#agentes"><strong>Times agênticos</strong> <span>Do motor ao framework</span></a></li>
+  </ul>
+</div>
+<div>
+  <p class="menu-title" id="menu-criacoes">O que eu crio</p>
+  <ul aria-labelledby="menu-criacoes">
+    <li><a href="/#projetos"><strong>Projetos</strong> <span>Produtos e pesquisa</span></a></li>
+<li><a href="/#livro"><strong>Livro</strong> <span>Building Blocks com IA</span></a></li>
+<li><a href="/#conteudo"><strong>Conteúdo</strong> <span>Artigos e palestras</span></a></li>
+<li><a href="/#parceria"><strong>Colaboração</strong> <span>Pesquisa, palestra e código</span></a></li>
+  </ul>
+</div>
+  <button class="menu-ergonomics needs-js" type="button" popovertarget="ergonomia">Ergonomia e acessibilidade</button>
+</nav>
+</header>
+<main id="principal" tabindex="-1">
+<svg class="beam" data-beam aria-hidden="true"><defs><path id="beam-ray" data-ray d=""/></defs>
+<g class="beam-halo"><use href="#beam-ray" stroke-width="88" stroke-opacity="0.016"/>
+<use href="#beam-ray" stroke-width="70" stroke-opacity="0.022"/>
+<use href="#beam-ray" stroke-width="54" stroke-opacity="0.03"/>
+<use href="#beam-ray" stroke-width="40" stroke-opacity="0.042"/>
+<use href="#beam-ray" stroke-width="28" stroke-opacity="0.06"/>
+<use href="#beam-ray" stroke-width="19" stroke-opacity="0.085"/>
+<use href="#beam-ray" stroke-width="12" stroke-opacity="0.14"/>
+<use href="#beam-ray" stroke-width="8" stroke-opacity="0.24"/></g>
+<use class="beam-edge" href="#beam-ray"/>
+<use class="beam-core" href="#beam-ray"/>
+</svg>
+<section class="section access" aria-labelledby="acesso-titulo">
+  <div class="wrap">
+    <h1 id="acesso-titulo">Acesso com curadoria</h1>
+    <p class="lede">Cada pessoa entra sabendo o que vai encontrar e o que fazer com isso.</p>
+    <p class="without-script">O pedido de acesso precisa de JavaScript.</p>
+    <div class="card request" data-request data-item="evolutionary-architecture" data-site-key="0x4AAAAAAHCw-8nYQuXFcneq" data-endpoint="https://parceria.norisilva.workers.dev" data-answered="3 respostas" data-personal="Use o e-⁠mail da empresa ou da universidade."
+data-short="Escreva um pouco mais neste campo."
+data-invalid="Confira os campos: algum está vazio ou incompleto."
+data-unfit="As respostas mudaram de afinidade. Revise as três perguntas."
+data-interaction="Falta um clique: conclua a verificação abaixo."
+data-expired="O link de confirmação venceu. Comece de novo para receber outro."
+data-off="O serviço não respondeu. Tente de novo em alguns minutos."
+data-failed="O serviço não respondeu. Tente de novo em alguns minutos.">
+      <ol class="trail" aria-label="Etapas do pedido">
+  <li data-trail="now" aria-current="step"><span>Repositório</span> <strong data-answer></strong></li>
+<li data-trail="next" ><span>Afinidade</span> <strong data-answer></strong></li>
+<li data-trail="next" ><span>Motivo</span> <strong data-answer></strong></li>
+<li data-trail="next" ><span>Você</span> <strong data-answer></strong></li>
+</ol>
+      <div class="steps">
+        <div class="step" data-step="repository" >
+  <h2 tabindex="-1">Arquitetura evolutiva na prática</h2>
+  <p>Fitness functions que vigiam a arquitetura a cada build.</p>
+  <div class="about">
+    <div>
+  <h3>Tecnologias</h3>
+  <ul class="chips" >
+  <li>Java 21</li>
+<li>Spring Boot</li>
+<li>ArchUnit</li>
+<li>OpenAPI</li>
+<li>k6</li>
+<li>Docker</li>
+</ul>
+</div>
+    <div>
+  <h3>Para aproveitar, ajuda conhecer</h3>
+  <p>Java no dia a dia, testes automatizados e noção de camadas.</p>
+</div>
+    <div>
+  <h3>O que você encontra</h3>
+  <p>Regras de arquitetura escritas como teste, um legado congelado sem travar o código novo e limites para agentes de IA.</p>
+</div>
+    <div>
+  <h3>O combinado</h3>
+  <p>Citar a autoria e não redistribuir o código.</p>
+</div>
+  </div>
+  <p class="conversation-notice"  role="alert" data-status></p>
+  <div class="step-actions needs-js"><button class="button button--primary" type="button" data-go="affinity">Ver se combina comigo</button></div>
+</div>
+<form class="step" data-step="affinity" novalidate hidden>
+  <h2 tabindex="-1">Três perguntas sobre o seu dia a dia</h2>
+  <fieldset class="question">
+  <legend>1. Como o Java aparece no seu trabalho?</legend>
+  <div class="options">
+    <label class="option"><input type="radio" name="java" value="weekly" required> Uso toda semana</label>
+<label class="option"><input type="radio" name="java" value="project" required> Já usei em projeto</label>
+<label class="option"><input type="radio" name="java" value="starting" required> Estou começando</label>
+  </div>
+</fieldset>
+<fieldset class="question">
+  <legend>2. Uma regra de arquitetura quebra o build na véspera da entrega. Qual é o primeiro passo?</legend>
+  <div class="options">
+    <label class="option"><input type="radio" name="rule" value="disable" required> Desligar a regra e seguir</label>
+<label class="option"><input type="radio" name="rule" value="understand" required> Entender a violação com o time</label>
+<label class="option"><input type="radio" name="rule" value="exception" required> Abrir exceção permanente</label>
+  </div>
+</fieldset>
+<fieldset class="question">
+  <legend>3. O que você quer fazer com o código?</legend>
+  <div class="options">
+    <label class="option"><input type="radio" name="use" value="study" required> Estudar e aplicar no time</label>
+<label class="option"><input type="radio" name="use" value="contribute" required> Contribuir</label>
+<label class="option"><input type="radio" name="use" value="product" required> Usar em um produto</label>
+  </div>
+</fieldset>
+  <p class="conversation-notice"  role="alert" data-status></p>
+  <div class="step-actions"><button class="button button--primary" type="submit">Continuar</button> <button class="quiet" type="button" data-go="repository">Voltar</button></div>
+</form>
+<div class="step" data-step="unfit" hidden>
+  <h2 tabindex="-1">Este repositório ainda não é o melhor começo</h2>
+  <p>Ele parte de Java e testes no dia a dia. Por aqui o caminho rende mais agora:</p>
+  <div class="picks">
+    <a class="pick" href="https://medium.com/@eng.nori.silva"><strong>Artigos no Medium</strong> <small>Domain Driven Design e arquitetura evolutiva</small></a>
+    <a class="pick" href="/#parceria"><strong>Mentoria gratuita</strong> <small>Engenharia e liderança técnica</small></a>
+    <a class="pick" href="https://github.com/norisilva?tab=repositories"><strong>Outro repositório</strong> <small>Ver os que estão abertos no GitHub</small></a>
+  </div>
+  <div class="step-actions"><button class="quiet" type="button" data-go="affinity">Voltar</button></div>
+</div>
+<form class="step" data-step="reason" novalidate hidden>
+  <h2 tabindex="-1">Por que este repositório, e por que agora?</h2>
+  <label class="field">Conte o problema que você quer resolver
+    <textarea name="reason" rows="4" minlength="20" maxlength="600" required></textarea>
+  </label>
+  <label class="agreement"><input type="checkbox" name="agreed" required> Vou citar a autoria e não vou redistribuir o código.</label>
+  <div class="step-actions"><button class="button button--primary" type="submit">Continuar</button> <button class="quiet" type="button" data-go="affinity">Voltar</button></div>
+</form>
+<form class="step" data-step="person" novalidate hidden>
+  <h2 tabindex="-1">Confirme seu e-⁠mail para enviar o pedido</h2>
+  <div class="fields">
+    <label class="field field--name">Nome
+  <input name="name" type="text" autocomplete="name" minlength="2" maxlength="80" required >
+</label>
+    <label class="field field--company">Empresa ou instituição
+  <input name="company" type="text" autocomplete="organization" minlength="2" maxlength="120" required >
+</label>
+    <label class="field field--email">E-mail da empresa ou da universidade
+  <input name="email" type="email" autocomplete="email" minlength="6" maxlength="254" required aria-describedby="pedido-nota pedido-aviso">
+</label>
+  </div>
+  <p class="conversation-note" id="pedido-nota">Eu leio cada pedido. A resposta chega neste e-⁠mail, com um link pessoal para ler o código aqui no site.</p>
+  <p class="conversation-notice" id="pedido-aviso" role="alert" data-status></p>
+  <div class="challenge" data-challenge></div>
+  <div class="step-actions"><button class="button button--primary" type="submit">Confirmar o e-⁠mail</button> <button class="quiet" type="button" data-go="reason">Voltar</button></div>
+</form>
+<div class="step" data-step="inbox" hidden>
+  <h2 tabindex="-1">Confira seu e-⁠mail</h2>
+  <p>Um link foi enviado para <strong data-email></strong>. Abra para revisar e enviar o pedido.</p>
+  <div class="step-actions"><button class="quiet" type="button" data-go="person">Corrigir o endereço</button></div>
+</div>
+<form class="step" data-step="review" novalidate hidden>
+  <h2 tabindex="-1">E-mail confirmado. Posso receber o pedido?</h2>
+  <dl class="summary">
+    <div><dt>Motivo</dt> <dd data-summary="reason"></dd></div>
+    <div><dt>Você</dt> <dd data-summary="person"></dd></div>
+    <div><dt>E-mail</dt> <dd data-summary="email"></dd></div>
+  </dl>
+  <p class="conversation-notice"  role="alert" data-status></p>
+  <div class="step-actions"><button class="button button--primary" type="submit">Enviar o pedido</button></div>
+</form>
+<div class="step" data-step="sent" hidden>
+  <h2 tabindex="-1">Pedido enviado</h2>
+  <p>Eu leio cada pedido. A resposta chega no seu e-⁠mail.</p>
+</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Links">
+      <ul class="footer-links">
+        <li><a href="https://github.com/norisilva">GitHub</a></li>
+        <li><a href="https://medium.com/@eng.nori.silva">Medium</a></li>
+        <li><a href="https://www.youtube.com/@eng.norisilva">YouTube</a></li>
+        <li><a href="https://www.linkedin.com/in/norisilva/">LinkedIn</a></li>
+        <li><a href="https://www.hackerrank.com/profile/engnorisilva">HackerRank</a></li>
+        <li><a href="/#parceria">Colaboração</a></li>
+      </ul>
+    </nav>
+    <p class="manifesto">Signatário do <a href="https://manifesto.softwarecraftsmanship.org/" lang="en">Manifesto for Software Craftsmanship</a></p>
+  </div>
+</footer>
+<div class="panel" id="ergonomia" popover autofocus tabindex="-1" role="dialog" aria-labelledby="ergonomia-titulo" data-prefs>
+  <h2 class="panel-title" id="ergonomia-titulo">Ergonomia</h2>
+  <fieldset class="choice">
+  <legend>Tema</legend>
+  <div class="segmented">
+    <label><input type="radio" name="theme" value="dark"> Escuro</label>
+<label><input type="radio" name="theme" value="light"> Claro</label>
+<label><input type="radio" name="theme" value="system"> Sistema</label>
+  </div>
+</fieldset>
+<fieldset class="choice">
+  <legend>Contraste</legend>
+  <div class="segmented">
+    <label><input type="radio" name="contrast" value="standard"> Padrão</label>
+<label><input type="radio" name="contrast" value="more"> Alto contraste (APCA)</label>
+  </div>
+</fieldset>
+<fieldset class="choice">
+  <legend>Movimento</legend>
+  <div class="segmented">
+    <label><input type="radio" name="motion" value="auto"> Automático (SO)</label>
+<label><input type="radio" name="motion" value="reduced"> Reduzido</label>
+  </div>
+</fieldset>
+<fieldset class="choice">
+  <legend>Escala do texto</legend>
+  <div class="segmented">
+    <label><input type="radio" name="scale" value="100"> 100%</label>
+<label><input type="radio" name="scale" value="112"> 112%</label>
+<label><input type="radio" name="scale" value="125"> 125%</label>
+  </div>
+</fieldset>
+</div>
+<dialog class="palette" id="paleta" aria-label="Paleta de comandos" data-palette>
+  <label class="visually-hidden" for="paleta-busca">Buscar seção, projeto, palestra ou ação</label>
+  <input class="palette-input" id="paleta-busca" type="text" role="combobox" aria-expanded="true" aria-controls="paleta-lista" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Buscar seção, projeto, palestra ou ação">
+  <ul class="palette-list" id="paleta-lista" role="listbox" tabindex="-1" aria-label="Resultados"></ul>
+  <p class="palette-empty" role="status" data-empty="Nada encontrado."></p>
+  <p class="palette-keys" aria-hidden="true">
+    <span><kbd>↑</kbd> <kbd>↓</kbd> navegar</span>
+    <span><kbd>Enter</kbd> abrir</span>
+    <span><kbd>Esc</kbd> fechar</span>
+  </p>
+  <template>
+  <a data-find="Seção" href="/#trajetoria">Trajetória</a>
+<a data-find="Seção" href="/#livro">Livro</a>
+<a data-find="Seção" href="/#pessoas">Lado humano</a>
+<a data-find="Seção" href="/#entrega">Ritmo de entrega</a>
+<a data-find="Seção" href="/#metodo">Método</a>
+<a data-find="Seção" href="/#observabilidade">Observabilidade e IA</a>
+<a data-find="Seção" href="/#agentes">Times agênticos</a>
+<a data-find="Seção" href="/#comunidade">Comunidade</a>
+<a data-find="Seção" href="/#acessibilidade">Acessibilidade</a>
+<a data-find="Seção" href="/#projetos">Projetos</a>
+<a data-find="Seção" href="/#conteudo">Conteúdo</a>
+<a data-find="Seção" href="/#parceria">Colaboração</a>
+  <a data-find="Projeto" href="/projetos/squad-engine/">squad-engine</a>
+<a data-find="Projeto" href="/projetos/vic-squad-builder/">Vic Squad Builder</a>
+<a data-find="Projeto" href="/projetos/kalmetra/">Kalmetra</a>
+<a data-find="Projeto" href="/projetos/ultimate-apex/">Ultimate Apex · OpenApex</a>
+<a data-find="Projeto" href="/projetos/dry-engine/">DRY Engine</a>
+  <button type="button" data-find="Ação" data-action="switch-language">Mudar para inglês</button>
+  <a data-find="Ação" href="https://github.com/norisilva">Abrir o GitHub</a>
+  <a data-find="Ação" href="https://www.linkedin.com/in/norisilva/">Abrir o LinkedIn</a>
+  <button type="button" data-find="Ação" data-action="cycle-pref" data-pref="theme" data-supports="(color: light-dark(white, black))">Alternar tema</button>
+<button type="button" data-find="Ação" data-action="cycle-pref" data-pref="contrast" >Alternar contraste</button>
+<button type="button" data-find="Ação" data-action="cycle-pref" data-pref="motion" >Alternar movimento</button>
+<button type="button" data-find="Ação" data-action="cycle-pref" data-pref="scale" >Alternar escala do texto</button>
+</template>
+</dialog>
+<p class="toast" role="status" data-toast-region></p>
+</body>
+</html>

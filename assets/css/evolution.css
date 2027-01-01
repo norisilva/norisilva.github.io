@@ -137,21 +137,12 @@
   stroke-width: 1.3;
 }
 
-.norwright .closed-source {
+.norwright .curated {
   margin-top: 0.9rem;
 }
 
-.norwright .closed-badge .glyph {
+.norwright .curated .glyph {
   color: var(--cool-pale);
-}
-
-.norwright .closed-tip {
-  left: 50%;
-  transform: translate(-50%, 0.35rem);
-}
-
-.norwright .closed-source:is(:hover, :focus-within, .is-open) .closed-tip {
-  transform: translate(-50%, 0);
 }
 
 .empirical {

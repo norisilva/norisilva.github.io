@@ -426,6 +426,28 @@ kbd {
   color: var(--ink);
 }
 
+.curated {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  min-height: 2rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 99px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--cool) 42%, transparent);
+  color: var(--ink);
+  font-size: var(--text-label);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.curated .glyph {
+  width: 0.85rem;
+  height: 0.85rem;
+  color: var(--accent-text);
+}
+
 .soon {
   display: inline-flex;
   align-items: center;
@@ -704,8 +726,7 @@ kbd {
 
 .panel,
 .palette,
-.toast,
-.closed-tip {
+.toast {
   border: 1px solid var(--line);
   background: var(--surface-1);
   box-shadow: 0 1.5rem 4rem var(--shadow);
@@ -1005,6 +1026,10 @@ kbd {
   visibility: visible;
 }
 
+:root[data-scripted] .without-script {
+  display: none;
+}
+
 @container page (max-width: 18.5rem) {
   main .wrap {
     --text-h2: 10cqi;
@@ -1242,8 +1267,7 @@ kbd {
   .button,
   .lang,
   .tool,
-  .closed-badge,
-  .closed-tip,
+  .curated,
   .segmented label:has(:checked) {
     outline: 1px solid CanvasText;
   }
@@ -1275,7 +1299,6 @@ kbd {
   .site-header,
   .needs-js,
   .toast,
-  .closed-tip,
   .burst,
   .beam,
   .core,

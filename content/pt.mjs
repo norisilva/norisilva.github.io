@@ -8,6 +8,7 @@ export default {
   locale: "pt_BR",
   root: "/",
   projectsRoot: "/projetos/",
+  accessPath: "/acesso/",
   meta: {
     title: "Nori Silva · Engenharia de software e liderança técnica",
     description: "Engenharia de software, liderança técnica e times agênticos. 20+ anos em tecnologia, com arquitetura que se testa, observabilidade e pesquisa em IA.",
@@ -29,8 +30,8 @@ export default {
     visitSite: "Visitar o site",
     seeProject: "Ver o projeto",
     seeOnGithub: "Ver no GitHub",
-    closedSource: "Código fechado",
-    closedSourceReason: "Este projeto segue privado por enquanto, depois de alguns casos de uso sem citar a autoria. Talvez volte a ficar aberto no futuro. Se for colega de trabalho ou tiver interesse real no projeto, basta mandar uma mensagem no privado que libero o acesso.",
+    curated: "Acesso com curadoria",
+    askAccess: "Pedir acesso",
     soon: "Em breve",
     to: "a",
     manifesto: { before: "Signatário do", name: "Manifesto for Software Craftsmanship" },
@@ -376,10 +377,10 @@ export default {
     openSource: {
       title: "Outros projetos e estudos",
       items: [
-        { name: "Tychoscope", summary: "Varredura de arquitetura e segurança em Python.", closed: "tip-tychoscope" },
+        { name: "Tychoscope", summary: "Varredura de arquitetura e segurança em Python.", isCurated: true },
         { name: "Open Agnostic Data Platform", summary: "Plataforma de dados independente de nuvem.", url: EXTERNAL.dataPlatform },
-        { name: "Arquitetura evolutiva na prática", summary: "Fitness functions com ArchUnit no build.", closed: "tip-evolutionary-demo" },
-        { name: "CarePulse Hub", summary: "Relatórios de status com motor próprio de IA.", closed: "tip-carepulse" },
+        { name: "Arquitetura evolutiva na prática", summary: "Fitness functions com ArchUnit no build.", isCurated: true, isRequestable: true },
+        { name: "CarePulse Hub", summary: "Relatórios de status com motor próprio de IA.", isCurated: true },
       ],
       all: "Ver todos os repositórios",
     },
@@ -391,8 +392,8 @@ export default {
     talks: {
       title: "Palestras e conteúdo",
       items: [
-        { group: "talk", name: "Arquitetura como Código", summary: "Fitness functions e guardrails para engenheiros seniores.", closed: "tip-talk-architecture" },
-        { group: "talk", name: "Java Streams e Clean Code", summary: "Código Java conciso e legível.", closed: "tip-talk-java-streams" },
+        { group: "talk", name: "Arquitetura como Código", summary: "Fitness functions e guardrails para engenheiros seniores.", isCurated: true, isRequestable: true },
+        { group: "talk", name: "Java Streams e Clean Code", summary: "Código Java conciso e legível.", isCurated: true },
         { group: "content", name: "Estratégico por design: o diagnóstico", summary: "Parte 1 da série no blog de tecnologia do Bradesco.", url: EXTERNAL.strategyDiagnosis },
         { group: "content", name: "Estratégico por design: a virada", summary: "Parte 2 da série no blog de tecnologia do Bradesco.", url: EXTERNAL.strategyTurn },
         { group: "content", name: "Da simplicidade à resiliência", summary: "Artigo no LinkedIn sobre agendamento de tarefas em microsserviços Java.", url: EXTERNAL.resilience },

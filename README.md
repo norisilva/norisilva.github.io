@@ -11,11 +11,12 @@ As páginas são HTML estático, geradas por um script pequeno em Node, sem bibl
 | `content/` | todo o texto do site: `pt.mjs`, `en.mjs`, links, contato e um arquivo por projeto em `projects/` |
 | `build/` | o gerador: `views/` monta o HTML e `drawings/` desenha os SVG |
 | `assets/` | CSS, JavaScript, fonte, imagens e vídeo (uma versão por tema) servidos ao visitante |
-| `cloudflare/conversation/` | serviço da conversa guiada: confere captcha e e-mail, manda as cartas e fala com a agenda |
+| `cloudflare/conversation/` | serviço da conversa guiada e do acesso com curadoria: confere captcha e e-mail, manda as cartas, fala com a agenda e entrega os arquivos do leitor |
 | `google/calendar/` | script que roda na conta Google do dono: lê os horários ocupados e registra os pedidos |
+| `tools/selection/` | comando que confere e envia os arquivos escolhidos para o leitor |
 | `tests/` | conteúdo, idiomas, contraste, arquivos, peso e dados para buscadores |
 
-`index.html`, `en/`, `projetos/` e `sitemap.xml` são gerados. Não edite esses arquivos à mão.
+`index.html`, `en/`, `projetos/`, `acesso/`, `leitor/`, `curriculo/` e `sitemap.xml` são gerados. Não edite esses arquivos à mão.
 
 ## Como trabalhar
 
@@ -69,3 +70,51 @@ Nada é guardado em banco: o pedido viaja cifrado dentro do próprio link de con
 6. **Publicação:** primeiro o serviço, com `npx wrangler deploy`, e logo depois o site. Na ordem contrária, a página diz que mandou o e-mail e nada sai.
 
 Os dias e as horas ficam em `cloudflare/conversation/schedule.js`, e os provedores de e-mail recusados, em `corporate-email.js`.
+
+## Acesso com curadoria
+
+A pessoa pede acesso em `/acesso/`, responde três perguntas, conta o motivo e confirma o e-mail. O dono recebe uma carta com um link para liberar ou recusar. Quem é liberado recebe um link pessoal de 7 dias para `/leitor/`. As duas páginas ficam fora do menu, da busca e do `sitemap.xml`.
+
+O serviço não fala com o GitHub. O leitor mostra só os arquivos que o dono escolheu e enviou ao banco. Cada abertura fica registrada, e o dono pode encerrar o acesso pelo link que recebe ao liberar. Trinta dias depois do prazo, o link do registro vence e uma tarefa diária do serviço apaga do banco o nome, a empresa, o e-mail e as aberturas.
+
+O leitor dificulta a cópia, mas não impede captura de tela, foto nem o repasse do link. Por isso a seleção nunca é o projeto inteiro.
+
+Os textos ficam em `content/access.mjs`, e a apresentação e as perguntas de cada repositório, em `content/repositories.mjs`. Nos itens de `pt.mjs` e `en.mjs`, `isCurated` mostra o selo e `isRequestable` acrescenta "Pedir acesso".
+
+### Preparar o serviço
+
+Sem o banco, o segredo `ACCESS_ANSWERS` ou o limitador `READER_LIMITER`, o acesso responde que está indisponível e a conversa guiada continua funcionando.
+
+Se o `npx` não funcionar, troque `npx wrangler` por `node <pasta do wrangler>/bin/wrangler.js`. Em `cloudflare/conversation`:
+
+1. **Banco:** `npx wrangler d1 create parceria-acesso`. Copie para o `wrangler.toml` os blocos `triggers`, `READER_LIMITER` e `ACCESS_DB` do exemplo, com o identificador que o comando mostrar. Sem o bloco `triggers`, nada é apagado.
+2. **Tabelas:** `npx wrangler d1 execute parceria-acesso --remote --file access/schema.sql`.
+3. **Respostas aceitas:** `npx wrangler secret put ACCESS_ANSWERS`, em uma linha de JSON: `{"<item>":{"<pergunta>":["<resposta>"]}}`. Passa quem acerta duas das três perguntas.
+4. **Serviço:** `npx wrangler deploy`.
+5. **Seleção:** envie os arquivos, como descrito abaixo.
+6. **Site:** publique por último.
+
+### Enviar os arquivos do leitor
+
+O arquivo `tools/selection/selection.local.json` fica fora do repositório e diz o que vai para o leitor, na ordem de leitura:
+
+```json
+{
+  "wrangler": "<pasta do wrangler>/bin/wrangler.js",
+  "config": "<caminho do wrangler.toml>",
+  "database": "parceria-acesso",
+  "items": {
+    "<item>": {
+      "folder": "<pasta do repositório>",
+      "files": [{ "path": "<arquivo>", "group": { "pt": "", "en": "" }, "note": { "pt": "", "en": "" } }]
+    }
+  }
+}
+```
+
+```
+node tools/selection/send.mjs <item>
+node tools/selection/send.mjs <item> --send
+```
+
+O primeiro comando só confere e mostra a lista. O segundo envia e troca a seleção anterior inteira. O conteúdo vem do último commit da pasta. Nada é enviado se houver mudança pendente, arquivo fora do git, arquivo acima de 60 KB ou sinal de segredo, e-mail, telefone ou endereço interno. Nesse caso, aparecem só o arquivo e o tipo do problema.

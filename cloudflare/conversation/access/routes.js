@@ -1,0 +1,99 @@
+import { openPass, sealPass } from "../pass.js";
+import { Refusal, spend } from "../refusal.js";
+import { demand, mailboxOf, readLanguage, readPerson, readText } from "../request.js";
+import { hasAffinity, matchesIn, readAnswers } from "./affinity.js";
+import { accessConfirmationLetter, accessRequestLetter } from "./letters.js";
+import { accessStore } from "./store.js";
+
+const HOUR = 60 * 60 * 1000;
+const CONFIRMATION_LIFE = 4 * HOUR;
+const DECISION_LIFE = 14 * 24 * HOUR;
+const REQUEST_PAGE = Object.freeze({ pt: "/acesso/", en: "/en/access/" });
+
+export const ticketLink = async ({ env, url }, path, content) => `${url.origin}${path}?ticket=${await sealPass(content, env.PASS_SECRET)}`;
+
+async function readPass(body, kind, { env, now }, reason) {
+  const content = await openPass(body.pass, { kind, secret: env.PASS_SECRET, now });
+  if (!content) throw new Refusal(410, reason);
+  return content;
+}
+
+const readRequestPass = (body, context) => readPass(body, "access-request", context, "expired");
+
+async function checkAffinity(body, { env }) {
+  const { answerKey } = env.access;
+  return { fits: hasAffinity(readAnswers(body, answerKey), answerKey) };
+}
+
+function readAccessRequest(body, answerKey) {
+  const choice = readAnswers(body, answerKey);
+  demand(body.agreed === true);
+  const request = { language: readLanguage(body), ...choice, reason: readText(body.reason), ...readPerson(body) };
+  if (!hasAffinity(request, answerKey)) throw new Refusal(422, "unfit");
+  return request;
+}
+
+async function sendConfirmation(body, { env, now, newId, services }) {
+  const request = readAccessRequest(body, env.access.answerKey);
+  if (!(await services.isHuman(String(body.token)))) throw new Refusal(403, "failed");
+  await spend(env.RECIPIENT_LIMITER, mailboxOf(request.email));
+  const pass = await sealPass({ kind: "access-request", until: now + CONFIRMATION_LIFE, id: newId(), request }, env.PASS_SECRET);
+  await services.mail({ to: request.email, ...accessConfirmationLetter(request, `${env.ALLOWED_ORIGIN}${REQUEST_PAGE[request.language]}#pedido=${pass}`) });
+}
+
+const showRequest = async (body, context) => (await readRequestPass(body, context)).request;
+
+async function askOwner(body, context) {
+  const { env, now, services } = context;
+  const { id, request } = await readRequestPass(body, context);
+  const store = accessStore(env.access.database);
+  if (!(await store.register(id, request.item))) return;
+  const link = await ticketLink(context, "/access/decision", { kind: "access-decision", until: now + DECISION_LIFE, id, request });
+  const matches = matchesIn(request, env.access.answerKey);
+  await services.mail({ to: env.OWNER_EMAIL, replyTo: request.email, ...accessRequestLetter(request, matches, link) }).catch(async (error) => {
+    await store.forget(id);
+    throw error;
+  });
+}
+
+async function enterReader(body, context) {
+  const { id } = await readPass(body, "reader", context, "ended");
+  const store = accessStore(context.env.access.database);
+  const grant = await store.activeGrant(id, context.now);
+  if (!grant) throw new Refusal(410, "ended");
+  return { store, grant };
+}
+
+async function showReader(body, context) {
+  const { item, name, email, until } = (await enterReader(body, context)).grant;
+  return { item, name, email, until };
+}
+
+async function showRoute(body, context) {
+  const { store, grant } = await enterReader(body, context);
+  const language = readLanguage(body);
+  const files = await store.route(grant.item);
+  return { files: files.map(({ path, section, note }) => ({ path, section: JSON.parse(section)[language], note: JSON.parse(note)[language] })) };
+}
+
+async function openFile(body, context) {
+  const { store, grant } = await enterReader(body, context);
+  const file = typeof body.path === "string" ? await store.file(grant.item, body.path) : null;
+  if (!file) throw new Refusal(404, "missing");
+  if (!(await store.recordOpening(grant.id, body.path, context.now))) throw new Refusal(429, "pause");
+  return { text: file.text };
+}
+
+const READER_ROUTES = Object.freeze({ "/reader/pass": showReader, "/reader/route": showRoute, "/reader/file": openFile });
+
+const REQUEST_ROUTES = Object.freeze({ "/access/fit": checkAffinity, "/access/confirmation": sendConfirmation, "/access/pass": showRequest, "/access/request": askOwner });
+
+const whenConfigured = (route) => async (body, context) => {
+  if (!context.env.access) throw new Refusal(503, "off");
+  return route(body, context);
+};
+
+export const ACCESS_ROUTES = Object.freeze(Object.fromEntries(Object.entries({ ...REQUEST_ROUTES, ...READER_ROUTES }).map(([path, route]) => [path, whenConfigured(route)])));
+
+export const spendVisit = (path, env, address) =>
+  Object.hasOwn(READER_ROUTES, path) && env.access ? spend(env.access.limiter, address, "pause") : spend(env.LIMITER, address);

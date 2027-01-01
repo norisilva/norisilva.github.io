@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+
 const ENTITIES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
 
 class Markup {
@@ -26,3 +28,8 @@ export const classes = (...names) => names.filter(Boolean).join(" ");
 export const toText = (markup) => markup.text.replace(/^[ \t]*\n/gm, "");
 
 export const html = (strings, ...values) => raw(String.raw({ raw: strings }, ...values.map(render)));
+
+export const inlineScript = (body, type) => ({
+  markup: html`<script${type && html` type="${type}"`}>${raw(body)}</script>`,
+  hash: `sha256-${createHash("sha256").update(body).digest("base64")}`,
+});

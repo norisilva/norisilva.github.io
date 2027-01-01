@@ -1,7 +1,5 @@
-const STAGES = Object.freeze({ subject: 0, message: 1, person: 2, inbox: 2, choice: 3, times: 3, "message-sent": 4, "booking-sent": 4 });
-
-export function conversationSteps(card) {
-  let current = "subject";
+export function conversationSteps(card, stages) {
+  let [current] = Object.keys(stages);
 
   const stepOf = (name) => card.querySelector(`[data-step="${name}"]`);
 
@@ -28,9 +26,9 @@ export function conversationSteps(card) {
   function show(name) {
     current = name;
     for (const step of card.querySelectorAll("[data-step]")) step.hidden = step.dataset.step !== name;
-    markTrail(STAGES[name]);
+    markTrail(stages[name]);
     notify("");
-    stepOf(name).querySelector("h3").focus({ preventScroll: true });
+    stepOf(name).querySelector("h2, h3").focus({ preventScroll: true });
     reveal();
   }
 

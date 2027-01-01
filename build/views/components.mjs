@@ -17,10 +17,8 @@ export const outline = (href, label) => html`<a class="button" href="${href}">${
 export const quiet = (href, label) => html`<a class="quiet" href="${href}">${label}</a>`;
 export const more = (href, label) => html`<a class="more" href="${href}">${label} <span aria-hidden="true">→</span></a>`;
 export const moreOut = (href, label) => html`<a class="more" href="${href}">${label} ${arrowOut}</a>`;
-export const closedSource = (id, t) => html`<span class="closed-source" data-closed-tip>
-  <button class="closed-badge" type="button" aria-describedby="${id}">${lockGlyph} ${t.ui.closedSource}</button>
-  <span class="closed-tip" id="${id}" role="tooltip">${t.ui.closedSourceReason}</span>
-</span>`;
+export const curatedBadge = (t) => html`<span class="curated">${lockGlyph} ${t.ui.curated}</span>`;
+export const curatedAccess = ({ name, isRequestable }, t) => html`${curatedBadge(t)} ${isRequestable && html`<a class="more" href="${t.accessPath}">${t.ui.askAccess} <span class="visually-hidden">${name}</span> <span aria-hidden="true">→</span></a>`}`;
 
 export const logo = (name, size) => html`<span class="${classes("logo", size && `logo--${size}`)}"><img src="/assets/img/logos/${name}.svg" alt="" width="36" height="36" loading="lazy" decoding="async"></span>`;
 

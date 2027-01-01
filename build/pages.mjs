@@ -1,17 +1,22 @@
+import access from "../content/access.mjs";
 import en from "../content/en.mjs";
 import { OWNER, SITE } from "../content/links.mjs";
 import { projects } from "../content/projects/index.mjs";
 import pt from "../content/pt.mjs";
+import { EVOLUTIONARY_ARCHITECTURE, REPOSITORIES } from "../content/repositories.mjs";
 import resume from "../content/resume.mjs";
 import { toText } from "./html.mjs";
 import { createStamp } from "./stamp.mjs";
 import { homeData, projectData } from "./structured-data.mjs";
+import { accessPage } from "./views/access.mjs";
 import { document } from "./views/document.mjs";
 import { home } from "./views/home/index.mjs";
 import { projectPage } from "./views/project/index.mjs";
+import { readerPage } from "./views/reader.mjs";
 import { resumePage } from "./views/resume.mjs";
 
 const LANGUAGES = { pt, en };
+const REQUESTED = EVOLUTIONARY_ARCHITECTURE;
 
 const shareOf = (name, alt) => ({ image: `/assets/img/share/${name}.jpg`, alt });
 
@@ -30,7 +35,7 @@ function homePage(language, context) {
     path: t.root,
     title: t.meta.title,
     description: t.meta.description,
-    styles: ["drawings", "home", "book", "people", "evolution"],
+    styles: ["drawings", "home", "steps", "book", "people", "evolution"],
     share: shareOf(`home-${language}`, `${OWNER}: ${t.hero.title}`),
     type: "profile",
     structuredData: homeData(t),
@@ -55,13 +60,39 @@ function projectPageOf(project, language, context) {
   return { path: page.path, html: toText(document({ ...page, structuredData: projectData(page), main: projectPage(page) })) };
 }
 
-function pagesIn(language, stamped) {
-  const t = LANGUAGES[language];
-  const other = language === "pt" ? en : pt;
-  const localized = projects.map((project) => localize(project, language));
-  const context = { t, other, projects: localized, stamped };
-  return [homePage(language, context), ...localized.map((project) => projectPageOf(project, language, context))];
+function requestPageOf(language, context) {
+  const { request: texts } = access[language];
+  const page = {
+    ...context,
+    paths: { pt: access.pt.request.path, en: access.en.request.path },
+    path: texts.path,
+    title: texts.meta.title,
+    description: texts.meta.description,
+    robots: "noindex",
+    styles: ["steps", "access"],
+    script: "access",
+    share: shareOf(`home-${language}`, texts.heading),
+    type: "website",
+  };
+  return { path: page.path, html: toText(document({ ...page, main: accessPage({ ...page, texts, item: REQUESTED, repository: REPOSITORIES[REQUESTED][language] }) })) };
 }
+
+function readerPageOf(language, { t, stamped }) {
+  const { reader: texts } = access[language];
+  const names = Object.fromEntries(Object.entries(REPOSITORIES).map(([item, repository]) => [item, repository[language].name]));
+  return { path: texts.path, html: toText(readerPage({ t, texts, names, stamped })) };
+}
+
+function contextOf(language, stamped) {
+  const other = language === "pt" ? en : pt;
+  return { t: LANGUAGES[language], other, projects: projects.map((project) => localize(project, language)), stamped };
+}
+
+function pagesIn(language, context) {
+  return [homePage(language, context), ...context.projects.map((project) => projectPageOf(project, language, context))];
+}
+
+const unlistedIn = (language, context) => [requestPageOf(language, context), readerPageOf(language, context)];
 
 const alternateLink = (language, path) => `    <xhtml:link rel="alternate" hreflang="${language}" href="${SITE}${path}"/>`;
 
@@ -79,9 +110,10 @@ ${entries.join("\n")}
 
 export function renderSite(root) {
   const stamped = createStamp(root);
-  const portuguese = pagesIn("pt", stamped);
-  const english = pagesIn("en", stamped);
-  const unlisted = { path: resume.path, html: toText(resumePage({ resume, stamped })) };
-  const documents = [...portuguese, ...english, unlisted].map(({ path, html }) => ({ file: fileOf(path), text: html }));
+  const contexts = { pt: contextOf("pt", stamped), en: contextOf("en", stamped) };
+  const portuguese = pagesIn("pt", contexts.pt);
+  const english = pagesIn("en", contexts.en);
+  const curriculum = { path: resume.path, html: toText(resumePage({ resume, stamped })) };
+  const documents = [...portuguese, ...english, ...unlistedIn("pt", contexts.pt), ...unlistedIn("en", contexts.en), curriculum].map(({ path, html }) => ({ file: fileOf(path), text: html }));
   return [...documents, { file: "sitemap.xml", text: sitemap(portuguese, english) }];
 }
