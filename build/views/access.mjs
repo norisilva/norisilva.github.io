@@ -31,7 +31,7 @@ const choiceStep = ({ texts: { choice }, repositories }) => step({
   ${notice()}`,
 });
 
-const repositoryStep = ({ repository: labels, deal, paths }, { item, name, summary, technologies, helps, finds }) => step({
+const repositoryStep = ({ repository: labels, deal, paths }, { item, name, summary, technologies, helps, finds, install }) => step({
   name: `repository/${item}`,
   id: item,
   heading: heading(name),
@@ -42,10 +42,12 @@ const repositoryStep = ({ repository: labels, deal, paths }, { item, name, summa
     ${part(labels.helps, html`<p>${helps}</p>`)}
     ${part(labels.finds, html`<p>${finds}</p>`)}
     ${part(labels.deal, html`<p>${deal}</p>`)}
+    ${install && part(labels.install.title, html`<p><code>${install}</code></p>
+  <p>${labels.install.text}</p>`)}
   </div>
   <div class="paths needs-js">
-    <h3>${paths.title}</h3>
-    <div class="picks">${pathButton("affinity", paths.read)} ${pathButton("plan", paths.use)}</div>
+    ${!install && html`<h3>${paths.title}</h3>`}
+    <div class="picks">${pathButton("affinity", paths.read)} ${!install && pathButton("plan", paths.use)}</div>
   </div>
   <div class="step-actions"><a class="quiet" href="#${CHOICE_ID}">${labels.others}</a></div>`,
 });

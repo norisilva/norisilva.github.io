@@ -18,7 +18,7 @@ export const isCopy = ({ mode }) => mode === "use";
 
 export async function readCopyRequest(body, { database, signingKey }) {
   const { item, mode } = body;
-  demand(typeof item === "string" && Object.hasOwn(REPOSITORIES, item) && body.agreed === true);
+  demand(typeof item === "string" && Object.hasOwn(REPOSITORIES, item) && !REPOSITORIES[item].pt.install && body.agreed === true);
   const request = { language: readLanguage(body), mode, item, place: readText(body.place), change: readText(body.change), ...readPerson(body) };
   if (!signingKey || !(await copyStore(database).hasPackage(item))) throw new Refusal(503, "off");
   return request;

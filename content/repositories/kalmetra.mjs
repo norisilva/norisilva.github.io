@@ -1,5 +1,6 @@
 import { frequency, purpose } from "./questions.mjs";
 
+const install = "pip install kalmetra";
 const technologies = ["Python", "TypeScript", "FastAPI", "SQLite", "OpenAPI"];
 
 export default {
@@ -7,6 +8,7 @@ export default {
     name: "Kalmetra",
     summary: "Telemetria que vira alerta por som e na tela, com replay determinístico.",
     technologies,
+    install,
     finds: "O módulo de acessibilidade por dentro: alertas com prazo e prioridade, preferências de cada pessoa e testes que protegem as camadas.",
     helps: "Python ou TypeScript e noção de dados em tempo real.",
     base: "Ele parte de dados em tempo real.",
@@ -24,6 +26,7 @@ export default {
     name: "Kalmetra",
     summary: "Telemetry that becomes alerts by sound and on screen, with deterministic replay.",
     technologies,
+    install,
     finds: "The accessibility module from the inside: alerts with deadline and priority, each person's preferences, and tests that protect the layers.",
     helps: "Python or TypeScript and a sense of real-time data.",
     base: "It builds on real-time data.",

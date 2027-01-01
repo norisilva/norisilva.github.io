@@ -74,7 +74,7 @@ Os dias e as horas ficam em `cloudflare/conversation/schedule.js`, e os provedor
 
 ## Acesso com curadoria
 
-A pessoa escolhe um repositório em `/acesso/`, responde três perguntas, conta o motivo e confirma o e-mail. O dono recebe uma carta com um link para liberar ou recusar. Quem é liberado recebe um link pessoal de 7 dias para `/leitor/`. Quem quer usar o projeto de verdade não responde às perguntas: conta o plano de uso, aceita a licença e, se for liberado, recebe um link de 7 dias para `/copia/`, onde baixa a própria cópia. As três páginas ficam fora do menu, da busca e do `sitemap.xml`.
+A pessoa escolhe um repositório em `/acesso/`, responde três perguntas, conta o motivo e confirma o e-mail. O dono recebe uma carta com um link para liberar ou recusar. Quem é liberado recebe um link pessoal de 7 dias para `/leitor/`. Quem quer usar o projeto de verdade não responde às perguntas: conta o plano de uso, aceita a licença e, se for liberado, recebe um link de 7 dias para `/copia/`, onde baixa a própria cópia. Repositório com `install` já tem instalação pública: mostra o comando e só oferece a leitura. As três páginas ficam fora do menu, da busca e do `sitemap.xml`.
 
 O serviço não fala com o GitHub. O leitor mostra só os arquivos que o dono escolheu e enviou ao banco. Cada abertura fica registrada, e o dono pode encerrar o acesso pelo link que recebe ao liberar. Trinta dias depois do prazo, o link do registro vence e uma tarefa diária do serviço apaga do banco o nome, a empresa, o e-mail e as aberturas.
 

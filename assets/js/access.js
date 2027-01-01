@@ -25,6 +25,8 @@ function startRequest(card) {
   const show = (name) => steps.show(stepNamed(name));
   const repositoryName = () => steps.stepOf(stepNamed("repository")).querySelector("h2").textContent;
 
+  const offersCopy = () => Boolean(steps.stepOf(stepNamed("repository")).querySelector('[data-go="plan"]'));
+
   const isBusy = () => card.dataset.busy === "true";
 
   const recoveries = {
@@ -71,7 +73,7 @@ function startRequest(card) {
 
   const submissions = {
     async affinity(answers) {
-      if (answers.use === "product") {
+      if (answers.use === "product" && offersCopy()) {
         enter("plan");
         return;
       }

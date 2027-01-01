@@ -14,7 +14,7 @@ const PATIENCE_MS = 10000;
 const MINUTE = 60 * 1000;
 const PERSON = { name: "Ana Exemplo", company: "Empresa Exemplo", email: "ana@empresa-exemplo.com.br" };
 const REASON = "Meu time tem 12 serviços e as camadas vêm se misturando.";
-const ANSWERS = { [ITEM]: { java: ["starting", "project"], rule: ["exception"], use: ["study", "product"] } };
+const ANSWERS = { kalmetra: { stream: ["weekly"], late: ["play"], use: ["study"] }, [ITEM]: { java: ["starting", "project"], rule: ["exception"], use: ["study", "product"] } };
 const JAVA = `package exemplo;\n\n@Teste\nclass Regra {\n\n    static final String NOME = "<b>dominio</b>"; // nota\n${"    void passo() {}\n".repeat(60)}}\n`;
 const FILES = [
   ["src/test/java/br/exemplo/arquitetura/Regra.java", "As regras", "Comece por aqui.", JAVA],
@@ -163,6 +163,17 @@ describe("o acesso na tela, com o Chrome", { skip: !chromePath && "Chrome não e
     await page.click('[data-step="plan"] [data-go="repository"]');
     await page.click(`[data-step="repository/${ITEM}"] [data-go="affinity"]`);
     assert.equal(await page.run(() => document.querySelectorAll("[data-trail] span")[1].textContent), "Afinidade");
+  });
+
+  test("no projeto com instalação pública, a resposta sobre produto segue as perguntas", async () => {
+    const { openRequest, origin } = await stage();
+    const page = await openRequest(`${origin}/acesso/#kalmetra`);
+    await page.isAt("repository/kalmetra");
+    await page.click('[data-step="repository/kalmetra"] [data-go="affinity"]');
+    for (const choice of ["stream", "late"]) await page.click(`[data-step="affinity/kalmetra"] [name="${choice}"]`);
+    await page.click('[data-step="affinity/kalmetra"] [value="product"]');
+    await page.click('[data-step="affinity/kalmetra"] [type="submit"]');
+    await page.isAt("reason");
   });
 
   test("a cópia mostra o registro, confere a assinatura e baixa com o registro dentro", async () => {

@@ -68,7 +68,7 @@ test("quem quer usar conta o plano, sem perguntas, e confirma só o que escreveu
 });
 
 test("o pedido de uso confere item, plano, licença e e-mail", async () => {
-  for (const [change, status] of [[{ item: "outro" }, 422], [{ mode: "constructor" }, 422], [{ place: "" }, 422], [{ change: "curto" }, 422], [{ agreed: false }, 422], [{ email: "ana@gmail.com" }, 422]]) {
+  for (const [change, status] of [[{ item: "outro" }, 422], [{ item: "kalmetra" }, 422], [{ mode: "constructor" }, 422], [{ place: "" }, 422], [{ change: "curto" }, 422], [{ agreed: false }, 422], [{ email: "ana@gmail.com" }, 422]]) {
     const { post, world } = scene();
     assert.equal((await post("/access/confirmation", { ...REQUEST, token: "ficha", ...change })).status, status, JSON.stringify(change));
     assert.equal(world.letters.length, 0);

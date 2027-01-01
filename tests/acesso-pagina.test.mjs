@@ -44,11 +44,19 @@ for (const language of ["pt", "en"]) {
     });
   }
 
-  test(`cada repositório oferece ler ou usar, e o plano mostra a licença e avisa do registro em ${language}`, () => {
-    for (const item of ITEMS) assert.deepEqual(attributeValues(stepOf(html, `repository/${item}`), "data-go"), ["affinity", "plan"], item);
+  test(`cada repositório oferece ler ou usar, o que já tem instalação pública só oferece ler, e o plano mostra a licença e avisa do registro em ${language}`, () => {
+    for (const item of ITEMS) assert.deepEqual(attributeValues(stepOf(html, `repository/${item}`), "data-go"), REPOSITORIES[item].pt.install ? ["affinity"] : ["affinity", "plan"], item);
     const plan = stepOf(html, "plan");
     assert.ok(attributeValues(plan, "href").includes("https://www.apache.org/licenses/LICENSE-2.0"));
     assert.match(visibleText(plan), { pt: /registrada, sem prazo, com seu nome, empresa e e-.?mail/, en: /registered, with no end date, with your name, company and email/ }[language]);
+  });
+
+  test(`só o Kalmetra mostra como instalar na hora, sem pedido, em ${language}`, () => {
+    const withInstall = ITEMS.filter((item) => stepOf(html, `repository/${item}`).includes("pip install"));
+    assert.deepEqual(withInstall, ["kalmetra"]);
+    const presentation = stepOf(html, "repository/kalmetra");
+    assert.ok(presentation.includes("<code>pip install kalmetra</code>"));
+    assert.match(visibleText(presentation), { pt: /Não precisa pedir/, en: /No request needed/ }[language]);
   });
 
   test(`a página da cópia traz os três estados, com os dados em branco, em ${language}`, () => {

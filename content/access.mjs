@@ -14,7 +14,7 @@ export default {
       useSteps: ["Repositório", "Caminho", "Plano de uso", "Você"],
       ui: { next: "Continuar", back: "Voltar" },
       choice: { title: "Qual repositório você quer conhecer por dentro?" },
-      repository: { technologies: "Tecnologias", finds: "O que você encontra", helps: "Para aproveitar, ajuda conhecer", deal: "O combinado da leitura", others: "Outro repositório" },
+      repository: { technologies: "Tecnologias", finds: "O que você encontra", helps: "Para aproveitar, ajuda conhecer", deal: "O combinado da leitura", install: { title: "Para usar agora", text: "Não precisa pedir." }, others: "Outro repositório" },
       deal: "Citar a autoria e não redistribuir o código.",
       paths: {
         title: "O que você quer fazer?",
@@ -120,7 +120,7 @@ export default {
       useSteps: ["Repository", "Path", "Plan", "You"],
       ui: { next: "Continue", back: "Back" },
       choice: { title: "Which repository would you like to see from the inside?" },
-      repository: { technologies: "Technologies", finds: "What you will find", helps: "To make the most of it, it helps to know", deal: "The reading agreement", others: "Another repository" },
+      repository: { technologies: "Technologies", finds: "What you will find", helps: "To make the most of it, it helps to know", deal: "The reading agreement", install: { title: "To use it now", text: "No request needed." }, others: "Another repository" },
       deal: "Credit the author and do not redistribute the code.",
       paths: {
         title: "What do you want to do?",
