@@ -28,6 +28,14 @@ const NEVER_SENT = [
   /(?:^|\/)(?:start|stop|run|up|install|setup|deploy|build|subir|parar|rodar|instalar|publicar)\.(?:sh|py|js|mjs)$/i,
 ];
 
+const KEY_FILES = [
+  /(?:^|\/)\.env(?!\.(?:example|sample|template)$)(?:\.[^/]*)?$/i,
+  /\.(?:pem|key|p12|pfx|jks|keystore)$/i,
+  /(?:^|\/)(?:id_(?:rsa|dsa|ecdsa|ed25519)|credentials|secrets?)(?:\.(?:json|ya?ml|toml|txt|env))?$/i,
+];
+
+export const isKeyFile = (path) => KEY_FILES.some((rule) => rule.test(path));
+
 export const isNeverSent = (path) => NEVER_SENT.some((rule) => rule.test(path));
 
 export const findingsIn = (text) => [...SECRETS, ...PERSONAL].filter(([, rule]) => rule.test(text)).map(([kind]) => kind);

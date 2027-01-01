@@ -7,7 +7,7 @@ const LANGUAGES = ["pt", "en"];
 
 export class Problem extends Error {}
 
-const gitIn = (folder) => (...command) => execFileSync("git", ["--no-optional-locks", "-C", folder, ...command], { stdio: ["ignore", "pipe", "pipe"], maxBuffer: 64 * 1024 * 1024 });
+export const gitIn = (folder) => (...command) => execFileSync("git", ["--no-optional-locks", "-C", folder, ...command], { stdio: ["ignore", "pipe", "pipe"], maxBuffer: 64 * 1024 * 1024 });
 
 const isWritten = (texts) => LANGUAGES.every((language) => typeof texts?.[language] === "string" && texts[language].trim());
 

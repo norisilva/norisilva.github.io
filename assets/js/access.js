@@ -3,19 +3,25 @@ import { Refusal, clearAddress, conversationService, receivedPass } from "./conv
 import { conversationSteps } from "./conversation-steps.js";
 import { readForm } from "./step-form.js";
 
-const STAGES = Object.freeze({ choice: 0, repository: 0, affinity: 1, unfit: 1, reason: 2, person: 3, inbox: 3, review: 3, sent: 4 });
+const STAGES = Object.freeze({ choice: 0, repository: 0, affinity: 1, unfit: 1, reason: 2, plan: 2, person: 3, inbox: 3, review: 3, sent: 4 });
 const PASS_NAME = "pedido";
 const ITEM_STEPS = ["repository", "affinity"];
+const PATHS = Object.freeze({ affinity: "read", plan: "use" });
+const DETAILS = Object.freeze({ read: "reason", use: "plan" });
 
 function startRequest(card) {
-  const { endpoint, siteKey, answered } = card.dataset;
+  const { endpoint, siteKey, answered, used } = card.dataset;
+  const labels = { read: JSON.parse(card.dataset.readSteps), use: JSON.parse(card.dataset.useSteps) };
   const call = conversationService(endpoint);
   const steps = conversationSteps(card, STAGES);
-  const request = { language: document.documentElement.lang.slice(0, 2) };
+  const request = { language: document.documentElement.lang.slice(0, 2), mode: "read" };
   let pass = "";
   let verification = new AbortController();
 
-  const stepNamed = (name) => (ITEM_STEPS.includes(name) ? `${name}/${request.item}` : name);
+  function stepNamed(name) {
+    if (name === "details") return DETAILS[request.mode];
+    return ITEM_STEPS.includes(name) ? `${name}/${request.item}` : name;
+  }
   const show = (name) => steps.show(stepNamed(name));
   const repositoryName = () => steps.stepOf(stepNamed("repository")).querySelector("h2").textContent;
 
@@ -26,7 +32,7 @@ function startRequest(card) {
       clearAddress();
       show("choice");
     },
-    cancelled: () => show("reason"),
+    cancelled: () => show("details"),
     unfit: () => show("affinity"),
   };
 
@@ -46,13 +52,29 @@ function startRequest(card) {
   const showAnswers = (texts) => texts.forEach((text, stage) => steps.answer(stage, text));
 
   function choose(item) {
-    if (item !== request.item) steps.stepOf("reason").reset();
+    if (item !== request.item) for (const name of Object.values(DETAILS)) steps.stepOf(name).reset();
     request.item = item;
     for (const base of card.querySelectorAll("[data-base]")) base.hidden = base.dataset.base !== item;
   }
 
+  function take(mode) {
+    request.mode = mode;
+    steps.rename(labels[mode]);
+    steps.answer(1, mode === "use" ? used : "");
+    steps.answer(2, "");
+  }
+
+  function enter(name) {
+    if (PATHS[name]) take(PATHS[name]);
+    show(name);
+  }
+
   const submissions = {
     async affinity(answers) {
+      if (answers.use === "product") {
+        enter("plan");
+        return;
+      }
       const { fits } = await call("access/fit", { item: request.item, answers });
       Object.assign(request, { answers });
       if (fits) steps.answer(1, answered);
@@ -61,6 +83,11 @@ function startRequest(card) {
     async reason({ reason }) {
       Object.assign(request, { reason, agreed: true });
       steps.answer(2, reason);
+      show("person");
+    },
+    async plan({ place, change }) {
+      Object.assign(request, { place, change, agreed: true });
+      steps.answer(2, place);
       show("person");
     },
     async person(person) {
@@ -107,22 +134,30 @@ function startRequest(card) {
       verification.abort(new Refusal("cancelled"));
       return;
     }
-    show(go);
+    enter(go);
+  }
+
+  function summarize(field, text) {
+    const value = card.querySelector(`[data-summary="${field}"]`);
+    value.textContent = text ?? "";
+    value.parentElement.hidden = !text;
   }
 
   async function restore() {
     const confirmed = await call("access/pass", { pass });
     clearAddress();
-    const { item, reason, name, company, email } = confirmed;
+    const { item, mode = "read", reason, place, change, name, company, email } = confirmed;
     choose(item);
+    take(mode);
     const person = `${name}, ${company}`;
-    showAnswers([repositoryName(), answered, reason, person]);
-    for (const [field, text] of Object.entries({ repository: repositoryName(), reason, person, email })) card.querySelector(`[data-summary="${field}"]`).textContent = text;
+    showAnswers([repositoryName(), mode === "use" ? used : answered, reason ?? place, person]);
+    for (const [field, text] of Object.entries({ repository: repositoryName(), reason, place, change, person, email })) summarize(field, text);
     show("review");
   }
 
   function openRepository(item) {
     choose(item);
+    take("read");
     showAnswers([repositoryName(), "", "", ""]);
     show("repository");
   }

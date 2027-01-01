@@ -1,6 +1,7 @@
 import { openPass, sealPass } from "../pass.js";
 import { isDelivered, unlessRefused } from "../refusal.js";
 import { matchesIn } from "./affinity.js";
+import { discardCopy, isCopy, issueCopy } from "./copies.js";
 import { declinedLetter, grantedLetter, logLetter } from "./letters.js";
 import { accessQuestionPage, answeredPage, grantedPage, logPage, missingLogPage, offPage, refusedPage, undonePage } from "./owner-pages.js";
 import { RETENTION } from "./retention.js";
@@ -31,13 +32,16 @@ async function grant({ id, request }, store, context) {
   return grantedPage({ until, log });
 }
 
-async function decline({ id, request }, store, { services }) {
+async function decline({ id, request }, store, { env, services }) {
   if (!(await store.decline(id))) return answeredPage();
+  if (isCopy(request)) await discardCopy(id, env.access.database);
   await mailOrReopen(store, id, services.mail({ to: request.email, once: `declined/${id}`, ...declinedLetter(request) }));
   return refusedPage();
 }
 
-const DECISIONS = new Map([["accept", grant], ["decline", decline]]);
+const accept = (ticket, store, context) => (isCopy(ticket.request) ? issueCopy(ticket, context) : grant(ticket, store, context));
+
+const DECISIONS = new Map([["accept", accept], ["decline", decline]]);
 
 async function answerDecision(ticket, choice, store, context) {
   if (!(await store.isPending(ticket.id))) return answeredPage();

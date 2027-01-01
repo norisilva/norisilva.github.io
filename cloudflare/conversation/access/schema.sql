@@ -27,3 +27,31 @@ CREATE TABLE openings (
 );
 
 CREATE INDEX openings_by_grant ON openings (grant_id, opened_at);
+
+CREATE TABLE packages (
+  item TEXT PRIMARY KEY,
+  hash TEXT NOT NULL,
+  version TEXT NOT NULL,
+  pieces INTEGER NOT NULL
+);
+
+CREATE TABLE package_parts (
+  hash TEXT NOT NULL,
+  position INTEGER NOT NULL,
+  bytes TEXT NOT NULL,
+  PRIMARY KEY (hash, position)
+);
+
+CREATE TABLE copies (
+  number INTEGER PRIMARY KEY AUTOINCREMENT,
+  id TEXT NOT NULL UNIQUE,
+  item TEXT NOT NULL,
+  hash TEXT NOT NULL,
+  version TEXT NOT NULL,
+  pieces INTEGER NOT NULL,
+  name TEXT NOT NULL,
+  company TEXT NOT NULL,
+  email TEXT NOT NULL,
+  issued_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL
+);

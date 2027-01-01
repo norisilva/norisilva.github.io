@@ -16,6 +16,12 @@ const TEXTS = Object.freeze({
       action: "Abrir o leitor",
       note: `O link é pessoal e vale até ${day}. O combinado: citar a autoria e não redistribuir o código.`,
     }),
+    copy: ({ person, item, number, day }) => ({
+      subject: "Sua cópia está pronta",
+      lines: [`Olá, ${person}.`, `A cópia nº ${number} de ${item} está registrada em seu nome. Você pode usar, modificar e refazer, mantendo a referência e a licença.`],
+      action: "Baixar a minha cópia",
+      note: `O link é pessoal e vale até ${day}.`,
+    }),
     declined: ({ person, item }) => ({
       subject: "Sobre o seu pedido de acesso",
       lines: [`Olá, ${person}.`, `Obrigado pelo interesse em ${item}. Desta vez o acesso não será liberado.`, "Nori Silva"],
@@ -35,6 +41,12 @@ const TEXTS = Object.freeze({
       action: "Open the reader",
       note: `The link is personal and valid until ${day}. The agreement: credit the author and do not redistribute the code.`,
     }),
+    copy: ({ person, item, number, day }) => ({
+      subject: "Your copy is ready",
+      lines: [`Hello, ${person}.`, `Copy no. ${number} of ${item} is registered in your name. You may use, modify and rebuild it, keeping the reference and the license.`],
+      action: "Download my copy",
+      note: `The link is personal and valid until ${day}.`,
+    }),
     declined: ({ person, item }) => ({
       subject: "About your access request",
       lines: [`Hello, ${person}.`, `Thank you for your interest in ${item}. Access will not be granted this time.`, "Nori Silva"],
@@ -48,7 +60,11 @@ export const nameOf = (item, language = "pt") => REPOSITORIES[item][language].na
 
 export const dayOf = (instant, language = "pt") => new Intl.DateTimeFormat(TEXTS[language].locale, { day: "numeric", month: "long", timeZone: TIME_ZONE }).format(instant);
 
-export const accessTitle = ({ name, company }) => `Pedido de acesso: ${name}, ${company}`;
+const NUMBER_LENGTH = 4;
+
+export const copyNumber = (number) => String(number).padStart(NUMBER_LENGTH, "0");
+
+export const accessTitle = ({ mode, name, company }) => `Pedido de ${mode === "use" ? "cópia" : "acesso"}: ${name}, ${company}`;
 
 const withAction = ({ action: label, ...texts }, href) => letter({ ...texts, action: { href, label } });
 
@@ -58,9 +74,13 @@ export const accessConfirmationLetter = ({ language, item }, href) => withAction
 
 export const grantedLetter = (request, until, href) => withAction(TEXTS[request.language].granted({ ...personIn(request), day: dayOf(until, request.language) }), href);
 
+export const copyLetter = (request, number, until, href) => withAction(TEXTS[request.language].copy({ ...personIn(request), number: copyNumber(number), day: dayOf(until, request.language) }), href);
+
 export const declinedLetter = (request) => letter(TEXTS[request.language].declined(personIn(request)));
 
-export function requestSummary({ item, answers, reason, email }, matches) {
+const copySummary = ({ item, place, change, email }) => [nameOf(item), `Onde vai usar: ${place}`, `O que vai aproveitar e mudar: ${change}`, `E-mail confirmado: ${email}`];
+
+function readingSummary({ item, answers, reason, email }, matches) {
   const { questions } = REPOSITORIES[item].pt;
   return [
     nameOf(item),
@@ -70,6 +90,8 @@ export function requestSummary({ item, answers, reason, email }, matches) {
     `E-mail confirmado: ${email}`,
   ];
 }
+
+export const requestSummary = (request, matches) => (request.mode === "use" ? copySummary(request) : readingSummary(request, matches));
 
 export const accessRequestLetter = (request, matches, href) =>
   letter({
@@ -85,4 +107,11 @@ export const logLetter = (request, until, href) =>
     lines: [`${nameOf(request.item)}, até ${dayOf(until)}.`],
     action: { href, label: "Ver o registro" },
     note: "A página mostra o que a pessoa abriu e permite encerrar o acesso.",
+  });
+
+export const copyNoticeLetter = (request, number) =>
+  letter({
+    subject: `Cópia nº ${copyNumber(number)}: ${request.name}, ${request.company}`,
+    lines: copySummary(request),
+    note: "O registro fica no banco do serviço.",
   });

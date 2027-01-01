@@ -9,6 +9,7 @@ import { toText } from "./html.mjs";
 import { createStamp } from "./stamp.mjs";
 import { homeData, projectData } from "./structured-data.mjs";
 import { accessPage } from "./views/access.mjs";
+import { copyPage } from "./views/copy.mjs";
 import { document } from "./views/document.mjs";
 import { home } from "./views/home/index.mjs";
 import { projectPage } from "./views/project/index.mjs";
@@ -61,21 +62,21 @@ function projectPageOf(project, language, context) {
 
 const repositoriesIn = (language) => Object.entries(REPOSITORIES).map(([item, texts]) => ({ item, ...texts[language] }));
 
-function requestPageOf(language, context) {
-  const { request: texts } = access[language];
+function formPageOf(language, context, { name, script, view }) {
+  const texts = access[language][name];
   const page = {
     ...context,
-    paths: { pt: access.pt.request.path, en: access.en.request.path },
+    paths: { pt: access.pt[name].path, en: access.en[name].path },
     path: texts.path,
     title: texts.meta.title,
     description: texts.meta.description,
     robots: "noindex",
     styles: ["steps", "access"],
-    script: "access",
+    script,
     share: shareOf(`home-${language}`, texts.heading),
     type: "website",
   };
-  return { path: page.path, html: toText(document({ ...page, main: accessPage({ ...page, texts, repositories: repositoriesIn(language) }) })) };
+  return { path: page.path, html: toText(document({ ...page, main: view({ ...page, texts, repositories: repositoriesIn(language) }) })) };
 }
 
 function readerPageOf(language, { t, stamped }) {
@@ -93,7 +94,7 @@ function pagesIn(language, context) {
   return [homePage(language, context), ...context.projects.map((project) => projectPageOf(project, language, context))];
 }
 
-const unlistedIn = (language, context) => [requestPageOf(language, context), readerPageOf(language, context)];
+const unlistedIn = (language, context) => [formPageOf(language, context, { name: "request", script: "access", view: accessPage }), formPageOf(language, context, { name: "copy", script: "copy", view: copyPage }), readerPageOf(language, context)];
 
 const alternateLink = (language, path) => `    <xhtml:link rel="alternate" hreflang="${language}" href="${SITE}${path}"/>`;
 

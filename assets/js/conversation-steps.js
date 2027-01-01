@@ -14,7 +14,7 @@ export function conversationSteps(card, stages) {
     const place = stepOf(current).querySelector("[data-status]");
     if (place) place.textContent = card.dataset[reason] ?? "";
     const email = card.querySelector('[name="email"]');
-    email.setAttribute("aria-invalid", String(reason === "personal"));
+    email?.setAttribute("aria-invalid", String(reason === "personal"));
     if (reason === "personal") email.focus();
   }
 
@@ -36,9 +36,15 @@ export function conversationSteps(card, stages) {
     reveal();
   }
 
+  function rename(labels) {
+    card.querySelectorAll("[data-trail] span").forEach((label, index) => {
+      label.textContent = labels[index];
+    });
+  }
+
   function answer(stage, text) {
     card.querySelectorAll("[data-answer]")[stage].textContent = text;
   }
 
-  return { stepOf, place, show, reveal, notify, answer, current: () => current };
+  return { stepOf, place, show, reveal, notify, rename, answer, current: () => current };
 }

@@ -15,7 +15,7 @@ test("as páginas no disco são as que o gerador escreve", () => {
 
 test("nenhuma página abandonada fica no disco", () => {
   const generated = new Set(renderSite(new URL("../", import.meta.url)).map(({ file }) => file));
-  const onDisk = ["projetos", "en", "acesso", "leitor"].flatMap((folder) =>
+  const onDisk = ["projetos", "en", "acesso", "leitor", "copia"].flatMap((folder) =>
     readdirSync(`${ROOT}/${folder}`, { recursive: true })
       .filter((file) => file.endsWith(".html"))
       .map((file) => `${folder}/${file.replaceAll("\\", "/")}`));

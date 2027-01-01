@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import { after, before, describe, test } from "node:test";
+import { createHash } from "node:crypto";
 import { createService } from "../cloudflare/conversation/worker.js";
 import { EVOLUTIONARY_ARCHITECTURE as ITEM } from "../content/repositories.mjs";
 import { chromePath, startChrome } from "../tools/chrome.mjs";
+import { packageSql } from "../tools/copies/sql.mjs";
+import { createKey } from "../tools/copies/signature.mjs";
 import { accessDatabase } from "./access-database.mjs";
 import { openStage, serveSite, settingsFor } from "./service-site.mjs";
 
@@ -20,9 +23,14 @@ const FILES = [
   ...Array.from({ length: 12 }, (_, index) => [`src/Extra${index}.java`, "Extras", "Nota.", `class Extra${index} {}\n`]),
 ];
 
+const PLAN = { place: "No time de pagamentos, com quatro agentes.", change: "A guarda de commit, com os números das nossas histórias." };
+const EMPTY_ZIP = Buffer.concat([Buffer.from([0x50, 0x4b, 5, 6]), Buffer.alloc(18)]);
+const { secret: COPY_KEY } = await createKey();
+
 function publishedDatabase() {
   const database = accessDatabase();
   FILES.forEach(([path, section, note, text], position) => database.prepare("INSERT INTO files VALUES (?, ?, ?, ?, ?, ?)").bind(ITEM, position, path, JSON.stringify({ pt: section, en: section }), JSON.stringify({ pt: note, en: note }), text).run());
+  database.execute(packageSql(ITEM, { version: "v1.0.0", hash: createHash("sha256").update(EMPTY_ZIP).digest("hex"), zip: EMPTY_ZIP }));
   return database;
 }
 
@@ -54,7 +62,7 @@ describe("o acesso na tela, com o Chrome", { skip: !chromePath && "Chrome não e
   async function stage() {
     const { world, service } = fakeProviders();
     const database = publishedDatabase();
-    const settings = { ACCESS_ANSWERS: JSON.stringify(ANSWERS), ACCESS_DB: database, READER_LIMITER: { limit: async () => ({ success: !world.isCrowded }) } };
+    const settings = { ACCESS_ANSWERS: JSON.stringify(ANSWERS), ACCESS_DB: database, COPY_KEY, READER_LIMITER: { limit: async () => ({ success: !world.isCrowded }) } };
     const { server, origin } = await serveSite({ world, service, settings });
     servers.push(server);
     const environment = { ...settingsFor(origin), ...settings };
@@ -76,7 +84,16 @@ describe("o acesso na tela, com o Chrome", { skip: !chromePath && "Chrome não e
       return { reader: linkIn(welcome), log: linkIn(notice) };
     }
 
-    return { world, database, origin, choose, openRequest, openReader, grant };
+    async function issue() {
+      await post("/access/confirmation", { ...PERSON, ...PLAN, language: "pt", mode: "use", item: ITEM, agreed: true, token: "ficha" });
+      await post("/access/request", { pass: linkIn(world.letters.at(-1)).split("#pedido=")[1] });
+      await choose(linkIn(world.letters.at(-1)), "accept");
+      return linkIn(world.letters.at(-2));
+    }
+
+    const openCopy = (address) => openStage(chrome, address, { patience: PATIENCE_MS, ready: '[data-copy][data-busy="false"]' });
+
+    return { world, database, origin, choose, openRequest, openReader, grant, issue, openCopy };
   }
 
   async function answer(page, { java, rule, use }) {
@@ -107,10 +124,83 @@ describe("o acesso na tela, com o Chrome", { skip: !chromePath && "Chrome não e
     await confirmed.isAt("review");
     assert.equal(world.letters.length, 1);
     assert.equal(await confirmed.run(() => location.hash), "");
-    assert.deepEqual(await confirmed.run(() => [...document.querySelectorAll("[data-summary]")].map((place) => place.textContent)), ["Arquitetura evolutiva na prática", REASON, "Ana Exemplo, Empresa Exemplo", PERSON.email]);
+    assert.deepEqual(await confirmed.run(() => [...document.querySelectorAll("[data-summary]")].filter((place) => place.offsetHeight > 0).map((place) => place.textContent)), ["Arquitetura evolutiva na prática", REASON, "Ana Exemplo, Empresa Exemplo", PERSON.email]);
     await confirmed.click('[data-step="review"] [type="submit"]');
     await confirmed.isAt("sent");
     assert.equal(world.letters.length, 2);
+  });
+
+  test("usar de verdade: do repositório ao pedido, sem perguntas", async () => {
+    const { world, openRequest, origin } = await stage();
+    const page = await openRequest(`${origin}/acesso/#${ITEM}`);
+    await page.isAt(`repository/${ITEM}`);
+    await page.click(`[data-step="repository/${ITEM}"] [data-go="plan"]`);
+    await page.isAt("plan");
+    assert.deepEqual(await page.run(() => [...document.querySelectorAll("[data-trail] span")].map((label) => label.textContent)), ["Repositório", "Caminho", "Plano de uso", "Você"]);
+    await page.fill(PLAN);
+    await page.click('[data-step="plan"] [name="agreed"]');
+    await page.click('[data-step="plan"] [type="submit"]');
+    await page.isAt("person");
+    await page.click('[data-step="person"] [data-go]');
+    await page.isAt("plan");
+    await page.click('[data-step="plan"] [type="submit"]');
+    await page.isAt("person");
+    await page.fill(PERSON);
+    await page.press("enter");
+    await page.isAt("inbox");
+    const confirmed = await openRequest(linkIn(world.letters[0]));
+    await confirmed.isAt("review");
+    assert.deepEqual(await confirmed.run(() => [...document.querySelectorAll("[data-summary]")].filter((place) => place.offsetHeight > 0).map((place) => place.textContent)), ["Arquitetura evolutiva na prática", PLAN.place, PLAN.change, "Ana Exemplo, Empresa Exemplo", PERSON.email]);
+    await confirmed.click('[data-step="review"] [type="submit"]');
+    await confirmed.isAt("sent");
+  });
+
+  test("quem responde que vai usar em produto passa para o plano de uso", async () => {
+    const { openRequest, origin } = await stage();
+    const page = await openRequest(`${origin}/acesso/#${ITEM}`);
+    await answer(page, { java: "starting", rule: "exception", use: "product" });
+    await page.isAt("plan");
+    await page.click('[data-step="plan"] [data-go="repository"]');
+    await page.click(`[data-step="repository/${ITEM}"] [data-go="affinity"]`);
+    assert.equal(await page.run(() => document.querySelectorAll("[data-trail] span")[1].textContent), "Afinidade");
+  });
+
+  test("a cópia mostra o registro, confere a assinatura e baixa com o registro dentro", async () => {
+    const { issue, openCopy, origin } = await stage();
+    const page = await openCopy(await issue());
+    await page.isAt("record");
+    assert.deepEqual(await page.run(() => [location.hash, localStorage.length, document.querySelector('[data-step="record"] h2').textContent]), ["", 0, "Arquitetura evolutiva na prática, cópia nº 0001"]);
+    assert.match(await page.run(() => document.querySelector("[data-signature]").textContent), /^Confere/);
+    await page.run(() => {
+      URL.createObjectURL = (blob) => {
+        window.saved = blob;
+        return "#";
+      };
+      HTMLAnchorElement.prototype.click = function click() {
+        window.savedName = this.download;
+      };
+    });
+    await page.click('[data-press="download"]');
+    await page.until("window.savedName");
+    const [name, content] = await page.run(async () => [window.savedName, await window.saved.text()]);
+    assert.equal(name, `${ITEM}-0001.zip`);
+    for (const expected of [`${ITEM}/REGISTRO.json`, '"company": "Empresa Exemplo"', '"signature"']) assert.ok(content.includes(expected), expected);
+    assert.ok(!content.includes(PERSON.email));
+    await (await openCopy(`${origin}/copia/`)).isAt("ended");
+  });
+
+  test("link da cópia vencido explica, e serviço fora do ar deixa tentar de novo", async () => {
+    const { issue, openCopy, world } = await stage();
+    const address = await issue();
+    world.isDown = true;
+    const page = await openCopy(address);
+    await page.isAt("failed");
+    world.isDown = false;
+    await page.click('[data-press="retry"]');
+    await page.isAt("record");
+    world.now += 8 * 24 * 60 * MINUTE;
+    await page.click('[data-press="download"]');
+    await page.isAt("ended");
   });
 
   test("sem afinidade, a tela mostra outros caminhos", async () => {

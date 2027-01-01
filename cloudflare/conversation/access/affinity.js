@@ -10,6 +10,6 @@ export function readAnswers({ item, answers }, answerKey) {
   return { item, answers: Object.fromEntries(questions.map(({ id }) => [id, answers[id]])) };
 }
 
-export const matchesIn = ({ item, answers }, answerKey) => Object.entries(answers).filter(([id, answer]) => answerKey[item]?.[id]?.includes(answer)).length;
+export const matchesIn = ({ item, answers = {} }, answerKey) => Object.entries(answers).filter(([id, answer]) => answerKey[item]?.[id]?.includes(answer)).length;
 
 export const hasAffinity = (request, answerKey) => matchesIn(request, answerKey) >= ENOUGH;

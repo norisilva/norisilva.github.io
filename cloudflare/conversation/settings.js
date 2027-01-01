@@ -7,6 +7,15 @@ const readSecret = (secret) => (isInVault(secret) ? secret.get().catch(() => nul
 
 const isAnswerKey = (key) => Object.values(key).every((answers) => Object.values(answers).every(Array.isArray));
 
+function readSigningKey(text) {
+  try {
+    const key = JSON.parse(text);
+    return key.d && key.x ? key : null;
+  } catch {
+    return null;
+  }
+}
+
 function readAnswerKey(text) {
   try {
     const key = JSON.parse(text);
@@ -16,9 +25,10 @@ function readAnswerKey(text) {
   }
 }
 
-async function readAccess({ ACCESS_ANSWERS, ACCESS_DB: database, READER_LIMITER: limiter }) {
+async function readAccess({ ACCESS_ANSWERS, ACCESS_DB: database, READER_LIMITER: limiter, COPY_KEY }) {
   const answerKey = readAnswerKey(await readSecret(ACCESS_ANSWERS));
-  return answerKey && database && limiter ? { answerKey, database, limiter } : null;
+  if (!answerKey || !database || !limiter) return null;
+  return { answerKey, database, limiter, signingKey: readSigningKey(await readSecret(COPY_KEY)) };
 }
 
 export async function readSettings(env) {

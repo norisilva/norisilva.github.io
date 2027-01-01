@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import { SITE } from "../content/links.mjs";
 import { ENGINE } from "../content/engine.mjs";
-import { ACCESS_PAGE, DOCUMENTS, PAGES, READER_PAGE, ROOT, attributeValues, externalLinks, numbers, read, shape } from "./helpers.mjs";
+import { ACCESS_PAGE, COPY_PAGE, DOCUMENTS, PAGES, READER_PAGE, ROOT, attributeValues, externalLinks, numbers, read, shape } from "./helpers.mjs";
 
 const SWAPS_SIDES = new Set(["data-switch-language", "aria-current"]);
 const SAME_VALUE = new Set(["data-action", "data-pref", "data-way", "data-delivery", "name", "value", "role", "style"]);
@@ -21,14 +21,14 @@ function wiring(html) {
 
 const inEnglish = (href) => (href === ENGINE.sites.pt ? ENGINE.sites.en : href);
 
-for (const { name, pt, en } of [...PAGES, ACCESS_PAGE, READER_PAGE]) {
+for (const { name, pt, en } of [...PAGES, ACCESS_PAGE, READER_PAGE, COPY_PAGE]) {
   test(`${name}: os dois idiomas têm a mesma estrutura`, () => assert.deepEqual(shape(en), shape(pt)));
   test(`${name}: os dois idiomas mostram os mesmos números`, () => assert.deepEqual(numbers(en), numbers(pt)));
   test(`${name}: os dois idiomas apontam para os mesmos endereços externos`, () => assert.deepEqual(externalLinks(en), externalLinks(pt).map(inEnglish)));
   test(`${name}: os dois idiomas ligam os mesmos elementos aos scripts`, () => assert.deepEqual(wiring(en), wiring(pt)));
 }
 
-for (const { name, pt, en } of [...PAGES, ACCESS_PAGE]) {
+for (const { name, pt, en } of [...PAGES, ACCESS_PAGE, COPY_PAGE]) {
   test(`${name}: cada idioma declara a página equivalente no outro`, () => {
     const alternates = (html) => [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map(([, language, href]) => [language, href]);
     const canonical = (html) => html.match(/<link rel="canonical" href="([^"]+)"/)[1];

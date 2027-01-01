@@ -22,6 +22,8 @@ export const ACCESS_PAGE = Object.freeze(pageOf("pedido de acesso", { pt: "acess
 
 export const READER_PAGE = Object.freeze(pageOf("leitor", { pt: "leitor/index.html", en: "en/reader/index.html" }));
 
+export const COPY_PAGE = Object.freeze(pageOf("registro da cópia", { pt: "copia/index.html", en: "en/copy/index.html" }));
+
 const bothLanguages = ({ name, files, pt, en }) => [
   { name: `${name} em português`, language: "pt", file: files.pt, html: pt },
   { name: `${name} em inglês`, language: "en", file: files.en, html: en },
@@ -29,7 +31,7 @@ const bothLanguages = ({ name, files, pt, en }) => [
 
 export const DOCUMENTS = Object.freeze(PAGES.flatMap(bothLanguages));
 
-const UNLISTED = Object.freeze([ACCESS_PAGE, READER_PAGE].flatMap(bothLanguages));
+const UNLISTED = Object.freeze([ACCESS_PAGE, READER_PAGE, COPY_PAGE].flatMap(bothLanguages));
 
 export const RESUME = Object.freeze({ name: "currículo", file: "curriculo/index.html", html: read("curriculo/index.html") });
 

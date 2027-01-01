@@ -1,19 +1,12 @@
-import { Refusal } from "../refusal.js";
+import { queries } from "./query.js";
 
 const MINUTE = 60_000;
 const FILES_PER_MINUTE = 12;
 
 const ACTIVE = "id = ?1 AND state = 'granted' AND ended_at IS NULL";
 
-const hideFailure = () => {
-  throw new Refusal(502, "failed");
-};
-
 export function accessStore(database) {
-  const ask = (sql, ...values) => database.prepare(sql).bind(...values);
-  const first = (...query) => Promise.resolve(ask(...query).first()).catch(hideFailure);
-  const all = (...query) => Promise.resolve(ask(...query).all()).then(({ results }) => results).catch(hideFailure);
-  const hasChanged = (...query) => Promise.resolve(ask(...query).run()).then(({ meta }) => meta.changes > 0).catch(hideFailure);
+  const { first, all, hasChanged } = queries(database);
 
   return {
     register: (id, item) => hasChanged("INSERT OR IGNORE INTO grants (id, item, state) VALUES (?1, ?2, 'asked')", id, item),

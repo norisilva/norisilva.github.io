@@ -1,6 +1,6 @@
 import { html } from "../../../build/html.mjs";
 import { page } from "../decision-page.js";
-import { accessTitle, dayOf, nameOf, requestSummary } from "./letters.js";
+import { accessTitle, copyNumber, dayOf, nameOf, requestSummary } from "./letters.js";
 
 const MOMENT = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" });
 
@@ -13,13 +13,15 @@ export const accessQuestionPage = (request, matches) =>
 
 export const grantedPage = ({ until, log }) => page("Acesso liberado", html`<p>A pessoa recebeu o link pessoal, que vale até ${dayOf(until)}.</p><p><a href="${log}">Ver o registro</a></p>`);
 
+export const copiedPage = (number) => page("Cópia liberada", html`<p>Cópia nº ${copyNumber(number)}, registrada. A pessoa recebeu o link para baixar, que vale por 7 dias.</p>`);
+
 export const refusedPage = () => page("Pedido recusado", html`<p>A pessoa foi avisada.</p>`);
 
 export const answeredPage = () => page("Pedido encerrado", html`<p>Este pedido já foi respondido ou o link venceu.</p>`, 410);
 
 export const missingLogPage = () => page("Registro encerrado", html`<p>Este link venceu.</p>`, 410);
 
-export const undonePage = () => page("Não foi possível concluir", html`<p>Nada mudou. Abra o link de novo em alguns minutos.</p>`, 502);
+export const undonePage = () => page("Não foi possível concluir", html`<p>O pedido continua aberto. Use o mesmo link de novo em alguns minutos.</p>`, 502);
 
 export const offPage = () => page("Acesso desligado", html`<p>Falta configurar o serviço de acesso.</p>`, 503);
 

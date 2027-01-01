@@ -1,8 +1,10 @@
-import { openPass, sealPass } from "../pass.js";
+import { sealPass } from "../pass.js";
 import { Refusal, spend } from "../refusal.js";
 import { demand, mailboxOf, readLanguage, readPerson, readText } from "../request.js";
 import { hasAffinity, matchesIn, readAnswers } from "./affinity.js";
+import { COPY_ROUTES, isCopy, readCopyRequest } from "./copies.js";
 import { accessConfirmationLetter, accessRequestLetter } from "./letters.js";
+import { readPass } from "./passes.js";
 import { accessStore } from "./store.js";
 
 const HOUR = 60 * 60 * 1000;
@@ -12,12 +14,6 @@ const REQUEST_PAGE = Object.freeze({ pt: "/acesso/", en: "/en/access/" });
 
 export const ticketLink = async ({ env, url }, path, content) => `${url.origin}${path}?ticket=${await sealPass(content, env.PASS_SECRET)}`;
 
-async function readPass(body, kind, { env, now }, reason) {
-  const content = await openPass(body.pass, { kind, secret: env.PASS_SECRET, now });
-  if (!content) throw new Refusal(410, reason);
-  return content;
-}
-
 const readRequestPass = (body, context) => readPass(body, "access-request", context, "expired");
 
 async function checkAffinity(body, { env }) {
@@ -25,7 +21,8 @@ async function checkAffinity(body, { env }) {
   return { fits: hasAffinity(readAnswers(body, answerKey), answerKey) };
 }
 
-function readAccessRequest(body, answerKey) {
+function readReadingRequest(body, answerKey) {
+  demand(["read", undefined].includes(body.mode));
   const choice = readAnswers(body, answerKey);
   demand(body.agreed === true);
   const request = { language: readLanguage(body), ...choice, reason: readText(body.reason), ...readPerson(body) };
@@ -33,8 +30,10 @@ function readAccessRequest(body, answerKey) {
   return request;
 }
 
+const readAccessRequest = (body, access) => (isCopy(body) ? readCopyRequest(body, access) : readReadingRequest(body, access.answerKey));
+
 async function sendConfirmation(body, { env, now, newId, services }) {
-  const request = readAccessRequest(body, env.access.answerKey);
+  const request = await readAccessRequest(body, env.access);
   if (!(await services.isHuman(String(body.token)))) throw new Refusal(403, "failed");
   await spend(env.RECIPIENT_LIMITER, mailboxOf(request.email));
   const pass = await sealPass({ kind: "access-request", until: now + CONFIRMATION_LIFE, id: newId(), request }, env.PASS_SECRET);
@@ -84,7 +83,7 @@ async function openFile(body, context) {
   return { text: file.text };
 }
 
-const READER_ROUTES = Object.freeze({ "/reader/pass": showReader, "/reader/route": showRoute, "/reader/file": openFile });
+const PASS_ROUTES = Object.freeze({ "/reader/pass": showReader, "/reader/route": showRoute, "/reader/file": openFile, ...COPY_ROUTES });
 
 const REQUEST_ROUTES = Object.freeze({ "/access/fit": checkAffinity, "/access/confirmation": sendConfirmation, "/access/pass": showRequest, "/access/request": askOwner });
 
@@ -93,7 +92,7 @@ const whenConfigured = (route) => async (body, context) => {
   return route(body, context);
 };
 
-export const ACCESS_ROUTES = Object.freeze(Object.fromEntries(Object.entries({ ...REQUEST_ROUTES, ...READER_ROUTES }).map(([path, route]) => [path, whenConfigured(route)])));
+export const ACCESS_ROUTES = Object.freeze(Object.fromEntries(Object.entries({ ...REQUEST_ROUTES, ...PASS_ROUTES }).map(([path, route]) => [path, whenConfigured(route)])));
 
 export const spendVisit = (path, env, address) =>
-  Object.hasOwn(READER_ROUTES, path) && env.access ? spend(env.access.limiter, address, "pause") : spend(env.LIMITER, address);
+  Object.hasOwn(PASS_ROUTES, path) && env.access ? spend(env.access.limiter, address, "pause") : spend(env.LIMITER, address);

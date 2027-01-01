@@ -4,12 +4,12 @@ import { test } from "node:test";
 import { languageName, quotedLines, tokensOf } from "../assets/js/reader-paint.js";
 import { CONVERSATION } from "../content/partnership.mjs";
 import { REPOSITORIES } from "../content/repositories.mjs";
-import { ACCESS_PAGE, DOCUMENTS, READER_PAGE, attributeValues, read, visibleText } from "./helpers.mjs";
+import { ACCESS_PAGE, COPY_PAGE, DOCUMENTS, READER_PAGE, attributeValues, read, visibleText } from "./helpers.mjs";
 
 const ITEMS = Object.keys(REPOSITORIES);
 const each = (name) => ITEMS.map((item) => `${name}/${item}`);
 const OPEN_STEPS = ["choice", ...each("repository")];
-const STEPS = [...OPEN_STEPS, ...each("affinity"), "unfit", "reason", "person", "inbox", "review", "sent"];
+const STEPS = [...OPEN_STEPS, ...each("affinity"), "unfit", "reason", "plan", "person", "inbox", "review", "sent"];
 const REASONS = ["short", "personal", "invalid", "unfit", "expired", "failed", "off", "interaction"];
 
 const stepOf = (html, name) => html.split(/(?=<(?:div|form) class="step")/).find((step) => step.includes(`data-step="${name}"`));
@@ -44,6 +44,20 @@ for (const language of ["pt", "en"]) {
     });
   }
 
+  test(`cada repositório oferece ler ou usar, e o plano mostra a licença e avisa do registro em ${language}`, () => {
+    for (const item of ITEMS) assert.deepEqual(attributeValues(stepOf(html, `repository/${item}`), "data-go"), ["affinity", "plan"], item);
+    const plan = stepOf(html, "plan");
+    assert.ok(attributeValues(plan, "href").includes("https://www.apache.org/licenses/LICENSE-2.0"));
+    assert.match(visibleText(plan), { pt: /registrada, sem prazo, com seu nome, empresa e e-.?mail/, en: /registered, with no end date, with your name, company and email/ }[language]);
+  });
+
+  test(`a página da cópia traz os três estados, com os dados em branco, em ${language}`, () => {
+    const copy = COPY_PAGE[language];
+    assert.deepEqual(attributeValues(copy, "data-step"), ["record", "ended", "failed"]);
+    for (const place of ["holder", "version", "issued", "signature"]) assert.match(copy, new RegExp(`data-${place}></`), place);
+    assert.match(copy, /<p class="without-script">[^<]*JavaScript/);
+  });
+
   test(`toda recusa do pedido tem um texto em ${language}`, () => {
     for (const reason of REASONS) assert.ok(attributeValues(html, `data-${reason}`)[0]?.length > 10, reason);
   });
@@ -62,9 +76,9 @@ for (const language of ["pt", "en"]) {
   });
 }
 
-test("o pedido e o leitor ficam fora dos buscadores, do mapa do site, do menu e da busca", () => {
-  const paths = ["/acesso/", "/en/access/", "/leitor/", "/en/reader/"];
-  for (const page of [ACCESS_PAGE, READER_PAGE]) for (const language of ["pt", "en"]) assert.equal(metaOf(page[language], "robots"), "noindex", page.name);
+test("o pedido, o leitor e a cópia ficam fora dos buscadores, do mapa do site, do menu e da busca", () => {
+  const paths = ["/acesso/", "/en/access/", "/leitor/", "/en/reader/", "/copia/", "/en/copy/"];
+  for (const page of [ACCESS_PAGE, READER_PAGE, COPY_PAGE]) for (const language of ["pt", "en"]) assert.equal(metaOf(page[language], "robots"), "noindex", page.name);
   const places = [read("sitemap.xml"), ...DOCUMENTS.flatMap(({ html }) => [html.match(/<header class="site-header">[\s\S]*?<\/header>/)[0], html.match(/<dialog[\s\S]*?<\/dialog>/)[0]])];
   for (const path of paths) for (const place of places) assert.ok(!place.includes(`${path}"`) && !place.includes(`${path}<`), path);
 });

@@ -18,6 +18,8 @@ const part = (title, body) => html`<div>
 
 const pick = (href, { title, summary }) => html`<a class="pick" href="${href}"><strong>${title}</strong> <small>${summary}</small></a>`;
 
+const pathButton = (target, { title, summary }) => html`<button class="pick ${target === "affinity" && "pick--main"}" type="button" data-go="${target}"><strong>${title}</strong> <small>${summary}</small></button>`;
+
 const choiceStep = ({ texts: { choice }, repositories }) => step({
   name: "choice",
   id: CHOICE_ID,
@@ -29,7 +31,7 @@ const choiceStep = ({ texts: { choice }, repositories }) => step({
   ${notice()}`,
 });
 
-const repositoryStep = ({ repository: labels, deal }, { item, name, summary, technologies, helps, finds }) => step({
+const repositoryStep = ({ repository: labels, deal, paths }, { item, name, summary, technologies, helps, finds }) => step({
   name: `repository/${item}`,
   id: item,
   heading: heading(name),
@@ -41,7 +43,11 @@ const repositoryStep = ({ repository: labels, deal }, { item, name, summary, tec
     ${part(labels.finds, html`<p>${finds}</p>`)}
     ${part(labels.deal, html`<p>${deal}</p>`)}
   </div>
-  <div class="step-actions needs-js"><button class="button button--primary" type="button" data-go="affinity">${labels.begin}</button> <a class="quiet" href="#${CHOICE_ID}">${labels.others}</a></div>`,
+  <div class="paths needs-js">
+    <h3>${paths.title}</h3>
+    <div class="picks">${pathButton("affinity", paths.read)} ${pathButton("plan", paths.use)}</div>
+  </div>
+  <div class="step-actions"><a class="quiet" href="#${CHOICE_ID}">${labels.others}</a></div>`,
 });
 
 const question = ({ id, title, options }, index) => html`<fieldset class="question">
@@ -71,21 +77,34 @@ const unfitStep = ({ t, texts: { unfit, ui }, repositories }) => step({
   <div class="step-actions">${back(ui, "affinity")}</div>`,
 });
 
+const longText = (name, label, rows) => html`<label class="field">${label}
+  <textarea name="${name}" rows="${rows}" minlength="20" maxlength="600" required></textarea>
+</label>`;
+
 const reasonStep = ({ texts: { reason, ui } }) => formStep({
   name: "reason",
   heading: heading(reason.title),
-  body: html`<label class="field">${reason.label}
-    <textarea name="reason" rows="4" minlength="20" maxlength="600" required></textarea>
-  </label>
+  body: html`${longText("reason", reason.label, 4)}
   <label class="agreement"><input type="checkbox" name="agreed" required> ${reason.agreement}</label>
   <div class="step-actions">${submit(ui.next)} ${back(ui, "affinity")}</div>`,
+});
+
+const planStep = ({ texts: { plan, ui } }) => formStep({
+  name: "plan",
+  heading: heading(plan.title),
+  body: html`${longText("place", plan.place, 2)}
+  ${longText("change", plan.change, 3)}
+  <div class="about">${[plan.may, plan.keep].map(({ title, text }) => part(title, html`<p>${text}</p>`))}</div>
+  <label class="agreement"><input type="checkbox" name="agreed" required> <span>${plan.agreement.before} <a href="${EXTERNAL.apacheLicense}" target="_blank" rel="noopener">${plan.agreement.license}</a> ${plan.agreement.after}</span></label>
+  <p class="conversation-note">${plan.note}</p>
+  <div class="step-actions">${submit(ui.next)} ${back(ui, "repository")}</div>`,
 });
 
 const personStep = ({ texts: { person, ui } }) => formStep({
   name: "person",
   heading: heading(person.title),
   body: html`${personFields({ id: PERSON_ID, person })}
-  <div class="step-actions">${submit(person.submit)} ${back(ui, "reason")}</div>`,
+  <div class="step-actions">${submit(person.submit)} ${back(ui, "details")}</div>`,
 });
 
 const inboxStep = ({ texts: { inbox } }) => step({
@@ -103,6 +122,8 @@ const reviewStep = ({ texts: { review } }) => formStep({
   body: html`<dl class="summary">
     ${summaryRow("repository", review.repository)}
     ${summaryRow("reason", review.reason)}
+    ${summaryRow("place", review.place)}
+    ${summaryRow("change", review.change)}
     ${summaryRow("person", review.person)}
     ${summaryRow("email", review.email)}
   </dl>
@@ -112,14 +133,14 @@ const reviewStep = ({ texts: { review } }) => formStep({
 
 const sentStep = ({ texts: { sent } }) => step({ name: "sent", heading: heading(sent.title), body: html`<p>${sent.text}</p>` });
 
-const SHARED_STEPS = [unfitStep, reasonStep, personStep, inboxStep, reviewStep, sentStep];
+const SHARED_STEPS = [unfitStep, reasonStep, planStep, personStep, inboxStep, reviewStep, sentStep];
 
 export const accessPage = ({ t, texts, repositories }) => html`<section class="section access" aria-labelledby="acesso-titulo">
   <div class="wrap">
     <h1 id="acesso-titulo">${texts.heading}</h1>
     <p class="lede">${texts.lede}</p>
     <p class="without-script">${texts.withoutScript}</p>
-    <div class="card request" data-request data-site-key="${CONVERSATION.siteKey}" data-endpoint="${CONVERSATION.endpoint}" data-answered="${texts.affinity.answered}" ${dataTexts(texts.reasons)}>
+    <div class="card request" data-request data-site-key="${CONVERSATION.siteKey}" data-endpoint="${CONVERSATION.endpoint}" data-answered="${texts.affinity.answered}" data-used="${texts.paths.use.title}" data-read-steps="${JSON.stringify(texts.steps)}" data-use-steps="${JSON.stringify(texts.useSteps)}" ${dataTexts(texts.reasons)}>
       ${trail(texts)}
       <div class="steps">
         ${choiceStep({ texts, repositories })}
