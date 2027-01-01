@@ -169,7 +169,7 @@ export default {
   },
   pace: {
     id: "delivery",
-    nav: "Deliveries",
+    shortTitle: "Deliveries",
     title: "Delivery pace",
     lede: "Steady delivery, sprint after sprint. Only the last 5+ years count here.",
     totals: [
@@ -293,7 +293,7 @@ export default {
   },
   insight: {
     id: "observability",
-    nav: "Observability",
+    shortTitle: "Observability",
     title: "Observability and AI",
     observability: {
       title: "Observability",

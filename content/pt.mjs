@@ -171,7 +171,7 @@ export default {
   },
   pace: {
     id: "entrega",
-    nav: "Entregas",
+    shortTitle: "Entregas",
     title: "Ritmo de entrega",
     lede: "Entrega constante, sprint após sprint. Aqui entram só os últimos 5+ anos.",
     totals: [
@@ -295,7 +295,7 @@ export default {
   },
   insight: {
     id: "observabilidade",
-    nav: "Observabilidade",
+    shortTitle: "Observabilidade",
     title: "Observabilidade e IA",
     observability: {
       title: "Observabilidade",

@@ -15,6 +15,7 @@ for (const [language, copy] of LANGUAGES) {
 
   test(`o menu leva a todas as seções da página inicial em ${language}`, () => {
     const sections = [...html.matchAll(/<section\b[^>]*\sid="([^"]+)"/g)].map(([, id]) => id).filter((id) => id !== copy.hero.id);
+    assert.match(menuOf(html, copy), /^<nav\b[^>]*\spopover\b/);
     assert.deepEqual(targetsOf(menuOf(html, copy)).sort(), sections.sort());
   });
 

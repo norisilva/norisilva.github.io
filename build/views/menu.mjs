@@ -10,7 +10,7 @@ const menuIcon = raw('<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><
 
 export const sectionLink = (t, name) => `${t.root}#${t[name].id}`;
 
-const item = (t, name) => html`<li><a href="${sectionLink(t, name)}"><strong>${t[name].nav}</strong> <span>${t.menu.summaries[name]}</span></a></li>`;
+const item = (t, name) => html`<li><a href="${sectionLink(t, name)}"><strong>${t[name].nav ?? t[name].shortTitle}</strong> <span>${t.menu.summaries[name]}</span></a></li>`;
 
 function group(t, [name, sections]) {
   const titleId = `${t.ui.menuId}-${t.menu.groups[name].id}`;

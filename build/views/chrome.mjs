@@ -61,7 +61,7 @@ const preference = ({ name, label, options }) => html`<fieldset class="choice">
   </div>
 </fieldset>`;
 
-export const ergonomics = ({ t }) => html`<div class="panel" id="${t.ui.ergonomicsId}" popover role="dialog" aria-labelledby="${t.ui.ergonomicsId}-titulo" data-prefs>
+export const ergonomics = ({ t }) => html`<div class="panel" id="${t.ui.ergonomicsId}" popover autofocus tabindex="-1" role="dialog" aria-labelledby="${t.ui.ergonomicsId}-titulo" data-prefs>
   <h2 class="panel-title" id="${t.ui.ergonomicsId}-titulo">${t.ui.ergonomics}</h2>
   ${t.preferences.map(preference)}
 </div>`;
@@ -70,7 +70,7 @@ function commands({ t, projects }) {
   const { groups, actions } = t.palette;
   const themeSupport = html`data-supports="(color: light-dark(white, black))"`;
   return html`<template>
-  ${SEARCHABLE.map((name) => html`<a data-find="${groups.section}" href="${sectionLink(t, name)}">${t[name].nav}</a>`)}
+  ${SEARCHABLE.map((name) => html`<a data-find="${groups.section}" href="${sectionLink(t, name)}">${t[name].nav ?? t[name].title}</a>`)}
   ${projects.map((project) => html`<a data-find="${groups.project}" href="${t.projectsRoot}${project.slug}/">${project.name}</a>`)}
   <button type="button" data-find="${groups.action}" data-action="switch-language">${actions.switchLanguage}</button>
   <a data-find="${groups.action}" href="${EXTERNAL.github}">${actions.openGithub}</a>
