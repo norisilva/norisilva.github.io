@@ -1,0 +1,426 @@
+.agents {
+  --glow-y: 60%;
+}
+
+.agents .lede {
+  text-wrap: balance;
+}
+
+.evolution {
+  position: relative;
+  display: grid;
+  gap: 3rem;
+}
+
+.phase,
+.framework {
+  position: relative;
+}
+
+.evolution .node {
+  top: 0;
+}
+
+.phase .screen {
+  margin-bottom: 1.3rem;
+}
+
+.phase-tag {
+  color: var(--cool-pale);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.phase-tag time {
+  white-space: nowrap;
+}
+
+.phase .phase-tag span::after {
+  content: " ·";
+}
+
+.norwright .phase-tag span {
+  display: block;
+}
+
+.phase h3 {
+  margin-top: 0.15rem;
+}
+
+.phase h3 + p {
+  margin-top: 0.4rem;
+}
+
+.norwright {
+  padding: 1.6rem 1.35rem;
+  text-align: center;
+}
+
+.norwright h3 {
+  margin-block: 0.15rem 0.5rem;
+  font-size: 2rem;
+  letter-spacing: -0.03em;
+}
+
+.norwright > p {
+  max-width: 40rem;
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+.norwright > .adoption {
+  margin-top: 0.7rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.norwright > .drawing {
+  width: 100%;
+  fill: none;
+  overflow: visible;
+}
+
+.norwright > .norwright-wide {
+  display: none;
+}
+
+.norwright > .norwright-narrow {
+  max-width: 19rem;
+  margin: 1.2rem auto 0;
+}
+
+.caption {
+  fill: var(--ink);
+  font: 600 17px var(--font-sans);
+  text-anchor: middle;
+}
+
+.caption.caption--quiet {
+  fill: var(--ink-2);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.tile {
+  fill: var(--surface-1);
+  stroke: var(--cool);
+  stroke-opacity: 0.65;
+  stroke-width: 1.5;
+}
+
+.ink-line,
+.phone-text,
+.approve-mark {
+  stroke: var(--cool-pale);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.phone-text {
+  stroke: var(--ink-3);
+  stroke-opacity: 0.45;
+  stroke-width: 6;
+}
+
+.approve {
+  fill: var(--cool);
+}
+
+.approve-mark {
+  stroke: var(--surface-1);
+}
+
+.refuse {
+  stroke: var(--ink-3);
+  stroke-opacity: 0.7;
+  stroke-width: 1.3;
+}
+
+.norwright .closed-source {
+  margin-top: 0.9rem;
+}
+
+.norwright .closed-badge .glyph {
+  color: var(--cool-pale);
+}
+
+.norwright .closed-tip {
+  left: 50%;
+  transform: translate(-50%, 0.35rem);
+}
+
+.norwright .closed-source:is(:hover, :focus-within, .is-open) .closed-tip {
+  transform: translate(-50%, 0);
+}
+
+.empirical {
+  margin-top: 1.75rem;
+  padding: 1.6rem 1.35rem;
+}
+
+.empirical > p {
+  margin-top: 0.35rem;
+  text-wrap: balance;
+}
+
+.cycle-arcs {
+  display: none;
+}
+
+.cycles {
+  --trunk: 3.6rem;
+  --row: 8.6rem;
+  --lead: 1.4rem;
+
+  position: relative;
+  display: grid;
+  grid-auto-rows: var(--row);
+  margin-top: 2.6rem;
+}
+
+.cycles li {
+  padding-left: calc(var(--trunk) + 1.1rem);
+  font-size: var(--text-small);
+  line-height: 1.4;
+}
+
+.cycles li::before,
+.cycles li::after {
+  content: "";
+  position: absolute;
+}
+
+.cycles li::before {
+  right: calc(100% - var(--trunk));
+  top: calc(-1 * var(--lead));
+  width: calc(1rem + var(--index) * 0.5rem);
+  height: calc(var(--lead) + 0.8rem + var(--index) * var(--row));
+  border: 1.5px solid var(--cool);
+  border-right: 0;
+  border-radius: 100% 0 0 100% / 50% 0 0 50%;
+  background: color-mix(in oklab, var(--cool) 7%, transparent);
+}
+
+.cycles li::after {
+  left: calc(var(--trunk) - 0.28rem);
+  top: calc(0.52rem + var(--index) * var(--row));
+  width: 0.56rem;
+  height: 0.56rem;
+  border-radius: 50%;
+  background: var(--cool);
+}
+
+.cycles strong,
+.cycles span,
+.cycles time,
+.cycles code {
+  display: block;
+}
+
+.cycles strong {
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.cycles span {
+  text-wrap: balance;
+}
+
+.cycles time {
+  margin-top: 0.3rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.cycles code {
+  color: var(--ink-3);
+  font: 500 var(--text-label) / 1.3 ui-monospace, Consolas, monospace;
+}
+
+@container page (max-width: 23.99rem) {
+  .cycles {
+    --row: 10.2rem;
+  }
+}
+
+@container page (min-width: 46rem) and (max-width: 69.99rem) {
+  .evolution {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem 1.5rem;
+  }
+
+  .framework {
+    grid-column: 1 / -1;
+  }
+
+  .phase--factory .node {
+    display: none;
+  }
+}
+
+@container page (min-width: 70rem) {
+  .agents .section-head {
+    max-width: 34rem;
+    margin-bottom: 0;
+  }
+
+  .evolution {
+    --beam-edge-gap: 2.9rem;
+    --beam-height: 13.6rem;
+
+    grid-template-columns: 25rem 37rem;
+    gap: 0;
+    justify-content: space-between;
+    align-items: start;
+    padding-top: 7.6rem;
+  }
+
+  .phase .node {
+    display: none;
+  }
+
+  .phase--engine {
+    --beam-height: 7rem;
+
+    margin-top: 6.6rem;
+  }
+
+  .way--evolution-drop,
+  .way--evolution-turn,
+  .way--evolution-level,
+  .way--phase-in,
+  .way--phase-out,
+  .way--phase-side,
+  .way--framework-side,
+  .way--framework-turn {
+    display: block;
+  }
+
+  .way--evolution-drop,
+  .way--evolution-turn {
+    top: 3.6rem;
+  }
+
+  .way--evolution-turn,
+  .way--evolution-level {
+    left: calc(-1 * var(--beam-edge-gap));
+  }
+
+  .way--evolution-level {
+    top: 21.2rem;
+  }
+
+  .way--phase-in,
+  .way--phase-out,
+  .way--phase-side {
+    top: var(--beam-height);
+  }
+
+  .way--phase-in {
+    left: 0;
+  }
+
+  .way--phase-out {
+    left: 100%;
+  }
+
+  .way--phase-side,
+  .way--framework-side {
+    left: calc(100% + var(--beam-edge-gap));
+  }
+
+  .framework {
+    grid-column: 1 / -1;
+    margin-top: 7.4rem;
+  }
+
+  .way--framework-side,
+  .way--framework-turn {
+    top: -5rem;
+  }
+
+  .way--framework-turn {
+    left: 50%;
+  }
+
+  .framework > .node {
+    top: -2.6rem;
+  }
+
+  .norwright,
+  .empirical {
+    max-width: 70rem;
+    margin-inline: auto;
+  }
+
+  .norwright {
+    padding: 2.4rem 2.5rem 1.8rem;
+  }
+
+  .norwright .phase-tag span {
+    display: inline;
+  }
+
+  .norwright .phase-tag span::after {
+    content: " ·";
+  }
+
+  .norwright > .norwright-wide {
+    display: block;
+    margin-top: 3.9rem;
+  }
+
+  .norwright > .norwright-narrow {
+    display: none;
+  }
+
+  .empirical {
+    padding: 2.1rem 2.5rem 2rem;
+  }
+
+  .cycle-arcs {
+    display: block;
+    width: 100%;
+    margin-top: 1rem;
+    overflow: visible;
+  }
+
+  .cycle-arc {
+    fill: color-mix(in oklab, var(--cool) 9%, transparent);
+    stroke: var(--cool);
+    stroke-width: 1.75;
+  }
+
+  .cycle-ground {
+    stroke: var(--line);
+  }
+
+  .cycle-end {
+    fill: var(--cool);
+  }
+
+  .cycles {
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: auto;
+    margin-top: 0.5rem;
+    text-align: center;
+  }
+
+  .cycles li {
+    display: flex;
+    flex-direction: column;
+    padding: 0 0.5rem;
+  }
+
+  .cycles li::before,
+  .cycles li::after {
+    display: none;
+  }
+
+  .cycles time {
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+}

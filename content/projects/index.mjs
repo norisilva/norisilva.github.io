@@ -4,4 +4,4 @@ import squadEngine from "./squad-engine.mjs";
 import ultimateApex from "./ultimate-apex.mjs";
 import vicSquadBuilder from "./vic-squad-builder.mjs";
 
-export const projects = [vicSquadBuilder, squadEngine, kalmetra, ultimateApex, decisionEngine];
+export const projects = [squadEngine, vicSquadBuilder, kalmetra, ultimateApex, decisionEngine];

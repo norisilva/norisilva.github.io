@@ -333,15 +333,6 @@
     margin-top: 5rem;
   }
 
-  .way--people-drop,
-  .way--people-turn {
-    top: -4.5rem;
-  }
-
-  .way--people-turn {
-    left: calc(100% + var(--talk-overhang) - 0.1111 * var(--talk-width));
-  }
-
   .way--talk-in,
   .way--talk-out {
     left: var(--talk-beam);

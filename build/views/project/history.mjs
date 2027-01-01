@@ -1,13 +1,8 @@
 import { classes, html } from "../../html.mjs";
 import { sectionHead, way } from "../components.mjs";
+import { shortDate } from "../dates.mjs";
 
-function readableDate(date, { lang, project }) {
-  const [year, month, day] = date.split("-").map(Number);
-  const name = project.history.months[month - 1];
-  return lang === "en" ? `${name} ${day}, ${year}` : `${day} ${name} ${year}`;
-}
-
-const moment = (delivery, t) => (delivery.planned ? t.project.history.planned : html`<time datetime="${delivery.date}">${readableDate(delivery.date, t)}</time>`);
+const moment = (delivery, t) => (delivery.planned ? t.project.history.planned : shortDate(delivery.date, t));
 
 const point = ({ delivery, index, current, t }) => html`<label class="${classes("milestone", delivery.planned && "milestone--planned")}">
   <input type="radio" name="entrega" value="${index}" ${index === current && html`checked`}>

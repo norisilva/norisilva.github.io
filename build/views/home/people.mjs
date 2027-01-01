@@ -46,8 +46,6 @@ export const people = ({ t, other }) =>
     alternate: other.people,
     name: "people",
     body: html`${lightSource()}
-${way("people-drop", "drop")}
-${way("people-turn", "corner")}
 <div class="lesson">
   ${sectionHead(t.people)}
   ${talk(t.people.talk, t.lang)}

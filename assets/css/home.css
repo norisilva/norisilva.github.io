@@ -640,58 +640,6 @@
   margin-top: 1rem;
 }
 
-.agents {
-  --glow-y: 60%;
-}
-
-.fusion {
-  position: relative;
-  display: grid;
-  gap: 3rem;
-}
-
-.fork,
-.fusion > .node--large {
-  display: none;
-}
-
-.fusion > .node {
-  top: 0;
-}
-
-.line h3 {
-  margin-top: 1.4rem;
-}
-
-.line p {
-  margin-top: 0.4rem;
-}
-
-.kyberloop {
-  margin-top: 3rem;
-  padding: 1.75rem 2.25rem 1.25rem;
-  text-align: center;
-}
-
-.kyberloop h3 {
-  margin-bottom: 0.5rem;
-  font-size: 2rem;
-  letter-spacing: -0.03em;
-}
-
-.kyberloop .closed-source {
-  margin-top: 0.9rem;
-}
-
-.kyberloop .closed-tip {
-  left: 50%;
-  transform: translate(-50%, 0.35rem);
-}
-
-.kyberloop .closed-source:is(:hover, :focus-within, .is-open) .closed-tip {
-  transform: translate(-50%, 0);
-}
-
 .closed-source {
   position: relative;
   display: inline-flex;
@@ -1256,7 +1204,6 @@
 
   .bento,
   .duo,
-  .fusion,
   .quartet {
     grid-template-columns: 1fr 1fr;
   }
@@ -1287,7 +1234,7 @@
 
 @container page (min-width: 70rem) {
   .career {
-    padding-bottom: 9rem;
+    padding-bottom: 5.5rem;
   }
 
   .career .section-head {
@@ -1297,6 +1244,7 @@
 
   .career-track {
     position: relative;
+    z-index: 0;
   }
 
   .wisps {
@@ -1596,53 +1544,6 @@
     background: var(--pool-warm);
   }
 
-  .agents .section-head {
-    max-width: min(30rem, 34cqi);
-    margin-bottom: 0.75rem;
-  }
-
-  .fusion {
-    gap: 0 15rem;
-    min-height: 36.25rem;
-    padding-top: 4.75rem;
-  }
-
-  .fusion > .node--large {
-    top: 36.25rem;
-    display: block;
-  }
-
-  .fork {
-    position: absolute;
-    left: 50%;
-    top: 0;
-    z-index: -1;
-    display: block;
-    width: 56.25rem;
-    height: 36.25rem;
-    max-width: none;
-    transform: translateX(-50%);
-  }
-
-  .line--left .screen {
-    margin-inline-start: -1rem;
-    transform: perspective(100rem) rotateY(9deg);
-  }
-
-  .line--right .screen {
-    margin-inline-end: -1rem;
-    transform: perspective(100rem) rotateY(-9deg);
-  }
-
-  .line--right > :not(.screen) {
-    margin-inline-start: clamp(0rem, 4.4cqi, 4rem);
-  }
-
-  .kyberloop {
-    max-width: 36.25rem;
-    margin: 4.75rem auto 0;
-  }
-
   .comet {
     display: flex;
     align-items: center;
@@ -1855,7 +1756,6 @@
 
 @media print {
   .earlier > summary .button,
-  .fork,
   .bolt,
   .wisps {
     display: none;

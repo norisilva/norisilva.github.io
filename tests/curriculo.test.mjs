@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { phoneFrom } from "../assets/js/phone.js";
+import { EXTERNAL } from "../content/links.mjs";
 import pt from "../content/pt.mjs";
 import resume from "../content/resume.mjs";
 import { DOCUMENTS, RESUME, attributeValues, read, visibleText } from "./helpers.mjs";
@@ -27,7 +28,7 @@ test("o telefone do link só é aceito com país, DDD e número", () => {
 });
 
 test("o texto começa por nome, cargo e contato, e segue a ordem de leitura", () => {
-  const landmarks = ["Nori Silva", pt.career.roles[0].role, "norisilva.github.io", "Residência em Belo Horizonte e Uberlândia, MG", "20+", "Trajetória", "Pesquisa e produtos próprios", "Formação", "Como eu lidero", "Tecnologias", "Certificações", "Ensino e comunidade"];
+  const landmarks = ["Nori Silva", pt.career.roles[0].role, "norisilva.github.io", "Residência em Belo Horizonte e Uberlândia, MG", "20+", "Trajetória", "Pesquisa e produtos próprios", "Formação", "Como eu lidero", "Tecnologias", "Certificações", "Livro, ensino e comunidade"];
   const positions = landmarks.map((landmark) => text.indexOf(landmark));
   assert.ok(!positions.includes(-1), landmarks[positions.indexOf(-1)]);
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
@@ -45,10 +46,21 @@ test("o currículo não tem foto, e o que é pessoal fica só no site", () => {
 });
 
 test("os endereços aparecem por extenso, para quem lê no papel", () => {
-  for (const address of ["norisilva.github.io", "linkedin.com/in/norisilva", "github.com/norisilva"]) {
+  for (const address of ["norisilva.github.io", "buildingblocksbook.online", "linkedin.com/in/norisilva", "github.com/norisilva"]) {
     assert.ok(text.includes(address), address);
     assert.ok(attributeValues(html, "href").some((href) => href.startsWith(`https://${address}`) || href.startsWith(`https://www.${address}`)), address);
   }
+});
+
+test("o e-mail aparece por extenso, para quem imprime", () => {
+  const address = EXTERNAL.email.replace("mailto:", "");
+  assert.match(html, new RegExp(`<a href="${EXTERNAL.email}">${address}</a>`));
+});
+
+test("os produtos seguem a ordem em que um evoluiu do outro", () => {
+  const places = ["squad-engine:", "Vic Squad Builder:", "Norwright:"].map((name) => text.indexOf(name));
+  assert.ok(!places.includes(-1));
+  assert.deepEqual(places, [...places].sort((a, b) => a - b));
 });
 
 test("todo desenho é decorativo", () => {

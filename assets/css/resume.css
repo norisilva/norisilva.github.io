@@ -394,10 +394,15 @@ section + section,
     --size-small: 11.6px;
     --size-value: 28px;
     --line: 17px;
-    --topic-gap: 26px;
+    --topic-gap: 20px;
     --title-gap: 12px;
-    --item-gap: 8px;
-    --role-gap: 14px;
+    --item-gap: 6.5px;
+    --role-gap: 11px;
+  }
+
+  .columns > :first-child {
+    --topic-gap: 17px;
+    --item-gap: 5px;
   }
 
   .sheet {
@@ -528,11 +533,11 @@ section + section,
   .run {
     inset: 11px auto auto -46px;
     width: 46px;
-    height: calc(100% - 19px);
+    height: calc(100% + var(--topic-gap) - 45px);
   }
 
   .turn {
-    inset: calc(100% - 9px) auto auto -46px;
+    inset: calc(100% + var(--topic-gap) - 35px) auto auto -46px;
     width: 46px;
     height: 46px;
     overflow: visible;
@@ -578,7 +583,7 @@ section + section,
     --accent-text: var(--l-ink);
     --cool-pale: var(--l-ink);
     --title-gap: 9px;
-    --topic-gap: 24px;
+    --topic-gap: 20px;
   }
 
   :root[data-paper="plain"],

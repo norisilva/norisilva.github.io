@@ -1,4 +1,5 @@
 import { ENGINE } from "./engine.mjs";
+import { EXTERNAL } from "./links.mjs";
 import pt from "./pt.mjs";
 
 const CONDENSED = {
@@ -27,8 +28,10 @@ export default {
     {
       title: "Pesquisa e produtos próprios",
       items: [
-        { name: "Vic Squad Builder", summary: "fábrica de times agênticos." },
-        { name: "Kalmetra", summary: "plataforma aberta de telemetria de jogos." },
+        { name: "squad-engine", summary: "motor de squads, ago. 2026." },
+        { name: "Vic Squad Builder", summary: "evolução do motor, ago. 2026." },
+        { name: "Norwright", summary: "evolução da Vic, dez. 2026, em 8+\u00a0projetos." },
+        { name: "Kalmetra", summary: "plataforma de telemetria de jogos." },
         { name: "Ultimate Apex e OpenApex", summary: "telemetria com acessibilidade." },
         { name: ENGINE.name, summary: "motor de decisão para rotas." },
       ],
@@ -68,8 +71,9 @@ export default {
       ],
     },
     {
-      title: "Ensino e comunidade",
+      title: "Livro, ensino e comunidade",
       items: [
+        { name: "Building Blocks com IA", summary: "livro autoral, 226 páginas.", url: EXTERNAL.book },
         { name: "Mentoria gratuita", summary: "voluntária, desde 2022." },
         { name: "Palestras", summary: "Arquitetura como Código, Java Streams e Clean Code." },
         { name: "Aulas profissionalizantes", summary: "PHP, Java e web design, de 2011 a 2013." },

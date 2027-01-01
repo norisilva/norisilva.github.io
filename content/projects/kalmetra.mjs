@@ -87,12 +87,12 @@ export default {
   pt: {
     name: "Kalmetra",
     search: {
-      title: "Kalmetra: plataforma aberta de telemetria de jogos",
-      description: "Plataforma aberta de telemetria de jogos, com API REST, SDKs em Python e TypeScript, replay determinístico e um módulo dedicado à acessibilidade.",
+      title: "Kalmetra: plataforma de telemetria de jogos",
+      description: "Plataforma de telemetria de jogos, com API REST, SDKs em Python e TypeScript, replay determinístico e um módulo dedicado à acessibilidade.",
     },
-    tag: "Telemetria aberta",
+    tag: "Telemetria de jogos",
     brief: "API REST, SDKs em Python e TypeScript e replay determinístico. Um modelo único reduz a integração de N vezes M para N mais M adaptadores.",
-    lead: "Plataforma aberta de engenharia de telemetria, com replay determinístico e um módulo dedicado à acessibilidade.",
+    lead: "Plataforma de engenharia de telemetria, com replay determinístico e um módulo dedicado à acessibilidade.",
     cover: "Página do Kalmetra com o painel de telemetria",
     facts: [
       { value: "API REST", label: "para qualquer programa" },
@@ -111,12 +111,12 @@ export default {
   en: {
     name: "Kalmetra",
     search: {
-      title: "Kalmetra: open platform for game telemetry",
-      description: "Open platform for game telemetry, with a REST API, Python and TypeScript SDKs, deterministic replay and a module dedicated to accessibility.",
+      title: "Kalmetra: platform for game telemetry",
+      description: "Platform for game telemetry, with a REST API, Python and TypeScript SDKs, deterministic replay and a module dedicated to accessibility.",
     },
-    tag: "Open telemetry",
+    tag: "Game telemetry",
     brief: "REST API, Python and TypeScript SDKs and deterministic replay. A single model cuts integration from N times M down to N plus M adapters.",
-    lead: "Open telemetry engineering platform, with deterministic replay and a module dedicated to accessibility.",
+    lead: "Telemetry engineering platform, with deterministic replay and a module dedicated to accessibility.",
     cover: "Kalmetra page with the telemetry dashboard",
     facts: [
       { value: "REST API", label: "for any program" },

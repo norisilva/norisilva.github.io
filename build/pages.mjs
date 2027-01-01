@@ -30,7 +30,7 @@ function homePage(language, context) {
     path: t.root,
     title: t.meta.title,
     description: t.meta.description,
-    styles: ["drawings", "home", "people"],
+    styles: ["drawings", "home", "book", "people", "evolution"],
     share: shareOf(`home-${language}`, `${OWNER}: ${t.hero.title}`),
     type: "profile",
     structuredData: homeData(t),

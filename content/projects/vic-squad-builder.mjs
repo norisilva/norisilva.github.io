@@ -2,6 +2,7 @@ export default {
   slug: "vic-squad-builder",
   site: "https://norisilva.github.io/platform-vic-squad-builder/",
   area: "agents",
+  since: "2026-08-16",
   stack: [
     "Python",
     "Angular",
@@ -120,16 +121,17 @@ export default {
       description: "Projeta, monta e governa times agênticos dentro do repositório. Papéis de produto, arquitetura, desenvolvimento e QA, com aprovação humana em cada fase.",
     },
     tag: "Fábrica de times agênticos",
-    brief: "Projeta, monta e governa times agênticos, com revisão humana no fluxo.",
+    stage: "A fábrica",
+    brief: "A evolução do squad-engine: entrevista o time, monta a squad e a governa, com aprovação humana em cada fase.",
     lead: "Projeta, monta e governa times agênticos dentro do repositório, com revisão humana em cada fase.",
-    cover: "Página do Vic Squad Builder com a proposta do produto",
+    cover: "Página da Vic Squad Builder com a proposta do produto",
     facts: [
       { value: "6+", label: "agentes que montam a squad" },
       { value: "7+", label: "papéis na squad montada" },
       { value: "419+", label: "testes automatizados aprovados" },
       { value: "2+", label: "assistentes atendidos, Claude Code e GitHub Copilot" },
     ],
-    how: "A Fábrica entrevista o time, valida a configuração e monta a squad dentro do repositório. A squad montada separa papéis de negócio, produto, arquitetura, desenvolvimento, revisão e QA, que passam trabalho só por um registro em arquivo. Cada fase tem critério de entrada e de saída, e a aprovação é sempre humana.",
+    how: "É a evolução do squad-engine, e do uso dele nasceu o Norwright. A Fábrica entrevista o time, valida a configuração e monta a squad dentro do repositório. A squad montada separa papéis de negócio, produto, arquitetura, desenvolvimento, revisão e QA, que passam trabalho só por um registro em arquivo. Cada fase tem critério de entrada e de saída, e a aprovação é sempre humana.",
     use: [
       "Montagem de squads em repositório novo ou existente",
       "Produtos divididos em vários repositórios de microsserviços",
@@ -144,7 +146,8 @@ export default {
       description: "Designs, assembles and governs agentic teams inside the repository. Product, architecture, development and QA roles, with human approval in every phase.",
     },
     tag: "Agentic team factory",
-    brief: "Designs, assembles and governs agentic teams, with human review in the flow.",
+    stage: "The factory",
+    brief: "The evolution of squad-engine: it interviews the team, assembles the squad and governs it, with human approval in every phase.",
     lead: "Designs, assembles and governs agentic teams inside the repository, with human review in every phase.",
     cover: "Vic Squad Builder page with the product's proposition",
     facts: [
@@ -153,7 +156,7 @@ export default {
       { value: "419+", label: "automated tests passing" },
       { value: "2+", label: "assistants supported, Claude Code and GitHub Copilot" },
     ],
-    how: "The Factory interviews the team, validates the configuration and assembles the squad inside the repository. The assembled squad separates business, product, architecture, development, review and QA roles, which hand work over only through a file-based record. Each phase has entry and exit criteria, and approval is always human.",
+    how: "It is the evolution of squad-engine, and its use gave rise to Norwright. The Factory interviews the team, validates the configuration and assembles the squad inside the repository. The assembled squad separates business, product, architecture, development, review and QA roles, which hand work over only through a file-based record. Each phase has entry and exit criteria, and approval is always human.",
     use: [
       "Squad assembly in a new or existing repository",
       "Products split across several microservice repositories",

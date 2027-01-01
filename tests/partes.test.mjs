@@ -10,7 +10,7 @@ const TEXTS = {
   pt: {
     root: "/projetos/",
     soon: "Em breve",
-    open: /código aberto/,
+    open: /edição comunitária/i,
     closed: /código fechado/,
     technologies: "Tecnologias",
     formula: `${ENGINE.name} + Add-ons de automobilismo = Drive Engine`,
@@ -24,7 +24,7 @@ const TEXTS = {
   en: {
     root: "/en/projects/",
     soon: "Coming soon",
-    open: /open source/,
+    open: /community edition/i,
     closed: /closed source/,
     technologies: "Technologies",
     formula: `${ENGINE.name} + Motorsport add-ons = Drive Engine`,

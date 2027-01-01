@@ -36,7 +36,7 @@ Os testes falham se as páginas geradas estiverem diferentes do conteúdo.
 2. Ponha a capa em `assets/img/projects/` com 640 e 1280 px de largura e a imagem de compartilhamento em `assets/img/share/`, com 1200 por 630 px.
 3. Rode `npm run build` e `npm test`.
 
-A seção "Times agênticos" do início foi desenhada para dois projetos (`area: "agents"`). Os demais usam `area: "products"`.
+A seção "Times agênticos" do início foi desenhada para dois projetos (`area: "agents"`, com `since` e `stage`) e termina no Norwright. As datas e os commits do cartão "O método é empírico" ficam em `content/evolution.mjs`, e os textos em `agents`, nos dois arquivos de texto. Os demais projetos usam `area: "products"`.
 
 ## O céu do topo
 

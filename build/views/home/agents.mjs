@@ -1,12 +1,22 @@
-import { forkDrawing } from "../../drawings/scenery.mjs";
+import { CYCLES, NORWRIGHT_SINCE } from "../../../content/evolution.mjs";
+import { cyclesDrawing } from "../../drawings/cycles.mjs";
+import { norwrightDrawing } from "../../drawings/norwright.mjs";
 import { html } from "../../html.mjs";
 import { closedSource, cover, more, node, projectAction, section, sectionHead, way } from "../components.mjs";
+import { longDate, shortDate } from "../dates.mjs";
 
-const SIDES = ["left", "right"];
-const SCREEN_SIZES = "(min-width: 70rem) 520px, calc(100vw - 4rem)";
+const PHASES = ["engine", "factory"];
+const SCREEN_SIZES = "(min-width: 70rem) 592px, calc(100vw - 4rem)";
 
-const line = (project, t, side) => html`<article class="line line--${side}">
+const phaseTag = (name, date, t) => html`<p class="phase-tag"><span>${name}</span> ${longDate(date, t)}</p>`;
+
+const phase = (project, t, name) => html`<article class="phase phase--${name}">
+  ${node()}
+  ${way("phase-in", "joint")}
+  ${way("phase-out", "start")}
+  ${name === "factory" && way("phase-side", "corner")}
   <figure class="screen">${cover({ slug: project.slug, alt: project.cover, sizes: SCREEN_SIZES })}</figure>
+  ${phaseTag(project.stage, project.since, t)}
   <h3>${project.name}</h3>
   <p>${project.brief}</p>
   <div class="actions">
@@ -15,26 +25,52 @@ const line = (project, t, side) => html`<article class="line line--${side}">
   </div>
 </article>`;
 
+const norwright = (content, t) => html`<article class="card norwright">
+  ${phaseTag(content.stage, NORWRIGHT_SINCE, t)}
+  <h3>${content.name}</h3>
+  <p>${content.summary}</p>
+  <p class="adoption">${content.reach}</p>
+  ${norwrightDrawing(content)}
+  ${closedSource("tip-norwright", t)}
+</article>`;
+
+const cycle = ({ date, commit }, { title, summary }, index, t) => html`<li style="--index: ${index}">
+  <strong>${title}</strong>
+  <span>${summary}</span>
+  ${shortDate(date, t)}
+  <code>${commit}</code>
+</li>`;
+
+const method = ({ title, summary, cycles }, t) => html`<article class="card empirical">
+  <h3>${title}</h3>
+  <p>${summary}</p>
+  ${cyclesDrawing(CYCLES.length)}
+  <ol class="cycles">
+    ${CYCLES.map((milestone, index) => cycle(milestone, cycles[index], index, t))}
+  </ol>
+  ${way("card-bottom")}
+</article>`;
+
 export function agents({ t, other, projects }) {
-  const lines = projects.filter((project) => project.area === "agents");
-  if (lines.length !== SIDES.length) throw new Error(`A seção de times agênticos mostra ${SIDES.length} projetos, mas há ${lines.length}`);
-  const { kyberloop } = t.agents;
+  const phases = projects.filter((project) => project.area === "agents");
+  if (phases.length !== PHASES.length) throw new Error(`A seção de times agênticos mostra ${PHASES.length} projetos, mas há ${phases.length}`);
   return section({
     content: t.agents,
     alternate: other.agents,
     name: "agents",
     body: html`${sectionHead(t.agents)}
-<div class="fusion">
-  ${node()}
-  ${forkDrawing()}
-  ${lines.map((project, index) => line(project, t, SIDES[index]))}
-  ${node("large", "start")}
-</div>
-<article class="card kyberloop">
-  <h3>${kyberloop.title}</h3>
-  <p>${kyberloop.summary}</p>
-  ${closedSource("tip-kyberloop", t)}
-  ${way("card-bottom")}
-</article>`,
+<div class="evolution">
+  ${way("evolution-drop", "drop")}
+  ${way("evolution-turn", "corner")}
+  ${way("evolution-level", "corner")}
+  ${phases.map((project, index) => phase(project, t, PHASES[index]))}
+  <div class="framework">
+    ${way("framework-side", "corner")}
+    ${way("framework-turn", "corner")}
+    ${node("large")}
+    ${norwright(t.agents.norwright, t)}
+    ${method(t.agents.method, t)}
+  </div>
+</div>`,
   });
 }

@@ -21,6 +21,8 @@ export const EXTERNAL = Object.freeze({
   youtube: "https://www.youtube.com/@eng.norisilva",
   hackerrank: "https://www.hackerrank.com/profile/engnorisilva",
   email: "mailto:norivan.oliveira@gmail.com",
+  book: "https://buildingblocksbook.online/",
+  bookCode: `${GITHUB}/building-blocks-book`,
   manifesto: "https://manifesto.softwarecraftsmanship.org/",
   dataPlatform: `${SITE}/open-agnostic-data-platform/`,
 });

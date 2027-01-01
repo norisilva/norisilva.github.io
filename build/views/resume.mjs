@@ -7,13 +7,15 @@ import { fontPreload, icons, preview, stylesheets } from "./head.mjs";
 
 const written = (url) => url.replace(/^(?:https:\/\/(?:www\.)?|mailto:)/, "").replace(/\/$/, "");
 
-const contact = (url) => html`<li><a href="${url}">${written(url)}</a></li>`;
+const address = (url) => html`<a href="${url}">${written(url)}</a>`;
+
+const contact = (url) => html`<li>${address(url)}</li>`;
 
 const topic = ({ title, items }, drawing = "") => html`<section>
   ${drawing}
   <h2>${title}</h2>
   <ul class="topic">
-    ${items.map(({ name, summary }) => html`<li><strong>${name}:</strong> ${withPlus(summary)}</li>`)}
+    ${items.map(({ name, summary, url }) => html`<li><strong>${name}:</strong> ${withPlus(summary)}${url && html` ${address(url)}`}</li>`)}
   </ul>
 </section>`;
 

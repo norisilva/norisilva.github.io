@@ -3,7 +3,7 @@ import { brandMark } from "../drawings/brand.mjs";
 import { html, raw } from "../html.mjs";
 
 const NAVIGATION = ["career", "people", "method", "agents", "projects", "content"];
-const SEARCHABLE = ["career", "people", "pace", "method", "insight", "agents", "community", "accessibility", "projects", "content", "partnership"];
+const SEARCHABLE = ["career", "book", "people", "pace", "method", "insight", "agents", "community", "accessibility", "projects", "content", "partnership"];
 
 const personIcon = raw('<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="3" r="1.4"/><path d="M3 6h10M8 6v4M8 10l-2.5 4.5M8 10l2.5 4.5"/></svg>');
 const searchIcon = raw('<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>');

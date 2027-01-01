@@ -11,7 +11,7 @@ import { DOCUMENTS, EVERY_PAGE, HOME, PAGES, attributeValues, externalLinks, pro
 
 const PUBLISHED_LINKS = JSON.parse(read("tests/fixtures/enderecos-publicados.json"));
 const PROTECTED_NAMES = new Set(JSON.parse(read("tests/fixtures/nomes-protegidos.json")));
-const PORTUGUESE_SECTIONS = ["inicio", "trajetoria", "pessoas", "entrega", "metodo", "observabilidade", "agentes", "comunidade", "acessibilidade", "projetos", "conteudo", "parceria"];
+const PORTUGUESE_SECTIONS = ["inicio", "trajetoria", "livro", "pessoas", "entrega", "metodo", "observabilidade", "agentes", "comunidade", "acessibilidade", "projetos", "conteudo", "parceria"];
 const PHONE = /(?:\+55|wa\.me|whatsapp\.com|\(?\b34\)?[\s-]?9\d{4}[\s-]?\d{4})/i;
 const EMAIL = /mailto:|&#(?:64|x40);|[\w.+-]+@[\w-]+\.[a-z]{2,}/i;
 const SERVED_TEXT = ["sitemap.xml", "robots.txt", ...["js", "css"].flatMap((folder) => readdirSync(new URL(`../assets/${folder}`, import.meta.url)).map((file) => `assets/${folder}/${file}`))];
@@ -190,12 +190,24 @@ test("os artigos vêm em ordem: a série no blog do Bradesco, os do LinkedIn e o
 });
 
 test("projetos com repositorio privado mostram selo de codigo fechado com tooltip explicativo nos dois idiomas", () => {
-  const closedRepos = ["kyberloop", "tychoscope", "demo-arquitetura-evolutiva", "community-care-pulse-hub", "community-talk-java-streams-clean-code", "community-mainframe-to-spring-migration"];
   for (const [language, copy] of [["pt", pt], ["en", en]]) {
     const html = home[language];
-    for (const repo of closedRepos) assert.ok(!html.includes(`${EXTERNAL.github}/${repo}`), `${repo} em ${language}`);
     const tips = [...html.matchAll(/role="tooltip">([^<]+)<\/span>/g)].map((match) => match[1]);
     assert.equal(tips.length, 6, language);
     for (const tip of tips) assert.equal(tip, copy.ui.closedSourceReason, language);
   }
+});
+
+test("no GitHub, as páginas só levam ao perfil e ao código do livro", () => {
+  const allowed = [EXTERNAL.github, EXTERNAL.repositories, EXTERNAL.bookCode];
+  for (const { name, html } of EVERY_PAGE) {
+    const links = attributeValues(html, "href").filter((href) => href.startsWith(EXTERNAL.github));
+    for (const link of links) assert.ok(allowed.includes(link), `${link} em ${name}`);
+  }
+});
+
+test("nenhum projeto fechado é apresentado como aberto", () => {
+  const claims = /(?:motor|projeto|código) aberto|(?:plataforma|edição|telemetria) aberta|open (?:engine|project|platform|edition|telemetry|code)/i;
+  for (const { name, html } of EVERY_PAGE) assert.doesNotMatch(html, claims, name);
+  assert.doesNotMatch(JSON.stringify(projects), /open[ -]source/i);
 });

@@ -1,4 +1,3 @@
-import { EXTERNAL } from "../../../content/links.mjs";
 import { html } from "../../html.mjs";
 import { core, cta, facts, quiet, way } from "../components.mjs";
 
@@ -15,7 +14,7 @@ export const hero = ({ t, other }) => html`<section class="hero" id="${t.hero.id
       <div class="actions">
         ${cta(`#${t.projects.id}`, t.hero.seeProjects)}
         ${quiet(`#${t.career.id}`, t.hero.seeCareer)}
-        ${quiet(EXTERNAL.github, "GitHub")}
+        ${quiet(`#${t.book.id}`, t.hero.seeBook)}
       </div>
     </div>
     ${facts(t.hero.facts)}

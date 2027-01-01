@@ -79,10 +79,10 @@ test("o céu do topo só é carregado depois da página", () => {
 });
 
 for (const { name, file, html } of EVERY_PAGE) {
-  test(`${name}: menos de 17 KB de CSS e de 40 KB de HTML, comprimidos`, () => {
+  test(`${name}: menos de 19 KB de CSS e de 40 KB de HTML, comprimidos`, () => {
     const sheets = localPaths(html).filter((path) => path.endsWith(".css")).map((path) => path.slice(1));
     assert.ok(sheets.length > 0);
-    assert.ok(weight(sheets) < 17 * KB, `${weight(sheets)} bytes de CSS`);
+    assert.ok(weight(sheets) < 19 * KB, `${weight(sheets)} bytes de CSS`);
     assert.ok(gzipSize(file) < 40 * KB, `${gzipSize(file)} bytes de HTML`);
   });
 }

@@ -13,13 +13,13 @@ export default {
       date: "2026-08-01",
       pt: {
         title: "OpenApex 2.0",
-        delivered: "A edição aberta traz previsão de desgaste de pneus e configuração do carro por pista, em janelas sobre o jogo.",
+        delivered: "A edição comunitária traz previsão de desgaste de pneus e configuração do carro por pista, em janelas sobre o jogo.",
         measured: "Interface em 6+ idiomas.",
         learned: "Sem esperar a calibração inicial, a primeira volta corrompia a estatística de desgaste.",
       },
       en: {
         title: "OpenApex 2.0",
-        delivered: "The open edition brings tire wear prediction and car setup by track, in windows over the game.",
+        delivered: "The community edition brings tire wear prediction and car setup by track, in windows over the game.",
         measured: "Interface in 6+ languages.",
         learned: "Without waiting for the initial calibration, the first lap corrupted the wear statistics.",
       },
@@ -68,12 +68,12 @@ export default {
     name: "Ultimate Apex\u00a0· OpenApex",
     search: {
       title: "Ultimate Apex e OpenApex: telemetria para simulador",
-      description: "Telemetria, voz e acessibilidade para quem corre em simulador. OpenApex, a edição aberta, e Ultimate Apex, a completa, com motor de decisão próprio.",
+      description: "Telemetria, voz e acessibilidade para quem corre em simulador. OpenApex, a edição comunitária, e Ultimate Apex, a completa, com motor de decisão próprio.",
     },
     tag: "Assistente de corrida em duas edições",
     siteLabel: "Visitar o OpenApex",
-    brief: "Telemetria, voz e acessibilidade para quem corre em simulador. Uma edição aberta para a comunidade e uma completa, com motor de decisão próprio.",
-    lead: "Telemetria, voz e acessibilidade para quem corre em simulador. Uma edição aberta para a comunidade e uma completa, com motor de decisão próprio.",
+    brief: "Telemetria, voz e acessibilidade para quem corre em simulador. Uma edição para a comunidade e uma completa, com motor de decisão próprio.",
+    lead: "Telemetria, voz e acessibilidade para quem corre em simulador. Uma edição para a comunidade e uma completa, com motor de decisão próprio.",
     cover: "Página do OpenApex com a proposta do produto",
     facts: [
       { value: "6+", label: "idiomas no OpenApex" },
@@ -86,7 +86,7 @@ export default {
       items: [
         {
           title: "OpenApex",
-          tag: "Edição comunitária, código aberto",
+          tag: "Edição comunitária",
           summary: "Um aplicativo leve para Windows, com suporte a F1\u00a024 e F1\u00a025.",
           points: [
             "Previsão de desgaste dos pneus e da janela de parada",
@@ -128,12 +128,12 @@ export default {
     name: "Ultimate Apex\u00a0· OpenApex",
     search: {
       title: "Ultimate Apex and OpenApex: sim racing telemetry",
-      description: "Telemetry, voice and accessibility for sim racers. OpenApex, the open edition, and Ultimate Apex, the complete one, with its own decision engine.",
+      description: "Telemetry, voice and accessibility for sim racers. OpenApex, the community edition, and Ultimate Apex, the complete one, with its own decision engine.",
     },
     tag: "Race assistant in two editions",
     siteLabel: "Visit OpenApex",
-    brief: "Telemetry, voice and accessibility for sim racers. An open edition for the community and a complete one, with its own decision engine.",
-    lead: "Telemetry, voice and accessibility for sim racers. An open edition for the community and a complete one, with its own decision engine.",
+    brief: "Telemetry, voice and accessibility for sim racers. One edition for the community and a complete one, with its own decision engine.",
+    lead: "Telemetry, voice and accessibility for sim racers. One edition for the community and a complete one, with its own decision engine.",
     cover: "OpenApex page with the product's proposition",
     facts: [
       { value: "6+", label: "languages in OpenApex" },
@@ -146,7 +146,7 @@ export default {
       items: [
         {
           title: "OpenApex",
-          tag: "Community edition, open source",
+          tag: "Community edition",
           summary: "A lightweight Windows application for F1\u00a024 and F1\u00a025.",
           points: [
             "Prediction of tire wear and of the pit window",

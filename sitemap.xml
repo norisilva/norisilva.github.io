@@ -13,18 +13,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://norisilva.github.io/"/>
   </url>
   <url>
-    <loc>https://norisilva.github.io/projetos/vic-squad-builder/</loc>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://norisilva.github.io/projetos/vic-squad-builder/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://norisilva.github.io/en/projects/vic-squad-builder/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://norisilva.github.io/projetos/vic-squad-builder/"/>
-  </url>
-  <url>
-    <loc>https://norisilva.github.io/en/projects/vic-squad-builder/</loc>
-    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://norisilva.github.io/projetos/vic-squad-builder/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://norisilva.github.io/en/projects/vic-squad-builder/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://norisilva.github.io/projetos/vic-squad-builder/"/>
-  </url>
-  <url>
     <loc>https://norisilva.github.io/projetos/squad-engine/</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://norisilva.github.io/projetos/squad-engine/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://norisilva.github.io/en/projects/squad-engine/"/>
@@ -35,6 +23,18 @@
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://norisilva.github.io/projetos/squad-engine/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://norisilva.github.io/en/projects/squad-engine/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://norisilva.github.io/projetos/squad-engine/"/>
+  </url>
+  <url>
+    <loc>https://norisilva.github.io/projetos/vic-squad-builder/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://norisilva.github.io/projetos/vic-squad-builder/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norisilva.github.io/en/projects/vic-squad-builder/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://norisilva.github.io/projetos/vic-squad-builder/"/>
+  </url>
+  <url>
+    <loc>https://norisilva.github.io/en/projects/vic-squad-builder/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://norisilva.github.io/projetos/vic-squad-builder/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://norisilva.github.io/en/projects/vic-squad-builder/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://norisilva.github.io/projetos/vic-squad-builder/"/>
   </url>
   <url>
     <loc>https://norisilva.github.io/projetos/kalmetra/</loc>

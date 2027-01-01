@@ -1,0 +1,138 @@
+.book {
+  --cover-overhang: 1.9rem;
+}
+
+.book .section-head {
+  margin-bottom: 2rem;
+  text-wrap: balance;
+}
+
+.book-stage {
+  position: relative;
+  width: 14.5rem;
+  margin: 0 0 4.2rem var(--cover-overhang);
+}
+
+.book-cover {
+  position: relative;
+  display: block;
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--cool) 30%, transparent), 0 2.4rem 4.5rem -0.6rem var(--shadow), 0 0 5rem var(--glow-cool);
+}
+
+.book-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.book-name {
+  color: var(--accent-text);
+  font-size: var(--text-h3);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.book-about {
+  max-width: 29rem;
+  margin-top: 0.5rem;
+  text-wrap: balance;
+}
+
+.book .facts {
+  grid-template-columns: repeat(3, auto);
+  gap: 1rem;
+  justify-content: space-between;
+  margin-top: 1.9rem;
+}
+
+.book .actions {
+  margin-top: 1.9rem;
+}
+
+.way--book-turn,
+.way--book-in,
+.way--book-out,
+.way--book-side,
+.way--book-under,
+.way--book-home {
+  display: block;
+}
+
+.way--book-turn,
+.way--book-in {
+  top: 69.4%;
+}
+
+.way--book-in {
+  left: 0;
+}
+
+.way--book-out {
+  left: 100%;
+  top: 77.8%;
+}
+
+.way--book-side,
+.way--book-under {
+  left: calc(100% + var(--cover-overhang));
+}
+
+.way--book-side {
+  top: 77.8%;
+}
+
+.way--book-under,
+.way--book-home {
+  top: calc(100% + var(--cover-overhang));
+}
+
+.way--book-turn,
+.way--book-home {
+  left: calc(var(--rail) - var(--rail-inset) - var(--cover-overhang));
+}
+
+@container page (min-width: 70rem) {
+  .book {
+    padding-bottom: 5.5rem;
+  }
+
+  .book .wrap {
+    display: grid;
+    grid-template: auto 1fr / 31rem 26rem;
+    justify-content: space-between;
+    padding-right: 5.4rem;
+  }
+
+  .book .section-head {
+    margin: 3.4rem 0 1.9rem;
+  }
+
+  .book-stage {
+    grid-area: 1 / 2 / span 2;
+    width: auto;
+    margin: 0;
+  }
+
+  .book .facts {
+    gap: 2.6rem;
+    justify-content: start;
+  }
+
+  .way--book-turn,
+  .way--book-under,
+  .way--book-home {
+    display: none;
+  }
+
+  .way--book-drop {
+    top: 69.4%;
+    display: block;
+  }
+
+  .way--book-side {
+    left: calc(100% + 3.72rem);
+  }
+}
