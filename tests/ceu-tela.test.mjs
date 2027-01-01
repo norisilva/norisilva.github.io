@@ -7,6 +7,7 @@ import { chromePath, startChrome } from "../tools/chrome.mjs";
 import { readSite, sendContent } from "./site-server.mjs";
 
 const PATIENCE_MS = 30000;
+const PAGES_AT_ONCE = 3;
 const WHOLE_SHOW = SCENES.reduce((total, { seconds }) => total + seconds, OPENING.seconds);
 const SCREENS = [
   { width: 360, height: 640 },
@@ -29,7 +30,26 @@ const inkOf = () => {
   return data.reduce((sum, value) => sum + value, 0);
 };
 
-const nextDrawnFrame = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true))));
+const framesDrawnAfterRest = async () => {
+  const pause = (duration) => new Promise((resolve) => setTimeout(resolve, duration));
+  const context = document.querySelector("canvas[data-sky]").getContext("2d");
+  const { clearRect } = context;
+  let frames = 0;
+  context.clearRect = (...area) => {
+    frames += 1;
+    clearRect.apply(context, area);
+  };
+  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  await pause(400);
+  frames = 0;
+  await pause(400);
+  return frames;
+};
+
+const nextDrawnFrame = async () => {
+  await document.fonts.ready;
+  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+};
 
 const strongestOverText = async (seconds) => {
   const { createSky } = await import("/assets/js/sky.js");
@@ -84,7 +104,7 @@ const closestToGoldenLine = async (seconds) => {
   return Math.min(...words.map(distanceTo));
 };
 
-describe("o céu do topo na tela, com o Chrome", { skip: !chromePath && "Chrome não encontrado", concurrency: true }, () => {
+describe("o céu do topo na tela, com o Chrome", { skip: !chromePath && "Chrome não encontrado", concurrency: PAGES_AT_ONCE }, () => {
   let chrome;
   let server;
   let origin;
@@ -136,10 +156,8 @@ describe("o céu do topo na tela, com o Chrome", { skip: !chromePath && "Chrome 
     const page = await visit();
     await page.until(inkOf);
     await page.run(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
-    await wait(400);
-    const stopped = await page.run(inkOf);
-    await wait(400);
-    assert.equal(await page.run(inkOf), stopped);
+    await page.until(() => document.querySelector("canvas[data-sky]").getBoundingClientRect().bottom < 0);
+    assert.equal(await page.run(framesDrawnAfterRest), 0);
   });
 
   test("com movimento reduzido o céu fica apagado e a rede inteira, e volta quando a pessoa libera", async () => {

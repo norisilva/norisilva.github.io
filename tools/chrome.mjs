@@ -2,6 +2,7 @@ import { spawn } from "node:child_process";
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { setTimeout as wait } from "node:timers/promises";
 
 const SCREEN = { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false };
 const KEYS = { enter: { key: "Enter", code: "Enter", text: "\r", windowsVirtualKeyCode: 13 } };
@@ -55,6 +56,7 @@ async function openPage(send, address, screen) {
     if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
     return result.value;
   };
+  while (await run(() => location.href === "about:blank")) await wait(20);
   return {
     run,
     async click(selector) {
