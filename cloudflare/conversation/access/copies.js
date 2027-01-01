@@ -1,10 +1,11 @@
 import { sealPass } from "../pass.js";
 import { Refusal, isDelivered } from "../refusal.js";
-import { demand, readLanguage, readPerson, readText } from "../request.js";
+import { demand, readLanguage } from "../request.js";
 import { copyStore, partsOf } from "./copy-store.js";
 import { copyLetter, copyNoticeLetter, nameOf } from "./letters.js";
 import { answeredPage, copiedPage, offPage } from "./owner-pages.js";
 import { readPass } from "./passes.js";
+import { readClearPerson, readClearText } from "./written.js";
 import { REPOSITORIES } from "../../../content/repositories.mjs";
 
 const DOWNLOAD_LIFE = 7 * 24 * 60 * 60 * 1000;
@@ -19,7 +20,7 @@ export const isCopy = ({ mode }) => mode === "use";
 export async function readCopyRequest(body, { database, signingKey }) {
   const { item, mode } = body;
   demand(typeof item === "string" && Object.hasOwn(REPOSITORIES, item) && !REPOSITORIES[item].pt.install && body.agreed === true);
-  const request = { language: readLanguage(body), mode, item, place: readText(body.place), change: readText(body.change), ...readPerson(body) };
+  const request = { language: readLanguage(body), mode, item, place: readClearText(body.place), change: readClearText(body.change), ...readClearPerson(body) };
   if (!signingKey || !(await copyStore(database).hasPackage(item))) throw new Refusal(503, "off");
   return request;
 }

@@ -1,13 +1,18 @@
-import { askForToken } from "./captcha.js";
+import { showCaptcha } from "./captcha.js";
 import { Refusal, clearAddress, conversationService, receivedPass } from "./conversation-service.js";
 import { conversationSteps } from "./conversation-steps.js";
+import { isCompanyLike, isNameLike, makesSense } from "./sense.js";
 import { readForm } from "./step-form.js";
 
-const STAGES = Object.freeze({ choice: 0, repository: 0, affinity: 1, unfit: 1, reason: 2, plan: 2, person: 3, inbox: 3, review: 3, sent: 4 });
+const STAGES = Object.freeze({ choice: 0, repository: 0, affinity: 1, unfit: 1, reason: 2, plan: 2, person: 3, inbox: 3, review: 3, opened: 4, sent: 4 });
 const PASS_NAME = "pedido";
 const ITEM_STEPS = ["repository", "affinity"];
 const PATHS = Object.freeze({ affinity: "read", plan: "use" });
 const DETAILS = Object.freeze({ read: "reason", use: "plan" });
+
+function demandClear(isClear) {
+  if (!isClear) throw new Refusal("vague");
+}
 
 function startRequest(card) {
   const { endpoint, siteKey, answered, used } = card.dataset;
@@ -16,7 +21,7 @@ function startRequest(card) {
   const steps = conversationSteps(card, STAGES);
   const request = { language: document.documentElement.lang.slice(0, 2), mode: "read" };
   let pass = "";
-  let verification = new AbortController();
+  let captcha = null;
 
   function stepNamed(name) {
     if (name === "details") return DETAILS[request.mode];
@@ -34,7 +39,6 @@ function startRequest(card) {
       clearAddress();
       show("choice");
     },
-    cancelled: () => show("details"),
     unfit: () => show("affinity"),
   };
 
@@ -71,6 +75,25 @@ function startRequest(card) {
     show(name);
   }
 
+  function prepareCaptcha() {
+    captcha ??= showCaptcha({ place: card.querySelector("[data-challenge]"), siteKey }).catch((error) => {
+      captcha = null;
+      throw error;
+    });
+    return captcha;
+  }
+
+  function askPerson() {
+    show("person");
+    prepareCaptcha().catch((error) => steps.current() === "person" && explain(error));
+  }
+
+  async function confirmEmail() {
+    const { isBroken, token, renew } = await prepareCaptcha();
+    if (!token()) throw new Refusal(isBroken() ? "failed" : "interaction");
+    await call("access/confirmation", { ...request, token: token() }).finally(renew);
+  }
+
   const submissions = {
     async affinity(answers) {
       if (answers.use === "product" && offersCopy()) {
@@ -83,32 +106,29 @@ function startRequest(card) {
       show(fits ? "reason" : "unfit");
     },
     async reason({ reason }) {
+      demandClear(makesSense(reason));
       Object.assign(request, { reason, agreed: true });
       steps.answer(2, reason);
-      show("person");
+      askPerson();
     },
     async plan({ place, change }) {
+      demandClear(makesSense(place) && makesSense(change));
       Object.assign(request, { place, change, agreed: true });
       steps.answer(2, place);
-      show("person");
+      askPerson();
     },
     async person(person) {
+      demandClear(isNameLike(person.name) && isCompanyLike(person.company));
       Object.assign(request, person);
       steps.answer(3, `${person.name}, ${person.company}`);
-      verification = new AbortController();
-      const token = await askForToken({
-        place: card.querySelector("[data-challenge]"),
-        siteKey,
-        onInteraction: () => steps.notify("interaction"),
-        signal: verification.signal,
-      });
-      await call("access/confirmation", { ...request, token });
+      await confirmEmail();
       card.querySelector("[data-email]").textContent = person.email;
       show("inbox");
     },
     async review() {
-      await call("access/request", { pass });
-      show("sent");
+      const opened = await call("access/request", { pass });
+      if (opened) card.querySelector("[data-reader-link]").href = opened.reader;
+      show(opened ? "opened" : "sent");
     },
   };
 
@@ -131,12 +151,7 @@ function startRequest(card) {
       return;
     }
     const go = event.target.closest("button")?.dataset.go;
-    if (!go) return;
-    if (isBusy()) {
-      verification.abort(new Refusal("cancelled"));
-      return;
-    }
-    enter(go);
+    if (go && !isBusy()) enter(go);
   }
 
   function summarize(field, text) {

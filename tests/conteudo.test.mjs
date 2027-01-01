@@ -195,32 +195,35 @@ const accessLinks = (html, { accessPath }) =>
     .filter(([, href]) => href.startsWith(accessPath))
     .map(([, href, label]) => [href.slice(accessPath.length + 1), visibleText(label)]);
 
-test("todo repositório com acesso mostra o selo e leva ao próprio pedido, e o Norwright mostra só o selo", () => {
+test("todo repositório com acesso leva ao próprio fonte, e só o Norwright mostra o selo de código fechado", () => {
+  const { openapex, ...shownAtHome } = REPOSITORIES;
+  assert.ok(openapex);
   const talks = { pt: "Arquitetura como Código", en: "Architecture as Code" };
   for (const [language, copy] of [["pt", pt], ["en", en]]) {
     const links = accessLinks(home[language], copy);
-    assert.deepEqual([...new Set(links.map(([item]) => item))].sort(), Object.keys(REPOSITORIES).sort(), language);
-    assert.equal(home[language].match(/<span class="curated">/g).length, links.length + 1, language);
+    assert.deepEqual([...new Set(links.map(([item]) => item))].sort(), Object.keys(shownAtHome).sort(), language);
+    assert.equal(home[language].match(/<span class="badge">/g).length, 1, language);
     assert.ok(links.every(([, label]) => !label.includes("Norwright")), language);
-    const names = [...Object.values(REPOSITORIES).map((repository) => repository[language].name), talks[language]];
-    assert.deepEqual(links.map(([, label]) => label).sort(), names.map((name) => `${copy.ui.askAccess} ${name} →`).sort(), language);
+    const names = [...Object.values(shownAtHome).map((repository) => repository[language].name), talks[language]];
+    assert.deepEqual(links.map(([, label]) => label).sort(), names.map((name) => `${copy.ui.lookAtSource} ${name} →`).sort(), language);
     assert.doesNotMatch(home[language], /role="tooltip"/);
   }
 });
 
-test("a página do projeto leva ao pedido, menos no Ultimate Apex e no DRY Engine", () => {
+test("a página do projeto leva ao pedido, menos no DRY Engine, e na do Ultimate Apex só o OpenApex tem pedido", () => {
   const offered = projects.filter(({ repository }) => repository).map(({ slug }) => slug);
   assert.deepEqual(offered.sort(), ["kalmetra", "squad-engine", "vic-squad-builder"]);
+  const expected = { "ultimate-apex": ["openapex"] };
   for (const { slug, repository } of projects) {
     for (const copy of [pt, en]) {
       const html = read(`${copy.projectsRoot.slice(1)}${slug}/index.html`);
-      assert.deepEqual(accessLinks(html, copy).map(([item]) => item), repository ? [repository] : [], slug);
+      assert.deepEqual(accessLinks(html, copy).map(([item]) => item), expected[slug] ?? (repository ? [repository] : []), slug);
     }
   }
 });
 
 test("no GitHub, as páginas só levam ao perfil e ao código do livro", () => {
-  const allowed = [EXTERNAL.github, EXTERNAL.repositories, EXTERNAL.bookCode];
+  const allowed = [EXTERNAL.github, EXTERNAL.bookCode];
   for (const { name, html } of EVERY_PAGE) {
     const links = attributeValues(html, "href").filter((href) => href.startsWith(EXTERNAL.github));
     for (const link of links) assert.ok(allowed.includes(link), `${link} em ${name}`);
@@ -231,4 +234,8 @@ test("nenhum projeto fechado é apresentado como aberto", () => {
   const claims = /(?:motor|projeto|código) aberto|(?:plataforma|edição|telemetria) aberta|open (?:engine|project|platform|edition|telemetry|code)/i;
   for (const { name, html } of EVERY_PAGE) assert.doesNotMatch(html, claims, name);
   assert.doesNotMatch(JSON.stringify(projects), /open[ -]source/i);
+});
+
+test("nenhuma página manda para a lista de repositórios do GitHub", () => {
+  for (const { name, html } of EVERY_PAGE) assert.ok(!externalLinks(html).some((link) => link.includes("tab=repositories")), name);
 });

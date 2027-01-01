@@ -1,18 +1,18 @@
 import { sealPass } from "../pass.js";
 import { Refusal, spend } from "../refusal.js";
-import { demand, mailboxOf, readLanguage, readPerson, readText } from "../request.js";
-import { hasAffinity, matchesIn, readAnswers } from "./affinity.js";
+import { demand, mailboxOf, readLanguage } from "../request.js";
+import { hasAffinity, readAnswers } from "./affinity.js";
 import { COPY_ROUTES, isCopy, readCopyRequest } from "./copies.js";
 import { accessConfirmationLetter, accessRequestLetter } from "./letters.js";
-import { readPass } from "./passes.js";
+import { readPass, ticketLink } from "./passes.js";
+import { grantReading, readerLink } from "./reading.js";
 import { accessStore } from "./store.js";
+import { readClearPerson, readClearText } from "./written.js";
 
 const HOUR = 60 * 60 * 1000;
 const CONFIRMATION_LIFE = 4 * HOUR;
 const DECISION_LIFE = 14 * 24 * HOUR;
 const REQUEST_PAGE = Object.freeze({ pt: "/acesso/", en: "/en/access/" });
-
-export const ticketLink = async ({ env, url }, path, content) => `${url.origin}${path}?ticket=${await sealPass(content, env.PASS_SECRET)}`;
 
 const readRequestPass = (body, context) => readPass(body, "access-request", context, "expired");
 
@@ -25,7 +25,7 @@ function readReadingRequest(body, answerKey) {
   demand(["read", undefined].includes(body.mode));
   const choice = readAnswers(body, answerKey);
   demand(body.agreed === true);
-  const request = { language: readLanguage(body), ...choice, reason: readText(body.reason), ...readPerson(body) };
+  const request = { language: readLanguage(body), ...choice, reason: readClearText(body.reason), ...readClearPerson(body) };
   if (!hasAffinity(request, answerKey)) throw new Refusal(422, "unfit");
   return request;
 }
@@ -34,7 +34,7 @@ const readAccessRequest = (body, access) => (isCopy(body) ? readCopyRequest(body
 
 async function sendConfirmation(body, { env, now, newId, services }) {
   const request = await readAccessRequest(body, env.access);
-  if (!(await services.isHuman(String(body.token)))) throw new Refusal(403, "failed");
+  if (!(await services.isHuman(String(body.token)))) throw new Refusal(403, "interaction");
   await spend(env.RECIPIENT_LIMITER, mailboxOf(request.email));
   const pass = await sealPass({ kind: "access-request", until: now + CONFIRMATION_LIFE, id: newId(), request }, env.PASS_SECRET);
   await services.mail({ to: request.email, ...accessConfirmationLetter(request, `${env.ALLOWED_ORIGIN}${REQUEST_PAGE[request.language]}#pedido=${pass}`) });
@@ -42,17 +42,29 @@ async function sendConfirmation(body, { env, now, newId, services }) {
 
 const showRequest = async (body, context) => (await readRequestPass(body, context)).request;
 
-async function askOwner(body, context) {
+async function openReading({ id, request }, store, context) {
+  if (await store.closedFor(mailboxOf(request.email))) throw new Refusal(403, "closed");
+  await store.register(id, request.item);
+  await grantReading({ id, request }, store, context);
+  const grant = await store.activeGrant(id, context.now);
+  if (!grant) throw new Refusal(410, "expired");
+  return { reader: await readerLink(id, request.language, grant.until, context.env) };
+}
+
+async function askOwner({ id, request }, store, context) {
   const { env, now, services } = context;
-  const { id, request } = await readRequestPass(body, context);
-  const store = accessStore(env.access.database);
   if (!(await store.register(id, request.item))) return;
   const link = await ticketLink(context, "/access/decision", { kind: "access-decision", until: now + DECISION_LIFE, id, request });
-  const matches = matchesIn(request, env.access.answerKey);
-  await services.mail({ to: env.OWNER_EMAIL, replyTo: request.email, ...accessRequestLetter(request, matches, link) }).catch(async (error) => {
+  await services.mail({ to: env.OWNER_EMAIL, replyTo: request.email, ...accessRequestLetter(request, link) }).catch(async (error) => {
     await store.forget(id);
     throw error;
   });
+}
+
+async function sendRequest(body, context) {
+  const ticket = await readRequestPass(body, context);
+  const answer = isCopy(ticket.request) ? askOwner : openReading;
+  return answer(ticket, accessStore(context.env.access.database), context);
 }
 
 async function enterReader(body, context) {
@@ -85,7 +97,7 @@ async function openFile(body, context) {
 
 const PASS_ROUTES = Object.freeze({ "/reader/pass": showReader, "/reader/route": showRoute, "/reader/file": openFile, ...COPY_ROUTES });
 
-const REQUEST_ROUTES = Object.freeze({ "/access/fit": checkAffinity, "/access/confirmation": sendConfirmation, "/access/pass": showRequest, "/access/request": askOwner });
+const REQUEST_ROUTES = Object.freeze({ "/access/fit": checkAffinity, "/access/confirmation": sendConfirmation, "/access/pass": showRequest, "/access/request": sendRequest });
 
 const whenConfigured = (route) => async (body, context) => {
   if (!context.env.access) throw new Refusal(503, "off");

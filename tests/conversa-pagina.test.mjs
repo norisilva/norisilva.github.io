@@ -47,8 +47,8 @@ for (const language of Object.keys(HOME)) {
     assert.match(card.match(/<ol class="trail"[\s\S]*?<\/ol>/)[0], CHANNELS[language]);
   });
 
-  test(`código aberto vai direto ao GitHub, e sem JavaScript sobram os canais públicos em ${language}`, () => {
-    assert.ok(attributeValues(stepOf(card, "subject"), "href").includes(EXTERNAL.repositories));
+  test(`quem quer ver código vai dar uma olhada no fonte, e sem JavaScript sobram os canais públicos em ${language}`, () => {
+    assert.ok(attributeValues(stepOf(card, "subject"), "href").includes({ pt: "/acesso/", en: "/en/access/" }[language]));
     const fallback = card.match(/<div class="actions">([\s\S]*?)<\/div>/)[1];
     assert.deepEqual(attributeValues(fallback, "href"), [EXTERNAL.linkedin, EXTERNAL.github]);
   });

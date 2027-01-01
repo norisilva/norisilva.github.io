@@ -1,5 +1,5 @@
 import { html } from "../../html.mjs";
-import { bullets, chips, more, node, projectAction, sectionHead, way } from "../components.mjs";
+import { bullets, chips, more, node, projectAccess, projectAction, sectionHead, way } from "../components.mjs";
 
 const part = (item, t) => html`<article class="card part">
   ${node("small", null)}
@@ -9,6 +9,7 @@ const part = (item, t) => html`<article class="card part">
   ${bullets(item.points)}
   ${item.stack && chips(item.stack, t.project.inside.stack.title)}
   ${"site" in item && projectAction(item, t)}
+  ${projectAccess({ ...item, name: item.title }, t)}
 </article>`;
 
 const formula = ({ core, addOns, name }) => html`<p class="formula"><span>${core}</span> <i>+</i> <span>${addOns}</span> <i>=</i> <strong>${name}</strong></p>`;

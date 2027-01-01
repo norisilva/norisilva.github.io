@@ -11,7 +11,6 @@ export const GOOGLE_VERIFICATION = "dYSvd_XJjvh_Gs0yC3Tznkue_HFLiag_6O5tX53G-CA"
 
 export const EXTERNAL = Object.freeze({
   github: GITHUB,
-  repositories: `${GITHUB}?tab=repositories`,
   linkedin: "https://www.linkedin.com/in/norisilva/",
   strategyDiagnosis: `${BRADESCO_BLOG}?shareid=54`,
   strategyTurn: `${BRADESCO_BLOG}?shareid=57`,

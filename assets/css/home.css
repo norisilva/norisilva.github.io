@@ -791,15 +791,6 @@
   margin-top: auto;
 }
 
-.card--link .curated {
-  align-self: flex-start;
-  margin-top: auto;
-}
-
-.card--link .curated + .more {
-  margin-top: 0.5rem;
-}
-
 .card--link .more--site {
   position: relative;
   z-index: 1;

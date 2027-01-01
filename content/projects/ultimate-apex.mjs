@@ -1,6 +1,7 @@
 import { ENGINE } from "../engine.mjs";
 
 const COMMUNITY_SITE = "https://norisilva.github.io/open-apex-ai/";
+const COMMUNITY_REPOSITORY = "openapex";
 const COMMUNITY_STACK = ["Python", "Tkinter", "Playwright", "Beautiful Soup", "PyInstaller"];
 const COMPLETE_STACK = ["Python", "Qt Quick", "React", "TypeScript", "ZeroMQ", "Socket.IO", "Pydantic", "NumPy", "MCP"];
 
@@ -95,6 +96,7 @@ export default {
           ],
           stack: COMMUNITY_STACK,
           site: COMMUNITY_SITE,
+          repository: COMMUNITY_REPOSITORY,
         },
         {
           title: "Ultimate Apex",
@@ -155,6 +157,7 @@ export default {
           ],
           stack: COMMUNITY_STACK,
           site: COMMUNITY_SITE,
+          repository: COMMUNITY_REPOSITORY,
         },
         {
           title: "Ultimate Apex",

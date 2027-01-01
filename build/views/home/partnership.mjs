@@ -14,14 +14,14 @@ const pickChannel = (value, option) => html`<button class="pick" type="button" d
 
 const heading = ({ title, titles = {} }) => html`<h3 tabindex="-1" ${dataTexts(titles)}>${title}</h3>`;
 
-const subjectStep = ({ subject }) => step({
+const subjectStep = ({ subject, accessPath }) => step({
   name: "subject",
   heading: heading(subject),
   isOpen: true,
   body: html`<p>${subject.note}</p>
   <div class="picks">
     ${SUBJECTS.map((value) => pickSubject(value, subject.options[value]))}
-    <a class="pick" href="${EXTERNAL.repositories}">${pickContent(subject.options.openSource)}</a>
+    <a class="pick" href="${accessPath}">${pickContent(subject.options.openSource)}</a>
     ${OPEN_SUBJECTS.map((value) => pickSubject(value, subject.options[value]))}
   </div>
   ${notice()}`,
@@ -71,13 +71,13 @@ const timesStep = ({ times, ui }) => formStep({
 
 const doneStep = (name, { title, text }) => step({ name, heading: heading({ title }), body: html`<p><span data-when></span> ${text}</p>` });
 
-const conversationCard = ({ id, conversation }) => {
+const conversationCard = ({ id, conversation }, accessPath) => {
   const content = { id, ...conversation };
   return html`<div class="card conversation" data-conversation data-site-key="${CONVERSATION.siteKey}" data-endpoint="${CONVERSATION.endpoint}" ${dataTexts(conversation.reasons)}>
   <div class="actions">${outline(EXTERNAL.linkedin, "LinkedIn")} ${outline(EXTERNAL.github, "GitHub")}</div>
   ${trail(content)}
   <div class="steps needs-js">
-    ${[subjectStep, messageStep, personStep, inboxStep, choiceStep, timesStep].map((view) => view(content))}
+    ${[subjectStep, messageStep, personStep, inboxStep, choiceStep, timesStep].map((view) => view({ ...content, accessPath }))}
     ${doneStep("message-sent", content.messageSent)}
     ${doneStep("booking-sent", content.bookingSent)}
   </div>
@@ -91,6 +91,6 @@ export const partnership = ({ t, other }) => html`<section class="section partne
   <div class="wrap">
     <h2 id="${t.partnership.id}-titulo">${t.partnership.title}</h2>
     <p class="lede">${t.partnership.lede}</p>
-    ${conversationCard(t.partnership)}
+    ${conversationCard(t.partnership, t.accessPath)}
   </div>
 </section>`;

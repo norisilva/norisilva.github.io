@@ -4,7 +4,7 @@ import en from "../content/en.mjs";
 import { CYCLES, NORWRIGHT_SINCE } from "../content/evolution.mjs";
 import { projects } from "../content/projects/index.mjs";
 import pt from "../content/pt.mjs";
-import { PAGES, attributeValues, projectFile, read, visibleText } from "./helpers.mjs";
+import { DOCUMENTS, PAGES, attributeValues, projectFile, read, visibleText } from "./helpers.mjs";
 
 const [home] = PAGES;
 const LANGUAGES = [["pt", pt], ["en", en]];
@@ -32,10 +32,10 @@ for (const [language, copy] of LANGUAGES) {
     for (const { commit } of CYCLES) assert.ok(cycles.includes(`<code>${commit}</code>`), commit);
   });
 
-  test(`o Norwright diz quantos projetos rodam nele e que o acesso tem curadoria em ${language}`, () => {
+  test(`o Norwright diz quantos projetos rodam nele e que o código é fechado em ${language}`, () => {
     const text = visibleText(section);
     assert.match(text, /8\+/);
-    assert.ok(text.includes(copy.ui.curated));
+    assert.ok(text.includes(copy.ui.closedSource));
   });
 }
 
@@ -64,6 +64,7 @@ test("as páginas do squad-engine e do Vic contam a mesma evolução", () => {
   }
 });
 
-test("o selo diz Acesso com curadoria", () => {
-  assert.deepEqual([pt.ui.curated, en.ui.curated], ["Acesso com curadoria", "Curated access"]);
+test("o convite diz Dar uma olhada no fonte, e o nome antigo não aparece em página nenhuma", () => {
+  assert.deepEqual([pt.ui.lookAtSource, en.ui.lookAtSource], ["Dar uma olhada no fonte", "Take a look at the source"]);
+  for (const { name, html } of DOCUMENTS) assert.doesNotMatch(visibleText(html), /com curadoria|curated access/i, name);
 });

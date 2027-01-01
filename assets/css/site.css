@@ -426,7 +426,7 @@ kbd {
   color: var(--ink);
 }
 
-.curated {
+.badge {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -442,7 +442,7 @@ kbd {
   white-space: nowrap;
 }
 
-.curated .glyph {
+.badge .glyph {
   width: 0.85rem;
   height: 0.85rem;
   color: var(--accent-text);
@@ -1267,7 +1267,7 @@ kbd {
   .button,
   .lang,
   .tool,
-  .curated,
+  .badge,
   .segmented label:has(:checked) {
     outline: 1px solid CanvasText;
   }

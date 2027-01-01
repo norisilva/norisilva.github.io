@@ -10,6 +10,7 @@ const TEXTS = {
   pt: {
     root: "/projetos/",
     soon: "Em breve",
+    access: "/acesso/#openapex",
     open: /edição comunitária/i,
     closed: /código fechado/,
     technologies: "Tecnologias",
@@ -24,6 +25,7 @@ const TEXTS = {
   en: {
     root: "/en/projects/",
     soon: "Coming soon",
+    access: "/en/access/#openapex",
     open: /community edition/i,
     closed: /closed source/,
     technologies: "Technologies",
@@ -51,7 +53,7 @@ for (const [language, texts] of Object.entries(TEXTS)) {
     assert.match(visibleText(community), /OpenApex.*Tkinter/);
     assert.match(visibleText(community), texts.open);
     assert.doesNotMatch(visibleText(community), /React|Qt Quick|ZeroMQ/);
-    assert.deepEqual(attributeValues(community, "href"), [COMMUNITY_SITE]);
+    assert.deepEqual(attributeValues(community, "href"), [COMMUNITY_SITE, texts.access]);
 
     assert.match(visibleText(complete), /Ultimate Apex.*Qt Quick.*React/);
     assert.match(visibleText(complete), texts.closed);

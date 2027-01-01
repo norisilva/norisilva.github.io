@@ -1,3 +1,4 @@
+import { mailboxOf } from "../request.js";
 import { queries } from "./query.js";
 
 const MINUTE = 60_000;
@@ -25,6 +26,8 @@ export function accessStore(database) {
     end: (id, now) => hasChanged(`UPDATE grants SET ended_at = ?2 WHERE ${ACTIVE}`, id, now),
 
     activeGrant: (id, now) => first(`SELECT id, item, name, email, expires_at AS until FROM grants WHERE ${ACTIVE} AND expires_at > ?2`, id, now),
+
+    closedFor: async (mailbox) => (await all("SELECT email FROM grants WHERE ended_at IS NOT NULL")).some(({ email }) => mailboxOf(email) === mailbox),
 
     record: (id) => first("SELECT id, item, name, company, granted_at AS grantedAt, expires_at AS until, ended_at AS endedAt, (SELECT COUNT(*) FROM files WHERE files.item = grants.item) AS total FROM grants WHERE id = ?1 AND state = 'granted'", id),
 

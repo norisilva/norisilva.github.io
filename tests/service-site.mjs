@@ -8,9 +8,13 @@ const PATIENCE_MS = 30000;
 const CAPTCHA_ADDRESS = /https:\/\/challenges[^"]+/;
 const CAPTCHA = `window.turnstile = {
   render(place, answer) {
-    if (window.isCaptchaHard) answer["before-interactive-callback"]();
-    else setTimeout(() => answer.callback("ficha"), 10);
+    if (window.isCaptchaHard) answer["before-interactive-callback"]?.();
+    else setTimeout(() => answer.callback?.("ficha"), 10);
+    place.dataset.appearance = answer.appearance;
+    return place;
   },
+  getResponse: () => (window.isCaptchaHard ? "" : "ficha"),
+  reset: () => {},
   remove: () => {},
 };`;
 

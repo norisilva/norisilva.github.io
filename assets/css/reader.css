@@ -37,7 +37,7 @@
   white-space: nowrap;
 }
 
-.reader-bar > :is(.curated, .reader-holder),
+.reader-bar > :is(.badge, .reader-holder),
 .reader-item {
   display: none;
 }
@@ -114,7 +114,7 @@
   content: none;
 }
 
-.reader-route .curated {
+.reader-route .badge {
   margin-bottom: 1.1rem;
 }
 
@@ -445,7 +445,7 @@
     padding: 1rem 1.9rem;
   }
 
-  .reader-bar > .curated {
+  .reader-bar > .badge {
     display: inline-flex;
   }
 
@@ -454,7 +454,7 @@
     margin-inline-start: auto;
   }
 
-  .reader-bar > .reader-holder[hidden] + .curated {
+  .reader-bar > .reader-holder[hidden] + .badge {
     display: none;
   }
 
@@ -479,7 +479,7 @@
     box-shadow: inset 0 1px var(--specular), inset 0 0 0 1px var(--edge);
   }
 
-  .reader-route > :is(.curated, .reader-holder),
+  .reader-route > :is(.badge, .reader-holder),
   .reader-back,
   .indent {
     display: none;

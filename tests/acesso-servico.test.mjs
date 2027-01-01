@@ -63,19 +63,15 @@ async function confirmed(options) {
   return { ...stage, pass: passIn(stage.world.letters.at(-1)) };
 }
 
-async function asked(options) {
-  const stage = await confirmed(options);
-  assert.equal((await stage.post("/access/request", { pass: stage.pass })).status, 204);
-  return { ...stage, decision: linkIn(stage.world.letters.at(-1)) };
-}
-
 async function granted(options) {
-  const stage = await asked(options);
-  assert.equal((await stage.choose(stage.decision, "accept")).status, 200);
-  const [welcome, notice] = stage.world.letters.slice(-2);
+  const stage = await confirmed(options);
+  const response = await stage.post("/access/request", { pass: stage.pass });
+  assert.equal(response.status, 200);
+  const { reader: address } = await response.json();
+  const [notice, welcome] = stage.world.letters.slice(-2);
   const reader = passIn(welcome);
   const open = (path) => stage.post("/reader/file", { pass: reader, path, language: "pt" });
-  return { ...stage, welcome, reader, log: linkIn(notice), open };
+  return { ...stage, address, welcome, notice, reader, log: linkIn(notice), open };
 }
 
 test("a afinidade passa com duas de três e é conferida no serviço", async () => {
@@ -94,15 +90,18 @@ test("repositório ou resposta fora da lista é recusado", async () => {
   }
 });
 
-test("o envio confere de novo afinidade, combinado, motivo, e-mail e captcha", async () => {
+test("o envio confere de novo afinidade, combinado, sentido do que foi escrito, e-mail e captcha", async () => {
   const cases = [
     [{ answers: { java: "weekly", rule: "disable", use: "study" } }, 422, "unfit"],
     [{ agreed: false }, 422, "invalid"],
     [{ agreed: "true" }, 422, "invalid"],
     [{ reason: "Curto" }, 422, "invalid"],
+    [{ reason: "asdf asdf asdf asdf asdf asdf" }, 422, "vague"],
+    [{ name: "asdfgh" }, 422, "vague"],
+    [{ company: "aaaaaa" }, 422, "vague"],
     [{ name: "" }, 422, "invalid"],
     [{ email: "ana@gmail.com" }, 422, "personal"],
-    [{ token: "outra" }, 403, "failed"],
+    [{ token: "outra" }, 403, "interaction"],
   ];
   for (const [change, status, reason] of cases) {
     const { post, world } = scene();
@@ -132,69 +131,76 @@ test("abrir o link da confirmação só mostra o resumo, por quatro horas", asyn
   assert.equal((await post("/access/pass", { pass })).status, 410);
 });
 
-test("o dono recebe respostas, afinidade e motivo, e mandar de novo não repete a carta", async () => {
-  const { post, pass, world, decision } = await asked();
-  const letter = world.letters.at(-1);
-  assert.deepEqual(letter.to, [OWNER]);
-  assert.equal(letter.reply_to, REQUEST.email);
-  for (const text of ["2 de 3", "Estou começando", "Abrir exceção permanente", "Contribuir", REQUEST.reason, REQUEST.email]) assert.ok(letter.text.includes(text), text);
-  assert.ok(decision.startsWith(`${SERVICE}/access/decision?ticket=`));
-  assert.equal((await post("/access/request", { pass })).status, 204);
-  assert.equal(world.letters.length, 2);
-});
-
-test("se a carta ao dono falha, a pessoa pode mandar de novo", async () => {
-  const { post, pass, world } = await confirmed();
-  world.isMailDown = true;
-  assert.equal((await post("/access/request", { pass })).status, 502);
-  world.isMailDown = false;
-  assert.equal((await post("/access/request", { pass })).status, 204);
-  assert.deepEqual(world.letters.at(-1).to, [OWNER]);
-});
-
-test("abrir a página de decisão não decide nada", async () => {
-  const { visit, decision, world, database } = await asked();
-  const page = await visit(decision);
-  assert.equal(page.status, 200);
-  assert.match(await page.text(), /Liberar[\s\S]*Recusar/);
-  assert.equal(world.letters.length, 2);
-  assert.equal(database.rows("grants")[0].state, "asked");
-});
-
-test("antes da decisão o banco não guarda nome nem e-mail, e a recusa também não", async () => {
-  const { choose, decision, database, world } = await asked();
-  const isAnonymous = () => database.rows("grants").every(({ name, company, email }) => name === null && company === null && email === null);
-  assert.ok(isAnonymous());
-  assert.equal((await choose(decision, "decline")).status, 200);
-  assert.ok(isAnonymous());
-  assert.deepEqual(world.letters.at(-1).to, [REQUEST.email]);
-  assert.doesNotMatch(world.letters.at(-1).html, /href/);
-  assert.equal((await choose(decision, "accept")).status, 410);
-});
-
-test("liberar manda o link pessoal à pessoa e o registro ao dono", async () => {
-  const { welcome, log, world } = await granted();
+test("quem acerta as perguntas e confirma o e-mail lê na hora, sem esperar o dono", async () => {
+  const { address, welcome, database, post } = await granted();
+  assert.ok(address.startsWith(`${ORIGIN}/leitor/#passe=`));
+  assert.equal((await post("/reader/pass", { pass: address.split("=")[1] })).status, 200);
   assert.deepEqual(welcome.to, [REQUEST.email]);
   assert.ok(linkIn(welcome).startsWith(`${ORIGIN}/leitor/#passe=`));
   assert.match(welcome.text, /Olá, Ana\.[\s\S]*Arquitetura evolutiva na prática[\s\S]*8 de janeiro/);
-  assert.deepEqual(world.letters.at(-1).to, [OWNER]);
+  assert.deepEqual(database.rows("grants").map(({ state, email }) => [state, email]), [["granted", REQUEST.email]]);
+});
+
+test("o dono recebe respostas, afinidade, motivo e o link para encerrar", async () => {
+  const { notice, log } = await granted();
+  assert.deepEqual(notice.to, [OWNER]);
+  assert.equal(notice.reply_to, REQUEST.email);
+  for (const text of ["2 de 3", "Estou começando", "Abrir exceção permanente", "Contribuir", REQUEST.reason, REQUEST.email]) assert.ok(notice.text.includes(text), text);
   assert.ok(log.startsWith(`${SERVICE}/access/log?ticket=`));
 });
 
-test("dois cliques em Liberar criam uma liberação só", async () => {
-  const { choose, decision, database, world } = await asked();
-  const answers = await Promise.all([choose(decision, "accept"), choose(decision, "accept")]);
-  assert.deepEqual(answers.map(({ status }) => status).sort(), [200, 410]);
-  assert.equal(database.rows("grants").length, 1);
-  assert.equal(world.letters.filter(({ to }) => to[0] === REQUEST.email).length, 2);
+test("confirmar de novo devolve o mesmo acesso, com o mesmo prazo e sem carta repetida", async () => {
+  const { post, pass, world, database } = await granted();
+  world.now += 60 * MINUTE;
+  const { reader } = await (await post("/access/request", { pass })).json();
+  assert.equal((await (await post("/reader/pass", { pass: reader.split("=")[1] })).json()).until, NOW + 7 * DAY);
+  assert.deepEqual([world.letters.length, database.rows("grants").length], [3, 1]);
 });
 
-test("se a carta de liberação falha, o dono pode clicar de novo", async () => {
-  const { choose, decision, world } = await asked();
+test("dois cliques juntos criam uma liberação só", async () => {
+  const { post, pass, world, database } = await confirmed();
+  await Promise.all([post("/access/request", { pass }), post("/access/request", { pass })]);
+  assert.deepEqual([world.letters.length, database.rows("grants").length], [3, 1]);
+});
+
+test("acesso encerrado pelo dono não volta com a mesma confirmação", async () => {
+  const { post, pass, choose, log } = await granted();
+  await choose(log, "end");
+  const response = await post("/access/request", { pass });
+  assert.deepEqual([response.status, await response.json()], [403, { reason: "closed" }]);
+});
+
+test("quem teve o acesso encerrado não entra de novo com outro pedido, e as outras pessoas entram", async () => {
+  const { post, choose, log, world } = await granted();
+  await choose(log, "end");
+  const enter = async (email) => {
+    await post("/access/confirmation", { ...REQUEST, email, token: "ficha" });
+    return post("/access/request", { pass: passIn(world.letters.at(-1)) });
+  };
+  for (const email of [REQUEST.email, "ana+2@empresa-exemplo.com.br"]) assert.deepEqual([(await enter(email)).status], [403], email);
+  assert.equal((await enter("bia@empresa-exemplo.com.br")).status, 200);
+});
+
+test("se a carta falha, nada fica liberado e a pessoa pode tentar de novo", async () => {
+  const { post, pass, world, database } = await confirmed();
   world.isMailDown = true;
-  for (const choice of ["accept", "decline"]) assert.equal((await choose(decision, choice)).status, 502);
+  assert.equal((await post("/access/request", { pass })).status, 502);
+  assert.deepEqual(database.rows("grants").map(({ state, name, email }) => [state, name, email]), [["asked", null, null]]);
   world.isMailDown = false;
-  assert.equal((await choose(decision, "accept")).status, 200);
+  assert.equal((await post("/access/request", { pass })).status, 200);
+});
+
+test("pedido de leitura que já estava na caixa do dono ainda pode ser liberado ou recusado", async () => {
+  for (const [choice, state] of [["accept", "granted"], ["decline", "declined"]]) {
+    const { choose, visit, database, world } = scene();
+    database.execute(`INSERT INTO grants (id, item, state) VALUES ('antigo', '${ITEM}', 'asked')`);
+    const decision = `${SERVICE}/access/decision?ticket=${await seal("access-decision", { id: "antigo", request: REQUEST })}`;
+    assert.match(await (await visit(decision)).text(), /Liberar[\s\S]*Recusar/);
+    assert.equal((await choose(decision, choice)).status, 200);
+    assert.equal(database.rows("grants")[0].state, state);
+    assert.deepEqual(world.letters.at(-1).to, [REQUEST.email]);
+    assert.equal((await choose(decision, "accept")).status, 410);
+  }
 });
 
 test("a entrada do leitor diz de quem é o acesso e não registra nada", async () => {

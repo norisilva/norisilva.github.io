@@ -2,7 +2,7 @@ import { OWNER } from "../../content/links.mjs";
 import { CONVERSATION } from "../../content/partnership.mjs";
 import { brandMark } from "../drawings/brand.mjs";
 import { html } from "../html.mjs";
-import { curatedBadge, more } from "./components.mjs";
+import { lockBadge, more } from "./components.mjs";
 import { EARLY_PREFERENCES, fontPreload, icons, stylesheets } from "./head.mjs";
 
 const policyFor = (scripts) => [
@@ -34,7 +34,7 @@ const entrance = ({ texts, badge }) => stateScreen({
   <button class="button button--primary" type="button" data-press="enter">${texts.enter}</button>`,
 });
 
-const ended = ({ t, texts, badge }) => stateScreen({ name: "ended", badge, ...texts.ended, action: more(t.accessPath, t.ui.askAccess) });
+const ended = ({ t, texts, badge }) => stateScreen({ name: "ended", badge, ...texts.ended, action: more(t.accessPath, t.ui.lookAtSource) });
 
 const pause = ({ texts, badge }) => stateScreen({ name: "pause", badge, ...texts.pause, action: html`<button class="button" type="button" data-press="resume">${texts.pause.back}</button>` });
 
@@ -85,7 +85,7 @@ const models = html`<template data-group>
 
 export function readerPage({ t, texts, names, stamped }) {
   const { title, description } = texts.meta;
-  const view = { t, texts, badge: curatedBadge(t) };
+  const view = { t, texts, badge: lockBadge(texts.badge) };
   return html`<!DOCTYPE html>
 <html lang="${t.lang}">
 <head>

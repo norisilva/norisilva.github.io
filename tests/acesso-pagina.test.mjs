@@ -9,8 +9,8 @@ import { ACCESS_PAGE, COPY_PAGE, DOCUMENTS, READER_PAGE, attributeValues, read, 
 const ITEMS = Object.keys(REPOSITORIES);
 const each = (name) => ITEMS.map((item) => `${name}/${item}`);
 const OPEN_STEPS = ["choice", ...each("repository")];
-const STEPS = [...OPEN_STEPS, ...each("affinity"), "unfit", "reason", "plan", "person", "inbox", "review", "sent"];
-const REASONS = ["short", "personal", "invalid", "unfit", "expired", "failed", "off", "interaction"];
+const STEPS = [...OPEN_STEPS, ...each("affinity"), "unfit", "reason", "plan", "person", "inbox", "review", "opened", "sent"];
+const REASONS = ["short", "personal", "invalid", "unfit", "expired", "failed", "off", "interaction", "vague", "closed"];
 
 const stepOf = (html, name) => html.split(/(?=<(?:div|form) class="step")/).find((step) => step.includes(`data-step="${name}"`));
 const metaOf = (html, name) => html.match(new RegExp(`<meta name="${name}" content="([^"]*)"`))?.[1];

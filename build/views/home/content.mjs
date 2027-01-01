@@ -1,10 +1,10 @@
 import { html } from "../../html.mjs";
-import { curatedAccess, section, sectionHead, withPlus } from "../components.mjs";
+import { section, sectionHead, sourceLink, withPlus } from "../components.mjs";
 
 const talk = ({ group, name, summary, url, repository }, t) => html`<li>
   ${url
     ? html`<a href="${url}" data-find="${t.palette.groups[group]}">${name}</a>`
-    : html`<span class="ledger-head"><strong data-find="${t.palette.groups[group]}">${name}</strong> ${curatedAccess({ name, repository }, t)}</span>`}
+    : html`<span class="ledger-head"><strong data-find="${t.palette.groups[group]}">${name}</strong> ${sourceLink({ name, repository }, t)}</span>`}
   <p>${summary}</p>
 </li>`;
 

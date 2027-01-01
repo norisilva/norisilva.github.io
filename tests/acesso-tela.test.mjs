@@ -79,8 +79,7 @@ describe("o acesso na tela, com o Chrome", { skip: !chromePath && "Chrome não e
     async function grant() {
       await post("/access/confirmation", { ...PERSON, language: "pt", item: ITEM, answers: { java: "starting", rule: "exception", use: "study" }, reason: REASON, agreed: true, token: "ficha" });
       await post("/access/request", { pass: linkIn(world.letters.at(-1)).split("#pedido=")[1] });
-      await choose(linkIn(world.letters.at(-1)), "accept");
-      const [welcome, notice] = world.letters.slice(-2);
+      const [notice, welcome] = world.letters.slice(-2);
       return { reader: linkIn(welcome), log: linkIn(notice) };
     }
 
@@ -104,7 +103,7 @@ describe("o acesso na tela, com o Chrome", { skip: !chromePath && "Chrome não e
     await page.click(`${form} [type="submit"]`);
   }
 
-  test("do repositório ao pedido enviado", async () => {
+  test("do repositório ao leitor aberto, na hora", async () => {
     const { world, openRequest } = await stage();
     const page = await openRequest();
     await page.isAt("choice");
@@ -126,8 +125,55 @@ describe("o acesso na tela, com o Chrome", { skip: !chromePath && "Chrome não e
     assert.equal(await confirmed.run(() => location.hash), "");
     assert.deepEqual(await confirmed.run(() => [...document.querySelectorAll("[data-summary]")].filter((place) => place.offsetHeight > 0).map((place) => place.textContent)), ["Arquitetura evolutiva na prática", REASON, "Ana Exemplo, Empresa Exemplo", PERSON.email]);
     await confirmed.click('[data-step="review"] [type="submit"]');
-    await confirmed.isAt("sent");
-    assert.equal(world.letters.length, 2);
+    await confirmed.isAt("opened");
+    assert.equal(world.letters.length, 3);
+    await confirmed.click("[data-reader-link]");
+    await confirmed.until('location.pathname === "/leitor/" && document.querySelector(\'[data-screen="entrance"]\')?.hidden === false');
+  });
+
+  test("texto sem sentido para na própria etapa, com aviso", async () => {
+    const { openRequest, origin, world } = await stage();
+    const page = await openRequest(`${origin}/acesso/#${ITEM}`);
+    await answer(page, { java: "starting", rule: "exception", use: "study" });
+    await page.isAt("reason");
+    await page.fill({ reason: "asdf asdf asdf asdf asdf asdf" });
+    await page.click('[name="agreed"]');
+    await page.click('[data-step="reason"] [type="submit"]');
+    await page.until('document.querySelector(\'[data-step="reason"] [data-status]\').textContent');
+    assert.match(await page.notice(), /palavras/);
+    await page.fill({ reason: REASON });
+    await page.click('[data-step="reason"] [type="submit"]');
+    await page.isAt("person");
+    await page.fill({ ...PERSON, name: "asdfgh" });
+    await page.press("enter");
+    await page.until('document.querySelector(\'[data-step="person"] [data-status]\').textContent');
+    assert.match(await page.notice(), /palavras/);
+    assert.equal(world.letters.length, 0);
+  });
+
+  test("o captcha aparece com os campos, e sem ele o pedido não segue", async () => {
+    const { openRequest, origin, world } = await stage();
+    const page = await openRequest(`${origin}/acesso/#${ITEM}`);
+    await page.run(() => {
+      window.isCaptchaHard = true;
+    });
+    await answer(page, { java: "starting", rule: "exception", use: "study" });
+    await page.isAt("reason");
+    await page.fill({ reason: REASON });
+    await page.click('[name="agreed"]');
+    await page.click('[data-step="reason"] [type="submit"]');
+    await page.isAt("person");
+    await page.until('document.querySelector("[data-challenge]").dataset.appearance === "always"');
+    await page.fill(PERSON);
+    await page.press("enter");
+    await page.until('document.querySelector(\'[data-step="person"] [data-status]\').textContent');
+    assert.match(await page.notice(), /verificação/);
+    assert.equal(world.letters.length, 0);
+    await page.run(() => {
+      window.isCaptchaHard = false;
+    });
+    await page.click('[data-step="person"] [type="submit"]');
+    await page.isAt("inbox");
   });
 
   test("usar de verdade: do repositório ao pedido, sem perguntas", async () => {
@@ -271,7 +317,7 @@ describe("o acesso na tela, com o Chrome", { skip: !chromePath && "Chrome não e
     const reached = await page.run(() => {
       const site = document.querySelector(".card--link .more--site");
       site.scrollIntoView({ block: "center", behavior: "instant" });
-      return [site, site.parentElement.querySelector(".curated + .more")].map((link) => {
+      return [site, site.parentElement.querySelector(".more:not(.more--site)")].map((link) => {
         const { left, top, width, height } = link.getBoundingClientRect();
         return document.elementFromPoint(left + width / 2, top + height / 2).closest("a") === link;
       });

@@ -22,6 +22,8 @@ function loadTurnstile() {
 
 const loseAfter = (limit) => new Promise((_, reject) => setTimeout(() => reject(new Error("timeout")), limit));
 
+const lookOf = (place) => ({ theme: WIDGET_THEMES[getComputedStyle(place).colorScheme] ?? "auto", language: document.documentElement.lang.toLowerCase() });
+
 function challenge(turnstile, { place, siteKey, onInteraction, cancelled }) {
   let widget;
   let deadline;
@@ -35,8 +37,7 @@ function challenge(turnstile, { place, siteKey, onInteraction, cancelled }) {
     widget = turnstile.render(place, {
       sitekey: siteKey,
       appearance: "interaction-only",
-      theme: WIDGET_THEMES[getComputedStyle(place).colorScheme] ?? "auto",
-      language: document.documentElement.lang.toLowerCase(),
+      ...lookOf(place),
       callback: resolve,
       "before-interactive-callback": () => {
         waitUpTo(INTERACTIVE_MS);
@@ -57,4 +58,14 @@ export async function askForToken({ place, siteKey, onInteraction, signal }) {
   const cancelled = new Promise((_, reject) => signal.addEventListener("abort", () => reject(signal.reason)));
   const turnstile = await Promise.race([loadTurnstile(), loseAfter(SILENT_MS), cancelled]);
   return challenge(turnstile, { place, siteKey, onInteraction, cancelled });
+}
+
+export async function showCaptcha({ place, siteKey }) {
+  const turnstile = await Promise.race([loadTurnstile(), loseAfter(SILENT_MS)]);
+  let isBroken = false;
+  const fail = () => {
+    isBroken = true;
+  };
+  const widget = turnstile.render(place, { sitekey: siteKey, appearance: "always", size: "flexible", ...lookOf(place), "error-callback": fail, "unsupported-callback": fail });
+  return { isBroken: () => isBroken, token: () => turnstile.getResponse(widget), renew: () => turnstile.reset(widget) };
 }

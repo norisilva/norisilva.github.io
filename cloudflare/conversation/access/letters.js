@@ -6,7 +6,7 @@ const TEXTS = Object.freeze({
     locale: "pt-BR",
     confirmation: (item) => ({
       subject: "Confirme seu e-mail",
-      lines: ["Olá.", `Confirme este endereço para enviar o pedido de acesso a ${item}.`],
+      lines: ["Olá.", `Confirme este endereço para continuar com ${item}.`],
       action: "Confirmar e continuar",
       note: "O link vale por 4 horas. Se o pedido não foi seu, ignore esta mensagem.",
     }),
@@ -31,7 +31,7 @@ const TEXTS = Object.freeze({
     locale: "en-US",
     confirmation: (item) => ({
       subject: "Confirm your email",
-      lines: ["Hello.", `Confirm this address to send the access request for ${item}.`],
+      lines: ["Hello.", `Confirm this address to continue with ${item}.`],
       action: "Confirm and continue",
       note: "The link is valid for 4 hours. If this request was not yours, ignore this message.",
     }),
@@ -93,20 +93,20 @@ function readingSummary({ item, answers, reason, email }, matches) {
 
 export const requestSummary = (request, matches) => (request.mode === "use" ? copySummary(request) : readingSummary(request, matches));
 
-export const accessRequestLetter = (request, matches, href) =>
+export const accessRequestLetter = (request, href) =>
   letter({
     subject: accessTitle(request),
-    lines: requestSummary(request, matches),
+    lines: requestSummary(request),
     action: { href, label: "Liberar ou recusar" },
     note: "O link só mostra o pedido. A decisão vale no clique dentro da página.",
   });
 
-export const logLetter = (request, until, href) =>
+export const logLetter = (request, matches, until, href) =>
   letter({
-    subject: `Acesso liberado: ${request.name}, ${request.company}`,
-    lines: [`${nameOf(request.item)}, até ${dayOf(until)}.`],
+    subject: `Leitura liberada: ${request.name}, ${request.company}`,
+    lines: [...requestSummary(request, matches), `Vale até ${dayOf(until)}.`],
     action: { href, label: "Ver o registro" },
-    note: "A página mostra o que a pessoa abriu e permite encerrar o acesso.",
+    note: "A leitura já está aberta. A página mostra o que a pessoa abriu e permite encerrar o acesso.",
   });
 
 export const copyNoticeLetter = (request, number) =>

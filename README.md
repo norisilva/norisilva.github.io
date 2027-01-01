@@ -11,7 +11,7 @@ As páginas são HTML estático, geradas por um script pequeno em Node, sem bibl
 | `content/` | todo o texto do site: `pt.mjs`, `en.mjs`, links, contato e um arquivo por projeto em `projects/` |
 | `build/` | o gerador: `views/` monta o HTML e `drawings/` desenha os SVG |
 | `assets/` | CSS, JavaScript, fonte, imagens e vídeo (uma versão por tema) servidos ao visitante |
-| `cloudflare/conversation/` | serviço da conversa guiada e do acesso com curadoria: confere captcha e e-mail, manda as cartas, fala com a agenda e entrega os arquivos do leitor |
+| `cloudflare/conversation/` | serviço da conversa guiada e do acesso ao fonte: confere captcha e e-mail, manda as cartas, fala com a agenda e entrega os arquivos do leitor |
 | `google/calendar/` | script que roda na conta Google do dono: lê os horários ocupados e registra os pedidos |
 | `tools/copies/` | comandos que conferem e enviam o pacote de cada projeto, criam a chave de assinatura e conferem um registro |
 | `tools/selection/` | comando que confere e envia os arquivos escolhidos para o leitor |
@@ -72,15 +72,17 @@ Nada é guardado em banco: o pedido viaja cifrado dentro do próprio link de con
 
 Os dias e as horas ficam em `cloudflare/conversation/schedule.js`, e os provedores de e-mail recusados, em `corporate-email.js`.
 
-## Acesso com curadoria
+## Dar uma olhada no fonte
 
-A pessoa escolhe um repositório em `/acesso/`, responde três perguntas, conta o motivo e confirma o e-mail. O dono recebe uma carta com um link para liberar ou recusar. Quem é liberado recebe um link pessoal de 7 dias para `/leitor/`. Quem quer usar o projeto de verdade não responde às perguntas: conta o plano de uso, aceita a licença e, se for liberado, recebe um link de 7 dias para `/copia/`, onde baixa a própria cópia. Repositório com `install` já tem instalação pública: mostra o comando e só oferece a leitura. As três páginas ficam fora do menu, da busca e do `sitemap.xml`.
+A pessoa escolhe um repositório em `/acesso/`, responde três perguntas, conta o motivo, passa pelo captcha e confirma o e-mail. Quem acerta duas das três perguntas lê na hora: recebe um link pessoal de 7 dias para `/leitor/`, na página e por e-mail. O dono recebe as respostas, o motivo e um link para ver o que foi aberto e encerrar. Quem quer usar o projeto de verdade não responde às perguntas: conta o plano de uso, aceita a licença e, se o dono liberar, recebe um link de 7 dias para `/copia/`, onde baixa a própria cópia. Repositório com `install` já tem instalação pública: mostra o comando e só oferece a leitura. As três páginas ficam fora do menu, da busca e do `sitemap.xml`.
 
-O serviço não fala com o GitHub. O leitor mostra só os arquivos que o dono escolheu e enviou ao banco. Cada abertura fica registrada, e o dono pode encerrar o acesso pelo link que recebe ao liberar. Trinta dias depois do prazo, o link do registro vence e uma tarefa diária do serviço apaga do banco o nome, a empresa, o e-mail e as aberturas.
+O serviço não fala com o GitHub. O leitor mostra só os arquivos que o dono escolheu e enviou ao banco. Cada abertura fica registrada, e o dono pode encerrar o acesso pelo link que recebe a cada liberação. Quem teve o acesso encerrado não entra de novo com o mesmo e-mail enquanto o registro existir. Trinta dias depois do prazo, o link do registro vence e uma tarefa diária do serviço apaga do banco o nome, a empresa, o e-mail e as aberturas.
+
+`assets/js/sense.js` confere se o texto, o nome e a empresa são legíveis, no navegador e no serviço. A regra barra tecla batida, repetição e palavra solta. Ela não julga se o motivo é bom nem se é verdade.
 
 O leitor dificulta a cópia, mas não impede captura de tela, foto nem o repasse do link. Por isso a seleção nunca é o projeto inteiro.
 
-Os textos ficam em `content/access.mjs`, e a apresentação e as perguntas de cada repositório, em `content/repositories/`, um arquivo por item. Nos itens de `pt.mjs` e `en.mjs` e nos projetos, `repository: "<item>"` mostra o selo e o link "Pedir acesso", que abre `/acesso/#<item>`.
+Os textos ficam em `content/access.mjs`, e a apresentação e as perguntas de cada repositório, em `content/repositories/`, um arquivo por item. Nos itens de `pt.mjs` e `en.mjs` e nos projetos, `repository: "<item>"` mostra o link "Dar uma olhada no fonte", que abre `/acesso/#<item>`.
 
 ### Cópia registrada
 

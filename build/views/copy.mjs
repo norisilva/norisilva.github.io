@@ -24,7 +24,7 @@ const recordStep = ({ texts }) => step({
 });
 
 const endedStep = ({ t, texts: { ended } }) => step({ name: "ended", heading: heading(ended.title), body: html`<p>${ended.text}</p>
-  ${more(t.accessPath, t.ui.askAccess)}` });
+  ${more(t.accessPath, t.ui.lookAtSource)}` });
 
 const failedStep = ({ texts }) => step({
   name: "failed",

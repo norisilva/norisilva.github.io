@@ -88,6 +88,7 @@ const reasonStep = ({ texts: { reason, ui } }) => formStep({
   heading: heading(reason.title),
   body: html`${longText("reason", reason.label, 4)}
   <label class="agreement"><input type="checkbox" name="agreed" required> ${reason.agreement}</label>
+  ${notice()}
   <div class="step-actions">${submit(ui.next)} ${back(ui, "affinity")}</div>`,
 });
 
@@ -99,6 +100,7 @@ const planStep = ({ texts: { plan, ui } }) => formStep({
   <div class="about">${[plan.may, plan.keep].map(({ title, text }) => part(title, html`<p>${text}</p>`))}</div>
   <label class="agreement"><input type="checkbox" name="agreed" required> <span>${plan.agreement.before} <a href="${EXTERNAL.apacheLicense}" target="_blank" rel="noopener">${plan.agreement.license}</a> ${plan.agreement.after}</span></label>
   <p class="conversation-note">${plan.note}</p>
+  ${notice()}
   <div class="step-actions">${submit(ui.next)} ${back(ui, "repository")}</div>`,
 });
 
@@ -133,9 +135,16 @@ const reviewStep = ({ texts: { review } }) => formStep({
   <div class="step-actions">${submit(review.submit)}</div>`,
 });
 
+const openedStep = ({ texts: { opened } }) => step({
+  name: "opened",
+  heading: heading(opened.title),
+  body: html`<p>${opened.text}</p>
+  <div class="step-actions"><a class="button button--primary" data-reader-link>${opened.action}</a></div>`,
+});
+
 const sentStep = ({ texts: { sent } }) => step({ name: "sent", heading: heading(sent.title), body: html`<p>${sent.text}</p>` });
 
-const SHARED_STEPS = [unfitStep, reasonStep, planStep, personStep, inboxStep, reviewStep, sentStep];
+const SHARED_STEPS = [unfitStep, reasonStep, planStep, personStep, inboxStep, reviewStep, openedStep, sentStep];
 
 export const accessPage = ({ t, texts, repositories }) => html`<section class="section access" aria-labelledby="acesso-titulo">
   <div class="wrap">

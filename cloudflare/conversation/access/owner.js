@@ -1,45 +1,28 @@
-import { openPass, sealPass } from "../pass.js";
-import { isDelivered, unlessRefused } from "../refusal.js";
+import { openPass } from "../pass.js";
+import { unlessRefused } from "../refusal.js";
 import { matchesIn } from "./affinity.js";
 import { discardCopy, isCopy, issueCopy } from "./copies.js";
-import { declinedLetter, grantedLetter, logLetter } from "./letters.js";
+import { declinedLetter } from "./letters.js";
 import { accessQuestionPage, answeredPage, grantedPage, logPage, missingLogPage, offPage, refusedPage, undonePage } from "./owner-pages.js";
-import { RETENTION } from "./retention.js";
-import { ticketLink } from "./routes.js";
+import { grantReading } from "./reading.js";
 import { accessStore } from "./store.js";
 
-const DAY = 24 * 60 * 60 * 1000;
-const READING_LIFE = 7 * DAY;
-const LOG_LIFE = READING_LIFE + RETENTION;
-const READER_PAGE = Object.freeze({ pt: "/leitor/", en: "/en/reader/" });
-
-async function mailOrReopen(store, id, mail) {
-  await mail.catch(async (error) => {
-    await store.reopen(id);
-    throw error;
-  });
-}
-
-async function grant({ id, request }, store, context) {
-  const { env, now, services } = context;
-  const until = now + READING_LIFE;
-  if (!(await store.grant(id, request, { now, until }))) return answeredPage();
-  const pass = await sealPass({ kind: "reader", until, id }, env.PASS_SECRET);
-  const link = `${env.ALLOWED_ORIGIN}${READER_PAGE[request.language]}#passe=${pass}`;
-  await mailOrReopen(store, id, services.mail({ to: request.email, ...grantedLetter(request, until, link) }));
-  const log = await ticketLink(context, "/access/log", { kind: "access-log", until: now + LOG_LIFE, id });
-  await isDelivered(services.mail({ to: env.OWNER_EMAIL, ...logLetter(request, until, log) }));
-  return grantedPage({ until, log });
+async function acceptReading(ticket, store, context) {
+  const granted = await grantReading(ticket, store, context);
+  return granted ? grantedPage(granted) : answeredPage();
 }
 
 async function decline({ id, request }, store, { env, services }) {
   if (!(await store.decline(id))) return answeredPage();
   if (isCopy(request)) await discardCopy(id, env.access.database);
-  await mailOrReopen(store, id, services.mail({ to: request.email, once: `declined/${id}`, ...declinedLetter(request) }));
+  await services.mail({ to: request.email, once: `declined/${id}`, ...declinedLetter(request) }).catch(async (error) => {
+    await store.reopen(id);
+    throw error;
+  });
   return refusedPage();
 }
 
-const accept = (ticket, store, context) => (isCopy(ticket.request) ? issueCopy(ticket, context) : grant(ticket, store, context));
+const accept = (ticket, store, context) => (isCopy(ticket.request) ? issueCopy(ticket, context) : acceptReading(ticket, store, context));
 
 const DECISIONS = new Map([["accept", accept], ["decline", decline]]);
 
