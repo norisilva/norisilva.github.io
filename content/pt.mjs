@@ -21,6 +21,9 @@ export default {
     ergonomics: "Ergonomia",
     ergonomicsLabel: "Ergonomia e acessibilidade",
     ergonomicsId: "ergonomia",
+    menu: "Menu com todas as seções",
+    menuShort: "Menu",
+    menuId: "menu",
     paletteId: "paleta",
     search: "Buscar e executar comandos",
     visitSite: "Visitar o site",
@@ -32,6 +35,27 @@ export default {
     to: "a",
     manifesto: { before: "Signatário do", name: "Manifesto for Software Craftsmanship" },
     links: "Links",
+  },
+  menu: {
+    groups: {
+      people: { id: "carreira", title: "Carreira e pessoas" },
+      work: { id: "trabalho", title: "Como eu trabalho" },
+      creations: { id: "criacoes", title: "O que eu crio" },
+    },
+    summaries: {
+      career: "Empresas, papéis e anos",
+      people: "Ensino, vídeo e mentoria",
+      community: "Fóruns, aulas e mentoria",
+      accessibility: "Tecnologia para todos",
+      method: "Da hipótese à entrega",
+      pace: "Ritmo medido em números",
+      insight: "Do alerta até a causa",
+      agents: "Do motor ao framework",
+      projects: "Produtos e pesquisa",
+      book: "Building Blocks com IA",
+      content: "Artigos e palestras",
+      partnership: "Pesquisa, palestra e código",
+    },
   },
   preferences: [
     { name: "theme", label: "Tema", options: { dark: "Escuro", light: "Claro", system: "Sistema" } },
@@ -147,6 +171,7 @@ export default {
   },
   pace: {
     id: "entrega",
+    nav: "Entregas",
     title: "Ritmo de entrega",
     lede: "Entrega constante, sprint após sprint. Aqui entram só os últimos 5+ anos.",
     totals: [
@@ -270,6 +295,7 @@ export default {
   },
   insight: {
     id: "observabilidade",
+    nav: "Observabilidade",
     title: "Observabilidade e IA",
     observability: {
       title: "Observabilidade",

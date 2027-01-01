@@ -722,6 +722,80 @@ kbd {
   border-radius: var(--radius-strip);
 }
 
+.menu {
+  width: min(52rem, 100% - 2 * var(--gutter));
+  padding: 1.1rem 0.6rem;
+}
+
+.menu:popover-open {
+  display: grid;
+  gap: 1rem;
+}
+
+.menu ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr));
+}
+
+.menu a,
+.menu-ergonomics {
+  display: block;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-small);
+}
+
+.menu a:hover,
+.menu-ergonomics:hover {
+  background: color-mix(in oklab, var(--accent) 14%, transparent);
+}
+
+.menu :is(a, button):focus-visible {
+  outline-offset: -2px;
+}
+
+.menu a:hover strong {
+  color: var(--accent-text);
+}
+
+.menu strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.menu a span {
+  display: none;
+  color: var(--ink-3);
+  font-size: var(--text-label);
+}
+
+.menu-title {
+  padding: 0 0.75rem 0.25rem;
+  color: var(--cool-pale);
+  font-size: var(--text-label);
+  font-weight: 600;
+}
+
+.menu-ergonomics {
+  color: var(--ink);
+  font-weight: 600;
+  text-align: start;
+}
+
+.menu-button {
+  box-shadow: inset 0 0 0 1px var(--accent-line);
+  font-weight: 600;
+}
+
+.menu-label,
+.menu-cross,
+.site-header:has(.menu:popover-open) .menu-lines {
+  display: none;
+}
+
+.site-header:has(.menu:popover-open) .menu-cross {
+  display: inline;
+}
+
 .panel-title {
   margin-bottom: 1.25rem;
   font-size: 1.25rem;
@@ -993,13 +1067,40 @@ kbd {
   }
 }
 
+@container page (max-width: 39.99rem) {
+  .tool--wide {
+    display: none;
+  }
+}
+
 @container page (min-width: 40rem) {
+  .menu {
+    padding: 1.5rem 1rem;
+  }
+
+  .menu:popover-open {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .menu ul {
+    display: block;
+  }
+
+  .menu a span,
+  .menu-label {
+    display: inline;
+  }
+
+  .menu-ergonomics {
+    display: none;
+  }
+
   .tool-label,
   .tool kbd {
     display: inline;
   }
 
-  .tool .icon {
+  .tool:not(.menu-button) .icon {
     display: none;
   }
 
@@ -1096,7 +1197,7 @@ kbd {
     display: none;
   }
 
-  .tool .icon {
+  .tool:not(.menu-button) .icon {
     display: block;
   }
 }

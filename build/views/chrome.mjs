@@ -1,14 +1,13 @@
 import { EXTERNAL, OWNER } from "../../content/links.mjs";
 import { brandMark } from "../drawings/brand.mjs";
 import { html, raw } from "../html.mjs";
+import { menu, menuButton, sectionLink } from "./menu.mjs";
 
-const NAVIGATION = ["career", "people", "method", "agents", "projects", "content"];
+const NAVIGATION = ["career", "book", "agents", "projects", "partnership"];
 const SEARCHABLE = ["career", "book", "people", "pace", "method", "insight", "agents", "community", "accessibility", "projects", "content", "partnership"];
 
 const personIcon = raw('<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="3" r="1.4"/><path d="M3 6h10M8 6v4M8 10l-2.5 4.5M8 10l2.5 4.5"/></svg>');
 const searchIcon = raw('<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>');
-
-const sectionLink = (t, name) => `${t.root}#${t[name].id}`;
 
 function languageLinks({ t, paths }) {
   const isPortuguese = t.lang === "pt-BR";
@@ -27,14 +26,16 @@ export const header = ({ t, paths }) => html`<header class="site-header">
     </nav>
     <div class="tools">
       ${languageLinks({ t, paths })}
-      <button class="tool needs-js" type="button" popovertarget="${t.ui.ergonomicsId}" aria-label="${t.ui.ergonomicsLabel}">
+      <button class="tool tool--wide needs-js" type="button" popovertarget="${t.ui.ergonomicsId}" aria-label="${t.ui.ergonomicsLabel}">
         ${personIcon} <span class="tool-label">${t.ui.ergonomics}</span>
       </button>
       <button class="tool needs-js" type="button" data-action="open-palette" aria-keyshortcuts="Control+K Meta+K">
         ${searchIcon} <span class="visually-hidden">${t.ui.search}</span> <kbd data-apple="⌘K">Ctrl K</kbd>
       </button>
+      ${menuButton({ t })}
     </div>
   </div>
+  ${menu({ t })}
 </header>`;
 
 export const footer = ({ t }) => html`<footer class="site-footer">
@@ -69,7 +70,7 @@ function commands({ t, projects }) {
   const { groups, actions } = t.palette;
   const themeSupport = html`data-supports="(color: light-dark(white, black))"`;
   return html`<template>
-  ${SEARCHABLE.map((name) => html`<a data-find="${groups.section}" href="${sectionLink(t, name)}">${t[name].nav ?? t[name].title}</a>`)}
+  ${SEARCHABLE.map((name) => html`<a data-find="${groups.section}" href="${sectionLink(t, name)}">${t[name].nav}</a>`)}
   ${projects.map((project) => html`<a data-find="${groups.project}" href="${t.projectsRoot}${project.slug}/">${project.name}</a>`)}
   <button type="button" data-find="${groups.action}" data-action="switch-language">${actions.switchLanguage}</button>
   <a data-find="${groups.action}" href="${EXTERNAL.github}">${actions.openGithub}</a>

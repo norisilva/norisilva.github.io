@@ -85,13 +85,6 @@ for (const [language, content] of LANGUAGES) {
     assert.ok(attributeValues(section, "href").includes(`#${content.accessibility.id}`));
   });
 
-  test(`o menu do topo leva ao lado humano, logo depois da trajetória, em ${language}`, () => {
-    const menu = home[language].match(/<nav class="site-nav"[\s\S]*?<\/nav>/)[0];
-    const targets = attributeValues(menu, "href").map((href) => href.split("#")[1]);
-    assert.deepEqual(targets.slice(0, 2), [content.career.id, content.people.id]);
-    assert.ok(menu.includes(`>${content.people.nav}</a>`));
-  });
-
   test(`os botões do topo têm nome mesmo quando só o ícone aparece em ${language}`, () => {
     const button = home[language].match(/<button\b[^>]*popovertarget[^>]*>/)[0];
     assert.equal(valueOf(button, "aria-label"), content.ui.ergonomicsLabel);

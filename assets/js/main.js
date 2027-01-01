@@ -38,6 +38,11 @@ function runAction({ target }) {
   if (source && Object.hasOwn(actions, source.dataset.action)) actions[source.dataset.action](source);
 }
 
+function closeMenuOnChoice({ target }) {
+  const menu = target instanceof Element && target.closest("a, button") ? target.closest("[data-menu]") : null;
+  menu?.hidePopover();
+}
+
 function openPaletteOnShortcut(event) {
   const isShortcut = (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && event.key.toLowerCase() === "k";
   if (!isShortcut) return;
@@ -77,6 +82,7 @@ function closeClosedTipsOnEscape(event) {
 }
 
 document.addEventListener("click", runAction);
+document.addEventListener("click", closeMenuOnChoice);
 document.addEventListener("click", handleClosedTipClick);
 document.addEventListener("keydown", openPaletteOnShortcut);
 document.addEventListener("keydown", closeClosedTipsOnEscape);

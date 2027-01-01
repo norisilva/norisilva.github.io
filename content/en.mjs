@@ -19,6 +19,9 @@ export default {
     ergonomics: "Ergonomics",
     ergonomicsLabel: "Ergonomics and accessibility",
     ergonomicsId: "ergonomics",
+    menu: "Menu with all sections",
+    menuShort: "Menu",
+    menuId: "menu",
     paletteId: "palette",
     search: "Search and run commands",
     visitSite: "Visit the site",
@@ -30,6 +33,27 @@ export default {
     to: "to",
     manifesto: { before: "Signatory of the", name: "Manifesto for Software Craftsmanship" },
     links: "Links",
+  },
+  menu: {
+    groups: {
+      people: { id: "career", title: "Career and people" },
+      work: { id: "work", title: "How I work" },
+      creations: { id: "creations", title: "What I create" },
+    },
+    summaries: {
+      career: "Companies, roles and years",
+      people: "Teaching, video and mentoring",
+      community: "Forums, classes and mentoring",
+      accessibility: "Technology for everyone",
+      method: "From hypothesis to delivery",
+      pace: "Pace measured in numbers",
+      insight: "From alert to root cause",
+      agents: "From engine to framework",
+      projects: "Products and research",
+      book: "Building Blocks com IA",
+      content: "Articles and talks",
+      partnership: "Research, talks and code",
+    },
   },
   preferences: [
     { name: "theme", label: "Theme", options: { dark: "Dark", light: "Light", system: "System" } },
@@ -145,6 +169,7 @@ export default {
   },
   pace: {
     id: "delivery",
+    nav: "Deliveries",
     title: "Delivery pace",
     lede: "Steady delivery, sprint after sprint. Only the last 5+ years count here.",
     totals: [
@@ -268,6 +293,7 @@ export default {
   },
   insight: {
     id: "observability",
+    nav: "Observability",
     title: "Observability and AI",
     observability: {
       title: "Observability",
