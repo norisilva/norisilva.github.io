@@ -144,7 +144,7 @@ export default {
     id: "pessoas",
     nav: "Lado humano",
     title: "Ensinar faz parte do caminho",
-    lede: "Comecei aos 13 anos, por conta própria. Desde então, o que aprendo vira aula, artigo, palestra e mentoria.",
+    lede: "Comecei aos 13 anos. Desde então, o que aprendo vira aula, artigo, palestra e mentoria.",
     values: [
       { title: "Conhecimento compartilhado", summary: "Artigos, aulas e palestras para todos. Nenhuma informação presa em uma só pessoa." },
       { title: "Times que se completam", summary: "Produto, arquitetura, qualidade e operação na mesma conversa." },
@@ -160,6 +160,10 @@ export default {
       position: "Posição do vídeo",
       failed: "O vídeo não carregou. Tente de novo.",
       captions: { file: "entrar-na-area.pt.vtt", label: "Português" },
+    },
+    roots: {
+      title: "Ensinar e mentorar é coisa de família",
+      story: "Meu irmão é palestrante e foi professor durante décadas, em outra área. Mesmo assim, foi ele quem me ensinou HTML: precisou, aprendeu. Dele vieram parte da inspiração e a minha base autodidata. Vem de berço.",
     },
     person: {
       title: "A pessoa antes do cargo",

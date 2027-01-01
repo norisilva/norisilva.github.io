@@ -142,7 +142,7 @@ export default {
     id: "people",
     nav: "Human side",
     title: "Teaching is part of the journey",
-    lede: "I started at 13, on my own. Since then, what I learn becomes classes, articles, talks and mentoring.",
+    lede: "I started at 13. Since then, what I learn becomes classes, articles, talks and mentoring.",
     values: [
       { title: "Shared knowledge", summary: "Articles, classes and talks for everyone. No information locked inside a single person." },
       { title: "Teams that complete each other", summary: "Product, architecture, quality and operations in the same conversation." },
@@ -158,6 +158,10 @@ export default {
       position: "Video position",
       failed: "The video did not load. Please try again.",
       captions: { file: "entrar-na-area.en.vtt", label: "English" },
+    },
+    roots: {
+      title: "Teaching and mentoring run in the family",
+      story: "My brother is a speaker and was a teacher for decades, in a different field. Even so, he was the one who taught me HTML: he needed it, so he learned it. Part of my inspiration and my self-taught foundation came from him. It started at home.",
     },
     person: {
       title: "The person before the title",

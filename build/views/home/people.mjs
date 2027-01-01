@@ -56,6 +56,10 @@ export const people = ({ t, other }) =>
     </ul>
   </div>
 </div>
+<div class="roots">
+  <h3 class="subhead">${t.people.roots.title}</h3>
+  <p>${t.people.roots.story}</p>
+</div>
 <h3 class="subhead">${t.people.person.title}</h3>
 <div class="trio-area">
   <ul class="trio">

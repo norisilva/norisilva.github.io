@@ -85,6 +85,11 @@ for (const [language, content] of LANGUAGES) {
     assert.ok(attributeValues(section, "href").includes(`#${content.accessibility.id}`));
   });
 
+  test(`a seção de ensino conta que ensinar vem de família, com quem ensinou HTML, em ${language}`, () => {
+    const roots = visibleText(section.match(/<div class="roots">[\s\S]*?<\/div>/)[0]);
+    assert.match(roots, { pt: /família[\s\S]*irmão[\s\S]*HTML/, en: /family[\s\S]*brother[\s\S]*HTML/ }[language]);
+  });
+
   test(`os botões do topo têm nome mesmo quando só o ícone aparece em ${language}`, () => {
     const button = home[language].match(/<button\b[^>]*popovertarget[^>]*>/)[0];
     assert.equal(valueOf(button, "aria-label"), content.ui.ergonomicsLabel);
