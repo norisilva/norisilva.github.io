@@ -32,7 +32,7 @@ async function readAccess({ ACCESS_ANSWERS, ACCESS_DB: database, READER_LIMITER:
 }
 
 export async function readSettings(env) {
-  const [access, ...values] = await Promise.all([readAccess(env), ...SECRETS.map((name) => readSecret(env[name]))]);
-  const settings = { ...env, ...Object.fromEntries(SECRETS.map((name, index) => [name, values[index]])), access };
+  const [access, INVITE_CODE, ...values] = await Promise.all([readAccess(env), readSecret(env.INVITE_CODE), ...SECRETS.map((name) => readSecret(env[name]))]);
+  const settings = { ...env, ...Object.fromEntries(SECRETS.map((name, index) => [name, values[index]])), access, INVITE_CODE };
   return values.every(Boolean) && PHONE_DIGITS.test(settings.WHATSAPP_NUMBER) ? settings : null;
 }

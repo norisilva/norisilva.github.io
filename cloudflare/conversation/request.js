@@ -6,7 +6,7 @@ const LANGUAGES = Object.freeze(["pt", "en"]);
 const EMAIL = /^[^\s@<>"]{1,64}@(?:[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?\.)+[a-z]{2,24}$/;
 const LENGTHS = Object.freeze({ name: [2, 80], company: [2, 120], message: [20, 600] });
 
-const oneLine = (value) => (typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "");
+export const oneLine = (value) => (typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "");
 
 const fits = (value, [minimum, maximum]) => value.length >= minimum && value.length <= maximum;
 

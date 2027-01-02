@@ -72,6 +72,14 @@ Nada é guardado em banco: o pedido viaja cifrado dentro do próprio link de con
 
 Os dias e as horas ficam em `cloudflare/conversation/schedule.js`, e os provedores de e-mail recusados, em `corporate-email.js`.
 
+### Convite de reunião
+
+O dono manda convites em `/invite`, no endereço do próprio serviço. A página não tem link no site. Ela pede um código, que fica no cofre, e abre uma sessão de 12 horas. Cada convidado recebe um e-mail com o arquivo `.ics`, e o dono recebe uma cópia. As respostas dos convidados vão para o e-mail do dono.
+
+O link do Teams é colado no formulário. No WhatsApp, o convite leva o número do dono.
+
+Para criar ou trocar o código, no Git Bash, em `cloudflare/conversation`: `node ../../tools/invite-code.mjs | npx wrangler secret put INVITE_CODE`. O código aparece na tela uma vez. Trocar o código encerra as sessões abertas. Sem o código no cofre, a página responde que não existe.
+
 ## Dar uma olhada no fonte
 
 A pessoa escolhe um repositório em `/acesso/`, responde três perguntas, conta o motivo, passa pelo captcha e confirma o e-mail. Quem acerta duas das três perguntas lê na hora: recebe um link pessoal de 7 dias para `/leitor/`, na página e por e-mail. O dono recebe as respostas, o motivo e um link para ver o que foi aberto e encerrar. Quem quer usar o projeto de verdade não responde às perguntas: conta o plano de uso, aceita a licença e, se o dono liberar, recebe um link de 7 dias para `/copia/`, onde baixa a própria cópia. Repositório com `install` já tem instalação pública: mostra o comando e só oferece a leitura. As três páginas ficam fora do menu, da busca e do `sitemap.xml`.

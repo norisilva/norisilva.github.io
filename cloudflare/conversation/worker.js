@@ -2,6 +2,7 @@ import { OWNER_PAGES, answerAccessOwner } from "./access/owner.js";
 import { eraseExpired } from "./access/retention.js";
 import { ACCESS_ROUTES, spendVisit } from "./access/routes.js";
 import { acceptedPage, closedPage, declinedPage, failedPage, questionPage, unannouncedPage } from "./decision-page.js";
+import { INVITE_PAGE, answerInvite } from "./invite/owner.js";
 import { bookingEntry, bookingLetter, confirmationLetter, declineLetter, greeting, invitation, messageLetter } from "./letters.js";
 import { openPass, sealPass } from "./pass.js";
 import { Refusal, isDelivered, spend, unlessRefused } from "./refusal.js";
@@ -132,6 +133,7 @@ export const createService = ({ send, clock, newId }) => async (request, binding
   const url = new URL(request.url);
   const context = { env, url, newId, now: clock(), services: createServices(send, env) };
   if (url.pathname === "/decision") return answerOwner(request, context);
+  if (url.pathname === INVITE_PAGE) return answerInvite(request, context);
   return Object.hasOwn(OWNER_PAGES, url.pathname) ? answerAccessOwner(request, context) : answerSite(request, context);
 };
 
