@@ -1,10 +1,10 @@
 import { aiDrawing, observabilityDrawing } from "../../drawings/insight.mjs";
 import { html } from "../../html.mjs";
-import { legend, logo, marks, section, sectionHead, way } from "../components.mjs";
+import { legend, logo, marks } from "../components.mjs";
 
 const tool = ({ logo: name, name: label }) => html`<li>${logo(name, "small")} <span>${label}</span></li>`;
 
-const observability = ({ title, summary, diagram, labels, tools }) => html`<li class="card figure-card">
+const observability = ({ title, summary, diagram, labels, tools }, { id, alternate }) => html`<li class="card figure-card" id="${id}" data-alt="${alternate}">
   <div class="figure figure--signals">
     <ul class="signal-names" aria-hidden="true">
       ${labels.map((label) => html`<li>${label}</li>`)}
@@ -30,18 +30,6 @@ const ai = ({ title, summary, diagram, labels, legend: names }) => html`<li clas
   </div>
   <h3>${title}</h3>
   <p>${summary}</p>
-  ${way("card-top")}
-  ${way("card-bottom")}
 </li>`;
 
-export const insight = ({ t, other }) =>
-  section({
-    content: t.insight,
-    alternate: other.insight,
-    name: "insight",
-    body: html`${sectionHead(t.insight)}
-<ul class="duo">
-  ${observability(t.insight.observability)}
-  ${ai(t.insight.ai)}
-</ul>`,
-  });
+export const insightCards = ({ t, other }) => [observability(t.insight.observability, { id: t.insight.id, alternate: other.insight.id }), ai(t.insight.ai)];

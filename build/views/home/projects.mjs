@@ -1,13 +1,10 @@
 import { html } from "../../html.mjs";
-import { arrowOut, cover, more, node, projectAccess, projectAction, section, sectionHead, sourceLink } from "../components.mjs";
+import { arrowOut, cover, more, projectAccess, projectAction, section, sectionHead, sourceLink, way } from "../components.mjs";
 
-const SCREEN_SIZES = "(min-width: 70rem) 600px, calc(100vw - 4rem)";
+const SCREEN_SIZES = "(min-width: 70rem) 370px, (min-width: 46rem) 30vw, 72vw";
 
-const row = (project, index, t) => {
-  const side = index % 2 === 0 ? "left" : "right";
-  return html`<article class="showcase showcase--${side}">
+const showcase = (project, t) => html`<li class="showcase">
   <figure class="screen">${cover({ slug: project.slug, alt: project.cover, sizes: SCREEN_SIZES })}</figure>
-  ${node()}
   <div class="showcase-copy">
     <h3>${project.name}</h3>
     <p class="showcase-tag">${project.tag}</p>
@@ -18,8 +15,7 @@ const row = (project, index, t) => {
     </div>
     ${projectAccess(project, t)}
   </div>
-</article>`;
-};
+</li>`;
 
 const studyCard = (item, t) => html`<li class="card card--link">
   <h4>${item.name}</h4>
@@ -33,12 +29,14 @@ export const projects = ({ t, other, projects: all }) =>
     content: t.projects,
     alternate: other.projects,
     name: "projects",
-    body: html`${sectionHead(t.projects)}
-<div class="showcases">
-  ${all.filter((project) => project.area === "products").map((project, index) => row(project, index, t))}
-</div>
+    body: html`${way("projects-drop", "drop")}
+${way("projects-turn", "corner")}
+${sectionHead(t.projects)}
+<ul class="rail rail--narrow showcases" aria-label="${t.projects.title}" data-rail>
+  ${all.filter((project) => project.area === "products").map((project) => showcase(project, t))}
+</ul>
 <h3 class="subhead">${t.projects.openSource.title}</h3>
-<ul class="quartet">
+<ul class="rail rail--narrow quartet" aria-label="${t.projects.openSource.title}" data-rail>
   ${t.projects.openSource.items.map((item) => studyCard(item, t))}
 </ul>`,
   });

@@ -1,6 +1,7 @@
 import { awsSeal, boltDrawing } from "../../drawings/credentials.mjs";
 import { wispsDrawing } from "../../drawings/scenery.mjs";
-import { html } from "../../html.mjs";
+import { classes, html } from "../../html.mjs";
+import { foldButton } from "../explore.mjs";
 import { node, section, sectionHead } from "../components.mjs";
 
 const credential = ({ title, summary }) => html`<div class="credential">
@@ -12,7 +13,9 @@ const credential = ({ title, summary }) => html`<div class="credential">
   </div>
 </div>`;
 
-const role = (item, index) => html`<li class="role">
+const EARLY_ROLES_FROM = 4;
+
+const role = (item, index) => html`<li class="${classes("role", index >= EARLY_ROLES_FROM && "foldable")}">
   <p class="role-period">${item.period}</p>
   ${node(index === 0 ? "large" : "")}
   <article class="role-card">
@@ -29,10 +32,11 @@ export const career = ({ t, other }) =>
     alternate: other.career,
     name: "career",
     body: html`${sectionHead(t.career)}
-<div class="career-track">
+<div class="career-track" id="${t.career.id}-empresas" data-foldable>
   ${wispsDrawing()}
   <ol class="roles">
     ${t.career.roles.map(role)}
   </ol>
-</div>`,
+</div>
+${foldButton({ target: `${t.career.id}-empresas`, ...t.career.early })}`,
   });

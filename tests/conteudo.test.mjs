@@ -12,7 +12,7 @@ import { DOCUMENTS, EVERY_PAGE, HOME, PAGES, attributeValues, externalLinks, pro
 
 const PUBLISHED_LINKS = JSON.parse(read("tests/fixtures/enderecos-publicados.json"));
 const PROTECTED_NAMES = new Set(JSON.parse(read("tests/fixtures/nomes-protegidos.json")));
-const PORTUGUESE_SECTIONS = ["inicio", "trajetoria", "livro", "pessoas", "entrega", "metodo", "observabilidade", "agentes", "comunidade", "acessibilidade", "projetos", "conteudo", "parceria"];
+const PORTUGUESE_SECTIONS = ["inicio", "trajetoria", "livro", "pessoas", "entrega", "metodo", "agentes", "comunidade", "acessibilidade", "projetos", "conteudo", "parceria"];
 const PHONE = /(?:\+55|wa\.me|whatsapp\.com|\(?\b34\)?[\s-]?9\d{4}[\s-]?\d{4})/i;
 const EMAIL = /mailto:|&#(?:64|x40);|[\w.+-]+@[\w-]+\.[a-z]{2,}/i;
 const SERVED_TEXT = ["sitemap.xml", "robots.txt", ...["js", "css"].flatMap((folder) => readdirSync(new URL(`../assets/${folder}`, import.meta.url)).map((file) => `assets/${folder}/${file}`))];

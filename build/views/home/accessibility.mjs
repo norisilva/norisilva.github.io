@@ -9,7 +9,7 @@ export const accessibility = ({ t, other }) =>
     name: "accessibility",
     body: html`${sectionHead(t.accessibility)}
 <div class="trio-area">
-  <ul class="trio">
+  <ul class="rail rail--narrow trio" aria-label="${t.accessibility.title}" data-rail>
     ${t.accessibility.items.map((item) => figureCard({ ...item, drawing: accessibilityDrawing(item.drawing) }))}
   </ul>
   ${way("trio-in")}

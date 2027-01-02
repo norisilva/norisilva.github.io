@@ -30,6 +30,8 @@ export default {
     seeOnGithub: "View on GitHub",
     closedSource: "Closed source",
     lookAtSource: "Take a look at the source",
+    previous: "Previous",
+    next: "Next",
     soon: "Coming soon",
     to: "to",
     manifesto: { before: "Signatory of the", name: "Manifesto for Software Craftsmanship" },
@@ -107,6 +109,7 @@ export default {
     nav: "Career",
     title: "Career",
     lede: "Over two decades across healthcare, the Central Bank of Brazil and major banks. Ever closer to people.",
+    early: { open: "See the early career", close: "Hide the early career" },
     roles: [
       { period: "2025 to today", company: "Bradesco", role: "Chapter Leader and software engineering specialist", summary: "Technical leadership, microservices, SRE and governance." },
       { period: "2021 to 2025", company: "Itaú Unibanco", role: "Senior software engineer", summary: "Microservices and APIs in a high-criticality environment." },
@@ -146,7 +149,7 @@ export default {
     values: [
       { title: "Shared knowledge", summary: "Articles, classes and talks for everyone. No information locked inside a single person." },
       { title: "Teams that complete each other", summary: "Product, architecture, quality and operations in the same conversation." },
-      { title: "Leadership that develops people", summary: "Everyone grows until they can teach the next person." },
+      { title: "Leadership that develops people", summary: "People who grow and help others grow." },
     ],
     talk: {
       title: "How to get into tech today",
@@ -160,8 +163,12 @@ export default {
       captions: { file: "entrar-na-area.en.vtt", label: "English" },
     },
     roots: {
-      title: "Teaching and mentoring run in the family",
-      story: "My brother is a speaker and was a teacher for decades, in a different field. Even so, he was the one who taught me HTML: he needed it, so he learned it. Part of my inspiration and my self-taught foundation came from him. It started at home.",
+      title: "I learned from giants. I pass it on.",
+      steps: [
+        { drawing: "inspiration", labels: ["Family", "Mentors", "Science"], title: "Inspiration", summary: "Many lights, one direction." },
+        { drawing: "drive", title: "Drive", summary: "Curiosity that became a craft." },
+        { drawing: "legacy", title: "Legacy", summary: "Knowledge that moves forward." },
+      ],
     },
     person: {
       title: "The person before the title",
@@ -183,7 +190,10 @@ export default {
     ],
     rulerLabel: "Timeline from 2022 to 2026, with a release every six sprints",
     legend: { sprint: "Sprint", release: "Release" },
+    more: { open: "See technologies", close: "Hide technologies" },
     corporate: {
+      id: "delivery-corporate",
+      tab: "corporate",
       value: "35+",
       title: "corporate projects in the last 5+ years",
       summary: "5+ large scale and 30+ smaller ones",
@@ -212,6 +222,8 @@ export default {
       messaging: { title: "Messaging in nearly all of them", summary: "From transactions to analytical outputs." },
     },
     research: {
+      id: "delivery-research",
+      tab: "research and development",
       value: "24+",
       title: "research and development projects of my own",
       summary: "15+ software products, 9+ prototypes and architecture studies",
@@ -235,11 +247,10 @@ export default {
       },
     },
     earlier: {
+      id: "delivery-before",
+      tab: "And before that",
       title: "And before that",
-      closed: "Open source site builder in 2004, in-house cloud, CI/CD built from scratch and projects in PHP and ASP.",
-      opened: "Corporate and open source projects, not counted in the numbers above.",
-      open: "Open this era",
-      close: "Close",
+      summary: "Corporate and open source projects, not counted in the other figures.",
       cloud: {
         title: "In-house cloud and CI/CD, from scratch",
         summary: "On dedicated servers, at Data Solution and DSSistemas.",
@@ -270,6 +281,7 @@ export default {
     id: "method",
     nav: "Method",
     title: "How I work",
+    note: "6 practices, from hypothesis to observability",
     hypothesis: {
       title: "Hypothesis before opinion",
       summary: "A measured baseline and a clear criterion to drop the idea.",
@@ -336,6 +348,8 @@ export default {
     method: {
       title: "The method is empirical",
       summary: "Each cycle observes, formulates, builds and measures in a real project. The next one starts bigger.",
+      open: "See the cycles",
+      close: "Hide the cycles",
       cycles: [
         { title: "Born", summary: "inside a real project, already delivered" },
         { title: "Extracted", summary: "squad-engine, independent engine" },
@@ -392,6 +406,7 @@ export default {
     title: "Content and stack",
     talks: {
       title: "Talks and content",
+      note: "8 talks, articles and channels",
       items: [
         { group: "talk", name: "Architecture as Code", summary: "Fitness functions and guardrails for senior engineers.", repository: "evolutionary-architecture" },
         { group: "talk", name: "Java Streams and Clean Code", summary: "Concise and readable Java code.", repository: "java-streams" },

@@ -1,0 +1,221 @@
+.section:not(.partnership) {
+  --section-gap: clamp(2.5rem, 1.3rem + 2.5vw, 3.5rem);
+}
+
+.section:not(.partnership) .section-head {
+  margin-bottom: 1.9rem;
+}
+
+.rail {
+  display: flex;
+  gap: 1.25rem;
+  margin-inline: -1rem;
+  padding: 0.25rem 1rem 1rem;
+  overflow-x: auto;
+  scroll-padding-inline: 1rem;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.rail > * {
+  flex: 0 0 min(var(--rail-item, 21rem), 72cqi);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.rail:has(> :target) > :not(:target) {
+  scroll-snap-align: none;
+}
+
+.rail .card::after {
+  display: none;
+}
+
+.rail-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.rail-nav p {
+  margin-inline-end: auto;
+  color: var(--ink-3);
+  font-size: var(--text-small);
+}
+
+.slide {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--accent-line);
+  color: var(--accent-text);
+  font-size: 1.2rem;
+}
+
+.slide::before {
+  content: "→";
+}
+
+.slide[data-slide="-1"]::before {
+  content: "←";
+}
+
+.slide:hover {
+  background: color-mix(in oklab, var(--accent) 14%, transparent);
+}
+
+.slide[aria-disabled="true"] {
+  opacity: 0.45;
+}
+
+.tab-list {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0 -1rem 1rem;
+  padding: 0.25rem 1rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+:root:not([data-scripted]) .tab-list,
+:root:not([data-scripted]) .rail-nav,
+:root:not([data-scripted]) .fold-button {
+  display: none;
+}
+
+.tab {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 99px;
+  background: var(--surface-1);
+  box-shadow: inset 0 0 0 1px var(--field-edge);
+  color: var(--ink-2);
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+.tab strong {
+  font-size: 1.25rem;
+  letter-spacing: -0.03em;
+}
+
+.tab:hover,
+.tab[aria-selected="true"] {
+  color: var(--ink);
+}
+
+.tab[aria-selected="true"] {
+  background: linear-gradient(100deg, color-mix(in oklab, var(--glow) 24%, var(--surface-1)), color-mix(in oklab, var(--glow) 6%, var(--surface-1)));
+  box-shadow: inset 0 0 0 1.5px var(--accent-line);
+}
+
+.tab-panel + .tab-panel {
+  margin-top: 1.5rem;
+}
+
+.drawer > summary {
+  display: grid;
+  justify-items: start;
+  gap: 0.3rem 2rem;
+  padding: 1.4rem var(--card-pad);
+  border-radius: inherit;
+}
+
+.drawer > summary > :not(.button) {
+  grid-column: 1;
+}
+
+.drawer > summary .button {
+  margin-top: 0.7rem;
+}
+
+.drawer-body {
+  padding: 0.5rem var(--card-pad) var(--card-pad);
+}
+
+.fold-button {
+  justify-self: start;
+}
+
+.career .fold-button {
+  margin-top: 1.5rem;
+}
+
+.drawer:not([open]) .when-open,
+.drawer[open] .when-closed,
+.fold-button[aria-expanded="false"] .when-open,
+.fold-button[aria-expanded="true"] .when-closed {
+  display: none;
+}
+
+.drawer[open] .chevron,
+.fold-button[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+@media screen {
+  :root[data-scripted] .tab-panel {
+    margin-top: 0;
+  }
+
+  :root[data-scripted] .tab-panel:not([data-current]) {
+    display: none;
+  }
+}
+
+@container page (max-width: 45.99rem) {
+  .rail {
+    margin-inline-end: calc(-1 * var(--gutter));
+  }
+
+  .tab-list {
+    margin-inline-end: calc(-1 * var(--gutter));
+  }
+
+  @media screen {
+    :root[data-scripted] [data-foldable]:not([data-unfolded]) .foldable {
+      display: none;
+    }
+  }
+}
+
+@container page (min-width: 40rem) {
+  .drawer > summary {
+    grid-template-columns: 1fr auto;
+  }
+
+  .drawer > summary .button {
+    grid-area: 1 / 2 / span 2;
+    align-self: center;
+    margin-top: 0;
+  }
+}
+
+@container page (min-width: 46rem) {
+  .rail--narrow {
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .fold-button {
+    display: none;
+  }
+}
+
+@media print {
+  .rail {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .rail-nav,
+  .tab-list,
+  .fold-button {
+    display: none;
+  }
+}

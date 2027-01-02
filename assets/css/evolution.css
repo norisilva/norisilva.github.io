@@ -12,6 +12,10 @@
   gap: 3rem;
 }
 
+.phases {
+  --rail-item: 20rem;
+}
+
 .phase,
 .framework {
   position: relative;
@@ -146,13 +150,7 @@
 }
 
 .empirical {
-  margin-top: 1.75rem;
-  padding: 1.6rem 1.35rem;
-}
-
-.empirical > p {
-  margin-top: 0.35rem;
-  text-wrap: balance;
+  margin-top: 1.25rem;
 }
 
 .cycle-arcs {
@@ -236,6 +234,18 @@
   }
 }
 
+@container page (max-width: 45.99rem) {
+  .phase .node {
+    display: none;
+  }
+}
+
+@container page (min-width: 46rem) {
+  .phases {
+    display: contents;
+  }
+}
+
 @container page (min-width: 46rem) and (max-width: 69.99rem) {
   .evolution {
     grid-template-columns: 1fr 1fr;
@@ -253,7 +263,7 @@
 
 @container page (min-width: 70rem) {
   .agents .section-head {
-    max-width: 34rem;
+    max-width: 30rem;
     margin-bottom: 0;
   }
 
@@ -365,10 +375,6 @@
 
   .norwright > .norwright-narrow {
     display: none;
-  }
-
-  .empirical {
-    padding: 2.1rem 2.5rem 2rem;
   }
 
   .cycle-arcs {

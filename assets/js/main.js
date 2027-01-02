@@ -1,6 +1,7 @@
 import { drawBeam } from "./beam.js";
 import { paintBursts } from "./burst.js";
 import { followPointerOnCards } from "./card-glow.js";
+import { prepareExploring, toggleFold } from "./explore.js";
 import { keepPlaceOnLanguageSwitch, switchLanguage } from "./language-switch.js";
 import { cyclePreference, startPreferences } from "./preferences.js";
 import { prepareTalk, toggleTalk } from "./talk.js";
@@ -30,6 +31,7 @@ const actions = {
   "open-palette": openPalette,
   "switch-language": switchLanguage,
   "toggle-talk": toggleTalk,
+  "toggle-fold": toggleFold,
   "cycle-pref": (source) => announce(cyclePreference(source.dataset.pref)),
 };
 
@@ -64,6 +66,7 @@ showAppleKeys();
 keepPlaceOnLanguageSwitch();
 followPointerOnCards();
 prepareTalk();
+prepareExploring();
 prepareConversation();
 drawBeam();
 paintBursts();

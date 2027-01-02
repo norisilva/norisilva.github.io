@@ -1,7 +1,6 @@
 import { registrySeal } from "../../drawings/credentials.mjs";
 import { cloudDrawing, cmsDrawing, siteBuilderDrawing } from "../../drawings/earlier.mjs";
 import { classes, html } from "../../html.mjs";
-import { chevron } from "../components.mjs";
 
 const strip = (drawing, { title, summary }, extra) => html`<article class="strip">
   ${drawing}
@@ -27,12 +26,11 @@ const group = ({ title, items, wide }) => html`<div class="${classes("era-group"
   </ul>
 </div>`;
 
-export const earlier = (content) => html`<details class="card earlier">
-  <summary>
+export const earlier = (content) => html`<article class="card earlier">
+  <header>
     <h3>${content.title}</h3>
-    <span><span class="when-closed">${content.closed}</span> <span class="when-open">${content.opened}</span></span>
-    <span class="button"><span class="when-closed">${content.open}</span> <span class="when-open">${content.close}</span> ${chevron}</span>
-  </summary>
+    <p>${content.summary}</p>
+  </header>
   <div class="earlier-body">
     <div class="highlight">${strip(cloudDrawing(), content.cloud, parts(content.cloud.parts))}</div>
     <div class="pair">
@@ -44,4 +42,4 @@ export const earlier = (content) => html`<details class="card earlier">
       ${content.groups.map(group)}
     </div>
   </div>
-</details>`;
+</article>`;

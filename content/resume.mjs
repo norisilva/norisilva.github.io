@@ -50,7 +50,7 @@ export default {
       items: [
         { name: "Conhecimento compartilhado", summary: "nenhuma informação presa em uma só pessoa." },
         { name: "Times que se completam", summary: "produto, arquitetura, qualidade e operação na mesma conversa." },
-        { name: "Liderança que forma", summary: "cada pessoa cresce até conseguir ensinar a próxima." },
+        { name: "Liderança que forma", summary: "gente que cresce e faz crescer." },
       ],
     },
     {

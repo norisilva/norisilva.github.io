@@ -2,6 +2,7 @@ import { CYCLES, NORWRIGHT_SINCE } from "../../../content/evolution.mjs";
 import { cyclesDrawing } from "../../drawings/cycles.mjs";
 import { norwrightDrawing } from "../../drawings/norwright.mjs";
 import { html } from "../../html.mjs";
+import { drawer } from "../explore.mjs";
 import { cover, lockBadge, more, node, projectAccess, projectAction, section, sectionHead, way } from "../components.mjs";
 import { longDate, shortDate } from "../dates.mjs";
 
@@ -42,15 +43,15 @@ const cycle = ({ date, commit }, { title, summary }, index, t) => html`<li style
   <code>${commit}</code>
 </li>`;
 
-const method = ({ title, summary, cycles }, t) => html`<article class="card empirical">
-  <h3>${title}</h3>
-  <p>${summary}</p>
-  ${cyclesDrawing(CYCLES.length)}
-  <ol class="cycles">
-    ${CYCLES.map((milestone, index) => cycle(milestone, cycles[index], index, t))}
-  </ol>
-  ${way("card-bottom")}
-</article>`;
+const method = ({ cycles, ...content }, t) =>
+  drawer({
+    ...content,
+    name: "empirical",
+    body: html`${cyclesDrawing(CYCLES.length)}
+    <ol class="cycles">
+      ${CYCLES.map((milestone, index) => cycle(milestone, cycles[index], index, t))}
+    </ol>`,
+  });
 
 export function agents({ t, other, projects }) {
   const phases = projects.filter((project) => project.area === "agents");
@@ -64,13 +65,16 @@ export function agents({ t, other, projects }) {
   ${way("evolution-drop", "drop")}
   ${way("evolution-turn", "corner")}
   ${way("evolution-level", "corner")}
-  ${phases.map((project, index) => phase(project, t, PHASES[index]))}
+  <div class="rail rail--narrow phases" role="group" aria-label="${t.agents.title}" data-rail>
+    ${phases.map((project, index) => phase(project, t, PHASES[index]))}
+  </div>
   <div class="framework">
     ${way("framework-side", "corner")}
     ${way("framework-turn", "corner")}
     ${node("large")}
     ${norwright(t.agents.norwright, t)}
     ${method(t.agents.method, t)}
+    ${way("card-bottom")}
   </div>
 </div>`,
   });

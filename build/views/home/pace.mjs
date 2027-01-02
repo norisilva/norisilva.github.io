@@ -1,6 +1,7 @@
 import { decisionDrawing, predictionDrawing, riskDrawing } from "../../drawings/engines.mjs";
 import { classes, html } from "../../html.mjs";
 import { legend, logo, section, sectionHead, way } from "../components.mjs";
+import { foldButton, tabs } from "../explore.mjs";
 import { earlier } from "./earlier.mjs";
 
 const YEARS = [2022, 2023, 2024, 2025, 2026];
@@ -31,7 +32,7 @@ const measured = ({ logo: name, value, name: label, detail, share }) => html`<li
 const counted = ({ value, name }) => html`<li><strong>${value}</strong> <span>${name}</span></li>`;
 const named = (name) => html`<li>${name}</li>`;
 
-const column = ({ title, lead = [], others = [], names = [], note }, size) => html`<div class="${classes("column", size)}">
+const column = ({ title, lead = [], others = [], names = [], note }, size) => html`<div class="${classes("column foldable", size)}">
   <h4>${title}</h4>
   <ul>
     ${[...lead.map(measured), ...others.map(counted), ...names.map(named)]}
@@ -44,27 +45,34 @@ const figure = ({ value, title, summary }) => html`<header class="tally-head">
   <p>${summary}</p>
 </header>`;
 
-const corporate = ({ engines, messaging, ...tally }) => html`<article class="card tally">
-  ${figure(tally)}
-  ${column(tally.languages)}
-  ${column(tally.clouds)}
-  ${column(tally.databases)}
+const tally = ({ name = "", content, columns, strips, more }) => html`<article class="${classes("card tally", name)}" id="${content.id}-numeros" data-foldable>
+  ${figure(content)}
+  ${columns}
+  ${foldButton({ target: `${content.id}-numeros`, ...more })}
   <div class="strips">
-    <div class="strip strip--gold strip--counted">
+    ${strips}
+  </div>
+</article>`;
+
+const corporate = (content, more) =>
+  tally({
+    content,
+    more,
+    columns: [content.languages, content.clouds, content.databases].map((group) => column(group)),
+    strips: html`<div class="strip strip--gold strip--counted">
       <div>
-        <h4><span class="strip-value">${engines.value}</span> <span>${engines.title}</span></h4>
-        <p>${engines.summary}</p>
+        <h4><span class="strip-value">${content.engines.value}</span> <span>${content.engines.title}</span></h4>
+        <p>${content.engines.summary}</p>
       </div>
       ${decisionDrawing()}
     </div>
     <div class="strip">
       <div>
-        <h4>${messaging.title}</h4>
-        <p>${messaging.summary}</p>
+        <h4>${content.messaging.title}</h4>
+        <p>${content.messaging.summary}</p>
       </div>
-    </div>
-  </div>
-</article>`;
+    </div>`,
+  });
 
 const engine = (drawing, { title, summary }) => html`<div class="engine">
   ${drawing}
@@ -74,20 +82,20 @@ const engine = (drawing, { title, summary }) => html`<div class="engine">
   </div>
 </div>`;
 
-const research = ({ engines, ...tally }) => html`<article class="card tally tally--research">
-  ${figure(tally)}
-  ${column(tally.languages)}
-  ${column(tally.clouds)}
-  ${column(tally.databases, "column--wide")}
-  ${column(tally.messaging)}
-  <div class="strips">
-    <div class="strip strip--blue">
-      <h4><span class="strip-value">${engines.value}</span> <span>${engines.title}</span></h4>
-      ${engine(riskDrawing(), engines.risk)}
-      ${engine(predictionDrawing(), engines.prediction)}
-    </div>
-  </div>
-</article>`;
+const research = (content, more) =>
+  tally({
+    name: "tally--research",
+    content,
+    more,
+    columns: [column(content.languages), column(content.clouds), column(content.databases, "column--wide"), column(content.messaging)],
+    strips: html`<div class="strip strip--blue">
+      <h4><span class="strip-value">${content.engines.value}</span> <span>${content.engines.title}</span></h4>
+      ${engine(riskDrawing(), content.engines.risk)}
+      ${engine(predictionDrawing(), content.engines.prediction)}
+    </div>`,
+  });
+
+const tabOf = ({ id, tab, value }, body) => ({ id, label: html`${value && html`<strong>${value}</strong> `}${tab}`, body });
 
 export const pace = ({ t, other }) =>
   section({
@@ -104,9 +112,15 @@ ${way("pace-turn", "corner")}
 </div>
 ${ruler(t.pace)}
 <div class="tallies">
-  ${corporate(t.pace.corporate)}
-  ${research(t.pace.research)}
-  ${earlier(t.pace.earlier)}
+  ${tabs({
+    label: t.pace.title,
+    t,
+    items: [
+      tabOf(t.pace.corporate, corporate(t.pace.corporate, t.pace.more)),
+      tabOf(t.pace.research, research(t.pace.research, t.pace.more)),
+      tabOf(t.pace.earlier, earlier(t.pace.earlier)),
+    ],
+  })}
   ${way("tallies-end")}
 </div>`,
   });

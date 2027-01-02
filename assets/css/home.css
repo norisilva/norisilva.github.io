@@ -400,36 +400,15 @@
   font-size: 1.125rem;
 }
 
-.earlier > summary {
-  display: grid;
-  justify-items: start;
-  gap: 0.3rem 2rem;
-  padding: 1.4rem var(--card-pad);
-  border-radius: inherit;
-}
-
-.earlier > summary > :not(.button) {
-  grid-column: 1;
-}
-
-.earlier > summary .button {
-  margin-top: 0.7rem;
-}
-
-.earlier:not([open]) .when-open,
-.earlier[open] .when-closed {
-  display: none;
-}
-
-.earlier[open] .chevron {
-  transform: rotate(180deg);
+.earlier > header {
+  padding: 1.6rem var(--card-pad) 1.1rem;
 }
 
 .earlier-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
-  padding: 0.5rem var(--card-pad) var(--card-pad);
+  padding: 0 var(--card-pad) var(--card-pad);
 }
 
 .earlier-body .strip > div {
@@ -497,12 +476,36 @@
   grid-template-columns: 1fr 1fr;
 }
 
-.bento,
-.duo,
-.trio {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.75rem;
+.practices .marks {
+  align-self: start;
+  margin-top: 26%;
+}
+
+.practices > :first-child .marks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 0.9rem;
+  height: auto;
+  margin-top: 39.5%;
+}
+
+.practices > :first-child .marks li {
+  position: static;
+  transform: none;
+}
+
+.practices > :nth-child(4) .marks,
+.practices > :first-child .marks li:last-child {
+  color: var(--accent-text);
+}
+
+.practices .figure {
+  align-content: center;
+}
+
+.practices .legend {
+  margin-top: 0.25rem;
 }
 
 .runs {
@@ -536,37 +539,6 @@
 .marks {
   font-size: 0.8125rem;
   line-height: 1;
-}
-
-.bento > :first-child .marks {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.25rem 1rem;
-  height: auto;
-}
-
-.bento > :first-child .marks li {
-  position: static;
-  transform: none;
-}
-
-.bento .marks {
-  align-self: start;
-  margin-top: 39.5%;
-}
-
-.bento > :last-child .marks {
-  margin-top: 26%;
-  color: var(--accent-text);
-}
-
-.bento > :first-child .marks li:last-child {
-  color: var(--accent-text);
-}
-
-.bento .legend {
-  margin-top: 0.25rem;
 }
 
 .figure--signals {
@@ -741,15 +713,6 @@
   padding: 2rem var(--card-pad) 0;
 }
 
-.showcases {
-  display: grid;
-  gap: 3.5rem;
-}
-
-.showcase {
-  position: relative;
-}
-
 .showcase h3 {
   margin-top: 1.4rem;
   font-size: 2rem;
@@ -761,14 +724,7 @@
 }
 
 .projects .subhead {
-  margin-block: 4.5rem 1.4rem;
-}
-
-.quartet {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 1.5rem;
-  margin-bottom: 1.25rem;
+  margin-block: 3rem 1.4rem;
 }
 
 .card--link {
@@ -803,15 +759,26 @@
   border-radius: inherit;
 }
 
-.split {
-  display: grid;
-  gap: 3rem;
+.library {
+  position: relative;
 }
 
 .ledger {
+  --rail-item: 17.5rem;
+}
+
+.reference {
+  padding: 1.25rem 1.4rem;
+  border-radius: 1.375rem;
+}
+
+.reference p {
+  margin-top: 0.4rem;
+}
+
+.stack {
   display: grid;
-  gap: 1.1rem;
-  margin-top: 1.25rem;
+  gap: 1.5rem 2.5rem;
 }
 
 .ledger a,
@@ -939,18 +906,8 @@
   }
 
   .pair,
-  .split {
+  .stack {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .earlier > summary {
-    grid-template-columns: 1fr auto;
-  }
-
-  .earlier > summary .button {
-    grid-area: 1 / 2 / span 2;
-    align-self: center;
-    margin-top: 0;
   }
 
   .tally {
@@ -989,8 +946,10 @@
 }
 
 @container page (min-width: 46rem) {
-  .trio {
-    grid-template-columns: repeat(3, 1fr);
+  .trio,
+  .showcases {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0 1.5rem;
   }
 
@@ -1000,9 +959,8 @@
     grid-row: span 3;
   }
 
-  .bento,
-  .duo,
   .quartet {
+    display: grid;
     grid-template-columns: 1fr 1fr;
   }
 
@@ -1016,17 +974,6 @@
 
   .tally--research .column--wide {
     grid-column: auto;
-  }
-
-  .showcase {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    column-gap: 2rem;
-  }
-
-  .showcase h3 {
-    margin-top: 0;
   }
 }
 
@@ -1193,7 +1140,7 @@
   }
 
   .ruler-area {
-    margin-block: 6.5rem 2.75rem;
+    margin-block: 4.5rem 1.75rem;
   }
 
   .ruler::before {
@@ -1293,28 +1240,6 @@
     grid-column: auto;
   }
 
-  .bento {
-    grid-template-columns: 499fr 190fr 499fr;
-  }
-
-  .bento > :first-child .marks {
-    display: block;
-    height: 1.6rem;
-  }
-
-  .bento > :first-child .marks li {
-    position: absolute;
-    transform: translateX(-50%);
-  }
-
-  .bento-wide {
-    grid-column: span 2;
-  }
-
-  .duo {
-    gap: 1.5rem;
-  }
-
   .tools-used {
     justify-content: space-between;
     column-gap: 0.5rem;
@@ -1393,62 +1318,61 @@
     top: 9rem;
   }
 
+  .trio .card {
+    grid-template: auto 1fr / 8.5rem 1fr;
+    grid-row: auto;
+    column-gap: 1rem;
+    padding: 1.1rem 1.25rem 1.1rem 0.75rem;
+  }
+
   .trio .figure {
-    min-height: 12rem;
+    grid-row: 1 / 3;
+    margin: 0;
+    padding: 0;
+  }
+
+  .trio .card > :is(h3, p) {
+    margin-inline: 0;
+  }
+
+  .trio h3 {
+    font-size: 1.2rem;
+  }
+
+  .trio p {
+    margin-top: 0.2rem;
+    line-height: 1.45;
   }
 
   .projects .lede {
     max-width: min(30rem, 34cqi);
   }
 
-  .showcase {
-    column-gap: 9.375rem;
-  }
-
-  .showcase--left .screen {
-    margin-inline: -2rem -1rem;
-    transform: perspective(106rem) rotateY(9deg);
-  }
-
-  .showcase--right .screen {
-    grid-area: 1 / 2;
-    margin-inline: -1rem -2rem;
-    transform: perspective(106rem) rotateY(-9deg);
-  }
-
-  .showcase-copy {
-    max-width: 30rem;
-    padding-inline-start: 1rem;
-  }
-
-  .showcase--right .showcase-copy {
-    grid-area: 1 / 1;
-    padding-inline-start: 3.4rem;
-  }
-
-  .showcase .node {
-    left: calc(50% + var(--sway, 0px));
-  }
-
-  .showcase:nth-child(1) {
-    --sway: 22px;
-  }
-
-  .showcase:nth-child(2) {
-    --sway: -23px;
-  }
-
-  .projects .subhead {
-    margin-top: 7rem;
-  }
-
   .quartet {
     grid-template-columns: repeat(4, 1fr);
   }
 
-  .split {
-    grid-template-columns: 540fr 536fr;
-    column-gap: 10.5rem;
+  .stack {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .way--projects-drop,
+  .way--projects-turn {
+    left: 50%;
+    top: -2.6rem;
+  }
+
+  .way--projects-turn {
+    left: var(--margin-lane);
+  }
+
+  .way--library-out {
+    left: var(--margin-lane);
+    top: calc(100% + 2rem);
+  }
+
+  .method-rail {
+    position: relative;
   }
 
   .partnership {
@@ -1478,7 +1402,6 @@
 }
 
 @media print {
-  .earlier > summary .button,
   .bolt,
   .wisps {
     display: none;

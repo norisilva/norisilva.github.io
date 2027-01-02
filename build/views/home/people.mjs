@@ -1,6 +1,8 @@
 import { clock } from "../../../assets/js/clock.js";
+import { GIANTS } from "../../../content/giants.mjs";
 import film from "../../../content/talk.mjs";
 import { personDrawing, reachDrawing } from "../../drawings/people.mjs";
+import { rootsDrawing } from "../../drawings/roots.mjs";
 import { lightSource } from "../../drawings/svg.mjs";
 import { html, raw } from "../../html.mjs";
 import { figureCard, section, sectionHead, way } from "../components.mjs";
@@ -18,6 +20,28 @@ const value = ({ title, summary }) => html`<li class="value">
 const linkedSummary = ({ summary, link }, target) => html`${summary} <a class="inline-link" href="#${target}">${link.label}</a> ${link.rest}`;
 
 const fact = (item, target) => figureCard({ title: item.title, drawing: personDrawing(item.drawing), summary: item.link ? linkedSummary(item, target) : item.summary });
+
+const giant = ({ name, field }, turn) => html`<span class="giant giant--${field}" style="--turn: ${turn}">${name}</span>`;
+
+const giants = () => html`<div class="giants" aria-hidden="true">
+  ${GIANTS.map((names) => html`<p>${names.map(giant)}</p>`)}
+</div>`;
+
+const rootsStep = ({ title, summary, ...picture }) => html`<li>
+  ${rootsDrawing(picture)}
+  <h4>${title}</h4>
+  <p>${summary}</p>
+</li>`;
+
+const roots = ({ title, steps }) => html`<div class="roots">
+  ${giants()}
+  ${way("roots-in")}
+  <h3 class="subhead">${title}</h3>
+  <ol class="rail rail--narrow roots-path" aria-label="${title}" data-rail>
+    ${steps.map(rootsStep)}
+  </ol>
+  ${way("roots-out")}
+</div>`;
 
 const talk = (content, language) => html`<figure class="talk" data-talk="idle">
   ${way("talk-in")}
@@ -56,13 +80,10 @@ export const people = ({ t, other }) =>
     </ul>
   </div>
 </div>
-<div class="roots">
-  <h3 class="subhead">${t.people.roots.title}</h3>
-  <p>${t.people.roots.story}</p>
-</div>
+${roots(t.people.roots)}
 <h3 class="subhead">${t.people.person.title}</h3>
 <div class="trio-area">
-  <ul class="trio">
+  <ul class="rail rail--narrow trio" aria-label="${t.people.person.title}" data-rail>
     ${t.people.person.facts.map((item) => fact(item, t.accessibility.id))}
   </ul>
   ${way("person-in")}

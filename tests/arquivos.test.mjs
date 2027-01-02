@@ -64,7 +64,7 @@ test("CSS e módulos usam um só carimbo de versão", () => {
   assert.equal(new Set(stamps).size, 1);
 });
 
-test("comprimido, o JavaScript inicial fica abaixo de 10 KB, o céu do topo abaixo de 14 KB, a página da cópia abaixo de 4 KB e o resto todo abaixo de 27 KB", () => {
+test("comprimido, o JavaScript inicial fica abaixo de 10 KB, o céu do topo abaixo de 14 KB, a página da cópia abaixo de 4 KB e o resto todo abaixo de 28 KB", () => {
   const graphOf = (entry) => [...staticGraph(entry)].map((name) => `assets/js/${name}`);
   const initial = graphOf("main.js");
   assert.ok(weight(initial) < 10 * KB, `${weight(initial)} bytes`);
@@ -74,7 +74,7 @@ test("comprimido, o JavaScript inicial fica abaixo de 10 KB, o céu do topo abai
   const copy = graphOf("copy.js").filter((file) => !request.includes(file));
   assert.ok(weight(copy) < 4 * KB, `${weight(copy)} bytes`);
   const others = assets.filter((file) => file.endsWith(".js") && !sky.includes(file) && !copy.includes(file));
-  assert.ok(weight(others) < 27 * KB, `${weight(others)} bytes`);
+  assert.ok(weight(others) < 28 * KB, `${weight(others)} bytes`);
 });
 
 test("o céu do topo só é carregado depois da página", () => {
@@ -82,10 +82,10 @@ test("o céu do topo só é carregado depois da página", () => {
 });
 
 for (const { name, file, html } of EVERY_PAGE) {
-  test(`${name}: menos de 20 KB de CSS e de 40 KB de HTML, comprimidos`, () => {
+  test(`${name}: menos de 21 KB de CSS e de 40 KB de HTML, comprimidos`, () => {
     const sheets = localPaths(html).filter((path) => path.endsWith(".css")).map((path) => path.slice(1));
     assert.ok(sheets.length > 0);
-    assert.ok(weight(sheets) < 20 * KB, `${weight(sheets)} bytes de CSS`);
+    assert.ok(weight(sheets) < 21 * KB, `${weight(sheets)} bytes de CSS`);
     assert.ok(gzipSize(file) < 40 * KB, `${gzipSize(file)} bytes de HTML`);
   });
 }

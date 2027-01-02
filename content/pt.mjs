@@ -32,6 +32,8 @@ export default {
     seeOnGithub: "Ver no GitHub",
     closedSource: "Código fechado",
     lookAtSource: "Dar uma olhada no fonte",
+    previous: "Anteriores",
+    next: "Próximos",
     soon: "Em breve",
     to: "a",
     manifesto: { before: "Signatário do", name: "Manifesto for Software Craftsmanship" },
@@ -109,6 +111,7 @@ export default {
     nav: "Trajetória",
     title: "Trajetória",
     lede: "Mais de duas décadas entre saúde, Banco Central e grandes bancos. Cada vez mais perto das pessoas.",
+    early: { open: "Ver o começo da carreira", close: "Recolher o começo da carreira" },
     roles: [
       { period: "2025 a hoje", company: "Bradesco", role: "Chapter Leader e especialista em engenharia de software", summary: "Liderança técnica, microsserviços, SRE e governança." },
       { period: "2021 a 2025", company: "Itaú Unibanco", role: "Engenheiro de software sênior", summary: "Microsserviços e APIs em ambiente de alta criticidade." },
@@ -148,7 +151,7 @@ export default {
     values: [
       { title: "Conhecimento compartilhado", summary: "Artigos, aulas e palestras para todos. Nenhuma informação presa em uma só pessoa." },
       { title: "Times que se completam", summary: "Produto, arquitetura, qualidade e operação na mesma conversa." },
-      { title: "Liderança que forma", summary: "Cada pessoa cresce até conseguir ensinar a próxima." },
+      { title: "Liderança que forma", summary: "Gente que cresce e faz crescer." },
     ],
     talk: {
       title: "Como entrar na área hoje",
@@ -162,8 +165,12 @@ export default {
       captions: { file: "entrar-na-area.pt.vtt", label: "Português" },
     },
     roots: {
-      title: "Ensinar e mentorar é coisa de família",
-      story: "Meu irmão é palestrante e foi professor durante décadas, em outra área. Mesmo assim, foi ele quem me ensinou HTML: precisou, aprendeu. Dele vieram parte da inspiração e a minha base autodidata. Vem de berço.",
+      title: "Aprendi com gigantes. Passo adiante.",
+      steps: [
+        { drawing: "inspiration", labels: ["Família", "Mestres", "Ciência"], title: "Inspiração", summary: "Muitas luzes, uma direção." },
+        { drawing: "drive", title: "Impulso", summary: "Curiosidade que virou ofício." },
+        { drawing: "legacy", title: "Legado", summary: "Conhecimento que segue em frente." },
+      ],
     },
     person: {
       title: "A pessoa antes do cargo",
@@ -185,7 +192,10 @@ export default {
     ],
     rulerLabel: "Linha do tempo de 2022 a 2026, com releases a cada seis sprints",
     legend: { sprint: "Sprint", release: "Release" },
+    more: { open: "Ver tecnologias", close: "Recolher tecnologias" },
     corporate: {
+      id: "entrega-corporativos",
+      tab: "corporativos",
       value: "35+",
       title: "projetos corporativos nos últimos 5+ anos",
       summary: "5+ de grande porte e 30+ menores",
@@ -214,6 +224,8 @@ export default {
       messaging: { title: "Mensageria em quase todos", summary: "Da transação às saídas analíticas." },
     },
     research: {
+      id: "entrega-pesquisa",
+      tab: "pesquisa e desenvolvimento",
       value: "24+",
       title: "projetos próprios de pesquisa e desenvolvimento",
       summary: "15+ softwares, 9+ protótipos e estudos de arquitetura",
@@ -237,11 +249,10 @@ export default {
       },
     },
     earlier: {
+      id: "entrega-antes",
+      tab: "E antes disso",
       title: "E antes disso",
-      closed: "Criador de sites open source em 2004, nuvem própria, CI/CD construído do zero e projetos em PHP e ASP.",
-      opened: "Projetos corporativos e open source, fora dos números acima.",
-      open: "Abrir essa época",
-      close: "Fechar",
+      summary: "Projetos corporativos e open source, fora das outras contagens.",
       cloud: {
         title: "Nuvem própria e CI/CD, do zero",
         summary: "Em servidores dedicados, na Data Solution e na DSSistemas.",
@@ -272,6 +283,7 @@ export default {
     id: "metodo",
     nav: "Método",
     title: "Como eu trabalho",
+    note: "6 práticas, da hipótese à observabilidade",
     hypothesis: {
       title: "Hipótese antes de opinião",
       summary: "Linha de base medida e critério claro para descartar a ideia.",
@@ -338,6 +350,8 @@ export default {
     method: {
       title: "O método é empírico",
       summary: "Cada ciclo observa, formula, constrói e mede em projeto real. O seguinte começa maior.",
+      open: "Ver os ciclos",
+      close: "Recolher os ciclos",
       cycles: [
         { title: "Nasceu", summary: "dentro de um projeto real, já entregue" },
         { title: "Foi extraído", summary: "squad-engine, motor independente" },
@@ -394,6 +408,7 @@ export default {
     title: "Conteúdo e stack",
     talks: {
       title: "Palestras e conteúdo",
+      note: "8 palestras, artigos e canais",
       items: [
         { group: "talk", name: "Arquitetura como Código", summary: "Fitness functions e guardrails para engenheiros seniores.", repository: "evolutionary-architecture" },
         { group: "talk", name: "Java Streams e Clean Code", summary: "Código Java conciso e legível.", repository: "java-streams" },
