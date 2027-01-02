@@ -23,9 +23,7 @@ const fact = (item, target) => figureCard({ title: item.title, drawing: personDr
 
 const giant = ({ name, field }, turn) => html`<span class="giant giant--${field}" style="--turn: ${turn}">${name}</span>`;
 
-const giants = () => html`<div class="giants" aria-hidden="true">
-  ${GIANTS.map((names) => html`<p>${names.map(giant)}</p>`)}
-</div>`;
+const giants = () => html`<p class="giants" aria-hidden="true">${GIANTS.map(giant)}</p>`;
 
 const rootsStep = ({ title, summary, ...picture }) => html`<li>
   ${rootsDrawing(picture)}

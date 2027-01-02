@@ -70,16 +70,16 @@ for (const [language, copy] of LANGUAGES) {
   });
 
   test(`os gigantes passam ao fundo sem atrapalhar o leitor de tela em ${language}`, () => {
-    const [backdrop] = people.match(/<div class="giants" aria-hidden="true">[\s\S]*?<\/div>/);
-    for (const { name } of GIANTS.flat()) assert.ok(backdrop.includes(`>${name}<`), name);
+    const [backdrop] = people.match(/<p class="giants" aria-hidden="true">[\s\S]*?<\/p>/);
+    for (const { name } of GIANTS) assert.ok(backdrop.includes(`>${name}<`), name);
   });
 }
 
 test("a lista de gigantes não repete ninguém e deixa os polêmicos de fora", () => {
-  const names = GIANTS.flat().map(({ name }) => name);
+  const names = GIANTS.map(({ name }) => name);
   assert.equal(new Set(names).size, names.length);
   assert.deepEqual(LEFT_OUT.filter((name) => names.includes(name)), []);
-  assert.deepEqual([...new Set(GIANTS.flat().map(({ field }) => field))].sort(), ["science", "software"]);
+  assert.deepEqual([...new Set(GIANTS.map(({ field }) => field))].sort(), ["science", "software"]);
 });
 
 test("a passagem dos gigantes respeita quem prefere menos movimento", () => {

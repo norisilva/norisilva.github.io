@@ -148,6 +148,21 @@ describe("menos rolagem na tela, com o Chrome", { skip: !chromePath && "Chrome n
     assert.equal(await page.run(isVisible, "#trajetoria [data-action='toggle-fold']"), false);
   });
 
+  test("os gigantes passam um por vez, e todos têm a sua vez", async () => {
+    const page = await open("/");
+    const seen = await page.run(() => {
+      const giants = [...document.querySelectorAll(".giant")];
+      const motions = giants.map((giant) => giant.getAnimations()[0]);
+      const turns = [];
+      for (let second = 0; second < 360; second += 1) {
+        for (const motion of motions) motion.currentTime = second * 1000;
+        turns.push(giants.filter((giant) => Number(getComputedStyle(giant).opacity) > 0.01).map(({ textContent }) => textContent));
+      }
+      return { most: Math.max(...turns.map(({ length }) => length)), names: new Set(turns.flat()).size, total: giants.length };
+    });
+    assert.deepEqual(seen, { most: 1, names: seen.total, total: seen.total });
+  });
+
   test("os nomes dos gigantes não encostam no título nem nos textos", async () => {
     for (const screen of [undefined, { width: 1280, height: 800 }, TABLET, PHONE]) {
       const page = await open("/", screen);
