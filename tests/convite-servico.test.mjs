@@ -151,7 +151,6 @@ test("o anexo tem hora em UTC, local, organizador e convidados", async () => {
   const calendar = unfolded(calendarIn(letters[0]));
   for (const line of [
     "METHOD:REQUEST",
-    `UID:${INVITE.id}@norisilva.github.io`,
     "DTSTAMP:20270104T130000Z",
     "DTSTART:20270105T173000Z",
     "DTEND:20270105T181500Z",
@@ -161,6 +160,7 @@ test("o anexo tem hora em UTC, local, organizador e convidados", async () => {
   ]) assert.ok(calendar.includes(`\r\n${line}\r\n`), line);
   assert.match(calendar, /ATTENDEE[^\r\n]*RSVP=TRUE:mailto:ana@empresa\.com\.br\r\n/);
   assert.match(calendar, /ATTENDEE[^\r\n]*RSVP=TRUE:mailto:bruno@gmail\.com\r\n/);
+  assert.match(calendar, /\r\nUID:[\da-f]{64}@norisilva\.github\.io\r\n/);
   assert.ok(calendar.startsWith("BEGIN:VCALENDAR\r\n") && calendar.endsWith("END:VCALENDAR\r\n"));
 });
 
@@ -203,6 +203,7 @@ for (const [problem, changes] of [
   ["com local desconhecido", { place: "zoom" }],
   ["com Teams sem link", { address: "" }],
   ["com link de Teams falso", { address: "https://teams.microsoft.com.golpe.example/l/x" }],
+  ["com link de Teams que leva usuário", { address: "https://golpe.example@teams.microsoft.com/l/x" }],
   ["com link que não é https", { address: "javascript:alert(1)" }],
   ["sem outro local", { place: "other", address: "" }],
   ["com identificador trocado", { id: "x\r\ny" }],
@@ -242,4 +243,42 @@ test("quando uma carta falha, a página diz qual e reenviar não duplica as outr
   assert.equal((await stage.post(INVITE, { cookie })).status, 200);
   assert.equal(new Set(stage.letters.map(({ once }) => once)).size, 3);
   for (const letter of first) assert.deepEqual(stage.letters.find(({ once }) => once === letter.once), letter);
+});
+
+test("corrigir um convite já enviado manda a correção como outro evento", async () => {
+  const stage = scene();
+  const cookie = await stage.enter();
+  await stage.post(INVITE, { cookie });
+  const response = await stage.post({ ...INVITE, time: "15:30" }, { cookie });
+  assert.match(await response.text(), /peça para ignorarem este/);
+  assert.equal(stage.letters.length, 6);
+  assert.equal(new Set(stage.letters.map(({ once }) => once)).size, 6);
+  const [before, after] = [stage.letters[0], stage.letters[3]].map((letter) => calendarIn(letter).match(/UID:\S+/)[0]);
+  assert.notEqual(before, after);
+});
+
+test("tirar um convidado manda de novo o mesmo evento, com outra chave", async () => {
+  const stage = scene();
+  const cookie = await stage.enter();
+  await stage.post(INVITE, { cookie });
+  await stage.post({ ...INVITE, guests: "ana@empresa.com.br" }, { cookie });
+  const [first, , , again] = stage.letters;
+  assert.notEqual(first.once, again.once);
+  assert.equal(calendarIn(first).match(/UID:\S+/)[0], calendarIn(again).match(/UID:\S+/)[0]);
+});
+
+test("os e-mails podem vir separados por ponto e vírgula, como no Outlook", async () => {
+  const { letters } = await sent({ guests: "ana@empresa.com.br; bruno@gmail.com;" });
+  assert.equal(letters.length, 3);
+});
+
+test("caractere de controle não chega à carta nem ao anexo", async () => {
+  const { letters } = await sent({ title: "Um\u0000 do\u0008is\u0085", note: "tr\u001bês" });
+  assert.equal(letters[0].subject, "Convite: Um dois");
+  assert.ok(calendarIn(letters[0]).includes("DESCRIPTION:três\r\n"));
+});
+
+test("outro local com link mantém o texto na carta", async () => {
+  const { letters } = await sent({ place: "other", address: "Sala 3 https://empresa.com.br/mapa" });
+  assert.match(letters[0].text, /Local: Sala 3/);
 });

@@ -22,14 +22,14 @@ function folded(line) {
   return parts.join("\r\n ");
 }
 
-export const calendarFile = ({ id, created, title, note, place, start, minutes, guests }, organizer) =>
+export const calendarFile = ({ uid, created, title, note, place, start, minutes, guests }, organizer) =>
   [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
     "PRODID:-//Nori Silva//Convite//PT",
     "METHOD:REQUEST",
     "BEGIN:VEVENT",
-    `UID:${id}@norisilva.github.io`,
+    `UID:${uid}@norisilva.github.io`,
     `DTSTAMP:${utc(created)}`,
     `DTSTART:${utc(start)}`,
     `DTEND:${utc(start + minutes * MINUTE)}`,

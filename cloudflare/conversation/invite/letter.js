@@ -13,7 +13,7 @@ export function inviteLetter(invite, organizer) {
   return {
     ...letter({
       subject: `Convite: ${title}`,
-      lines: ["Olá.", `Nori Silva convida você para: ${title}`, momentOf(invite), !href && `Local: ${place}`, note].filter(Boolean),
+      lines: ["Olá.", `Nori Silva convida você para: ${title}`, momentOf(invite), place !== href && `Local: ${place}`, note].filter(Boolean),
       action: href && { href, label: place.startsWith("WhatsApp") ? "Falar no WhatsApp" : "Entrar na reunião" },
       note: "O convite está anexado. Abra o arquivo para pôr na sua agenda.",
     }),
