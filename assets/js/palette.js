@@ -1,4 +1,4 @@
-import { selectTab } from "./explore.js";
+import { showPanelOf } from "./explore.js";
 import { rank } from "./search.js";
 
 const dialog = document.querySelector("dialog[data-palette]");
@@ -65,7 +65,7 @@ function render() {
 
 function reveal(target) {
   for (let drawer = target.closest("details"); drawer; drawer = drawer.parentElement?.closest("details")) drawer.open = true;
-  if (target.role === "tab") selectTab(target);
+  showPanelOf(target);
   if (target.tabIndex < 0) target.tabIndex = -1;
   target.scrollIntoView({ block: "start" });
   target.focus({ preventScroll: true });

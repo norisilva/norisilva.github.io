@@ -41,7 +41,7 @@ export function method({ t, other }) {
         { tone: "blue", label: people.legend[1] },
       ])}`,
     }),
-    ...insightCards({ t, other }),
+    ...insightCards({ t }),
   ];
   return section({
     content: t.method,

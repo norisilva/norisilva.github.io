@@ -11,7 +11,7 @@ const panel = ({ id, body, isFirst }) => html`<div class="tab-panel" role="tabpa
 
 export function tabs({ label, items, t }) {
   const entries = items.map((item, index) => ({ ...item, isFirst: index === 0, group: t.palette.groups.section }));
-  return html`<div class="tabs" data-tabs>
+  return html`<div>
   <div class="tab-list needs-js" role="tablist" aria-label="${label}">
     ${entries.map(tab)}
   </div>

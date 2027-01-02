@@ -4,7 +4,7 @@ import { legend, logo, marks } from "../components.mjs";
 
 const tool = ({ logo: name, name: label }) => html`<li>${logo(name, "small")} <span>${label}</span></li>`;
 
-const observability = ({ title, summary, diagram, labels, tools }, { id, alternate }) => html`<li class="card figure-card" id="${id}" data-alt="${alternate}">
+const observability = ({ title, summary, diagram, labels, tools }, id) => html`<li class="card figure-card" id="${id}">
   <div class="figure figure--signals">
     <ul class="signal-names" aria-hidden="true">
       ${labels.map((label) => html`<li>${label}</li>`)}
@@ -32,4 +32,4 @@ const ai = ({ title, summary, diagram, labels, legend: names }) => html`<li clas
   <p>${summary}</p>
 </li>`;
 
-export const insightCards = ({ t, other }) => [observability(t.insight.observability, { id: t.insight.id, alternate: other.insight.id }), ai(t.insight.ai)];
+export const insightCards = ({ t }) => [observability(t.insight.observability, t.insight.id), ai(t.insight.ai)];

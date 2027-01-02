@@ -23,6 +23,11 @@
   scroll-snap-align: start;
 }
 
+:root:not([data-scripted]) .rail {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
 .rail:has(> :target) > :not(:target) {
   scroll-snap-align: none;
 }
@@ -215,7 +220,16 @@
 
   .rail-nav,
   .tab-list,
-  .fold-button {
+  .fold-button,
+  .drawer > summary .button {
     display: none;
+  }
+
+  :root .tab-panel > h3.without-script {
+    display: block;
+  }
+
+  .drawer::details-content {
+    content-visibility: visible;
   }
 }

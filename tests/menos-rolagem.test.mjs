@@ -23,7 +23,6 @@ for (const [language, copy] of LANGUAGES) {
   test(`observabilidade e IA entram em Como eu trabalho sem perder o endereço em ${language}`, () => {
     const item = method.match(new RegExp(`<li\\b[^>]*\\sid="${copy.insight.id}"[^>]*>`))?.[0];
     assert.ok(item);
-    assert.match(item, /\sdata-alt="/);
     for (const { title } of [copy.insight.observability, copy.insight.ai]) assert.ok(visibleText(method).includes(title), title);
   });
 
@@ -44,7 +43,7 @@ for (const [language, copy] of LANGUAGES) {
     assert.ok(hidden.every((tab) => valueOf(tab, "data-find") === copy.palette.groups.section));
   });
 
-  test(`sem JavaScript, cada painel mostra o próprio título em ${language}`, () => {
+  test(`cada painel traz o próprio título para quando as abas não existem em ${language}`, () => {
     for (const { title } of [copy.content.talks, copy.content.stack]) assert.ok(content.includes(`<h3 class="without-script">${title}</h3>`), title);
     assert.ok(visibleText(pace).includes(copy.pace.research.title));
     assert.ok(visibleText(pace).includes(copy.pace.earlier.erps.title));

@@ -3,7 +3,7 @@ const EDGE = 2;
 
 const tabsOf = (tab) => [...tab.parentElement.children];
 
-export function selectTab(tab) {
+function selectTab(tab) {
   for (const other of tabsOf(tab)) {
     const isCurrent = other === tab;
     other.setAttribute("aria-selected", String(isCurrent));
@@ -14,12 +14,23 @@ export function selectTab(tab) {
 
 function moveAmongTabs(event) {
   const step = TAB_STEPS[event.key];
-  if (!step) return;
+  if (!step || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   event.preventDefault();
   const tabs = tabsOf(event.target);
   const next = tabs.at((tabs.indexOf(event.target) + step) % tabs.length);
   selectTab(next);
   next.focus();
+}
+
+function chooseTab({ target }) {
+  const tab = target.closest('[role="tab"]');
+  if (tab) selectTab(tab);
+}
+
+export function showPanelOf(target) {
+  const panel = target.closest('[role="tabpanel"]');
+  const tab = panel ? document.getElementById(panel.getAttribute("aria-labelledby")) : target;
+  if (tab.role === "tab") selectTab(tab);
 }
 
 export function toggleFold(button) {
@@ -49,7 +60,7 @@ function slideRail({ target }) {
 
 export function prepareExploring() {
   for (const list of document.querySelectorAll('[role="tablist"]')) {
-    list.addEventListener("click", ({ target }) => target.role === "tab" && selectTab(target));
+    list.addEventListener("click", chooseTab);
     list.addEventListener("keydown", moveAmongTabs);
   }
   document.querySelectorAll("[data-rail]").forEach(followRail);

@@ -61,9 +61,49 @@ describe("menos rolagem na tela, com o Chrome", { skip: !chromePath && "Chrome n
     const page = await open("/");
     await page.click(STACK_TAB);
     assert.deepEqual(await page.run(() => [...document.querySelectorAll("#conteudo [role=tabpanel]")].map((panel) => panel.getClientRects().length > 0)), [false, true]);
-    await page.run((selector) => document.querySelector(selector).dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true })), STACK_TAB);
+    await page.press("left");
     assert.deepEqual(await page.run(() => [document.activeElement.getAttribute("aria-selected"), document.activeElement.matches(":first-child")]), ["true", true]);
     assert.deepEqual(await page.run(() => [...document.querySelectorAll("#conteudo [role=tab]")].map(({ tabIndex }) => tabIndex)), [0, -1]);
+  });
+
+  test("o número dentro da aba também troca o painel", async () => {
+    const page = await open("/");
+    await page.click("#entrega-pesquisa-aba strong");
+    assert.equal(await page.run(isVisible, "#entrega-pesquisa"), true);
+  });
+
+  test("a seta com Alt continua sendo o voltar do navegador", async () => {
+    const page = await open("/");
+    await page.click(STACK_TAB);
+    const isKept = await page.run((selector) => document.querySelector(selector).dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", altKey: true, bubbles: true, cancelable: true })), STACK_TAB);
+    assert.equal(isKept, true);
+    assert.equal(await page.run(isVisible, "#conteudo [role=tabpanel]:last-child"), true);
+  });
+
+  test("a busca acha uma palestra com a outra aba aberta", async () => {
+    const page = await open("/");
+    await page.click(STACK_TAB);
+    await page.click('[data-action="open-palette"]');
+    await until(page, () => document.querySelector("dialog[data-palette]").open);
+    await page.type("Java Streams e Clean Code");
+    await page.press("enter");
+    await until(page, isVisible, "#conteudo-palestras");
+  });
+
+  const hiddenTexts = () => [...document.querySelectorAll(".tab-panel, .tab-panel > h3, .cycles, .foldable")].filter((item) => !item.checkVisibility({ contentVisibilityAuto: true })).map(({ className, textContent }) => `${className}: ${textContent.slice(0, 40)}`);
+
+  test("sem JavaScript, nada fica escondido nas abas nem fora dos trilhos", async () => {
+    const page = await open("/");
+    await page.reloadWithoutScripts();
+    assert.deepEqual((await page.run(hiddenTexts)).filter((text) => !text.startsWith("cycles")), []);
+    assert.deepEqual(await page.run(() => [...document.querySelectorAll("[data-rail]")].filter((rail) => rail.scrollWidth > rail.clientWidth + 2).map((rail) => rail.ariaLabel)), []);
+    assert.ok((await page.run(sidewaysOverflow)) <= 0);
+  });
+
+  test("no papel saem todos os painéis com título, os ciclos e os trilhos inteiros", async () => {
+    const page = await open("/", PHONE);
+    await page.print();
+    assert.deepEqual(await page.run(hiddenTexts), []);
   });
 
   test("a busca abre a aba que estava escondida", async () => {

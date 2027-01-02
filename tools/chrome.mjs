@@ -5,7 +5,10 @@ import { join } from "node:path";
 import { setTimeout as wait } from "node:timers/promises";
 
 const SCREEN = { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false };
-const KEYS = { enter: { key: "Enter", code: "Enter", text: "\r", windowsVirtualKeyCode: 13 } };
+const KEYS = {
+  enter: { key: "Enter", code: "Enter", text: "\r", windowsVirtualKeyCode: 13 },
+  left: { key: "ArrowLeft", code: "ArrowLeft", windowsVirtualKeyCode: 37 },
+};
 const PLACES = [process.env.CHROME_PATH, "C:/Program Files/Google/Chrome/Application/chrome.exe", "/usr/bin/google-chrome", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"];
 
 export const chromePath = PLACES.find((path) => path && existsSync(path));
@@ -76,6 +79,13 @@ async function openPage(send, address, screen) {
     async press(key) {
       for (const type of ["keyDown", "keyUp"]) await tell("Input.dispatchKeyEvent", { type, ...KEYS[key] });
     },
+    async reloadWithoutScripts() {
+      await run(() => { window.beforeReload = true; });
+      await tell("Emulation.setScriptExecutionDisabled", { value: true });
+      await tell("Page.reload");
+      while (await run(() => window.beforeReload || document.readyState !== "complete")) await wait(20);
+    },
+    print: () => tell("Emulation.setEmulatedMedia", { media: "print" }),
     close: () => send("Target.closeTarget", { targetId }),
     type: (text) => tell("Input.insertText", { text }),
   };
