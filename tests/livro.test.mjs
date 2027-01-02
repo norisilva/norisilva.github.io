@@ -22,12 +22,6 @@ for (const [language, copy] of [["pt", pt], ["en", en]]) {
     assert.match(attributeValues(cover, "alt")[0], /Building Blocks com IA/);
   });
 
-  test(`o topo apresenta o livro em ${language}`, () => {
-    const opening = sectionOf(home[language], copy.hero.id);
-    assert.ok(attributeValues(opening, "href").includes(`#${copy.book.id}`));
-    assert.ok(visibleText(opening).includes(copy.hero.seeBook));
-  });
-
   test(`a seção do livro não traz preço nem data de lançamento em ${language}`, () => {
     assert.doesNotMatch(visibleText(section), /R\$|US\$|\b20\d{2}\b|lançamento|em breve|launch|coming soon/i);
   });

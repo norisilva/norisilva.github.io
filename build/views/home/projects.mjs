@@ -36,7 +36,7 @@ ${sectionHead(t.projects)}
   ${all.filter((project) => project.area === "products").map((project) => showcase(project, t))}
 </ul>
 <h3 class="subhead">${t.projects.openSource.title}</h3>
-<ul class="rail rail--narrow quartet" aria-label="${t.projects.openSource.title}" data-rail>
+<ul class="rail rail--narrow studies" aria-label="${t.projects.openSource.title}" data-rail>
   ${t.projects.openSource.items.map((item) => studyCard(item, t))}
 </ul>`,
   });

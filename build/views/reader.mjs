@@ -64,10 +64,10 @@ const file = ({ texts }) => html`<article class="card reader-file" aria-labelled
     </ul>
   </header>
   <p class="file-note"><strong>${texts.file.note}</strong> <span data-note></span></p>
-  <div class="code" role="region" aria-labelledby="arquivo-titulo" tabindex="0" data-code>
+  <section class="code" aria-labelledby="arquivo-titulo" tabindex="0" data-code>
     <div class="watermark" aria-hidden="true" data-watermark></div>
     <div class="lines" lang="zxx" translate="no" data-text></div>
-  </div>
+  </section>
   <footer class="file-foot">
     <p class="reader-alert" role="alert" data-status></p>
     <p>${texts.file.grantedTo} <strong data-name></strong>, <span data-email></span></p>
@@ -76,11 +76,11 @@ const file = ({ texts }) => html`<article class="card reader-file" aria-labelled
   </footer>
 </article>`;
 
-const models = html`<template data-group>
-  <li class="group"><h3></h3> <ul></ul></li>
+const models = ({ texts }) => html`<template data-group>
+  <li class="group"><h3>${texts.route.label}</h3> <ul></ul></li>
 </template>
 <template data-entry>
-  <li><button type="button" data-press="open" data-index></button></li>
+  <li><button type="button" data-press="open" data-index>${texts.heading}</button></li>
 </template>`;
 
 export function readerPage({ t, texts, names, stamped }) {
@@ -120,7 +120,7 @@ ${route(view)}
 ${file(view)}
 </div>
 </main>
-${models}
+${models(view)}
 </body>
 </html>
 `;

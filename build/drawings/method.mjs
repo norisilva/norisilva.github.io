@@ -3,8 +3,6 @@ import { html } from "../html.mjs";
 import { chunk, hexagon, polar, polyline, range, round, sample } from "./geometry.mjs";
 import { luminous, svg } from "./svg.mjs";
 
-export const DEMO_SEED = 20261221;
-
 const DRAWING_SEED = 11;
 const BASE_Y = 250;
 const AXIS = { from: 40, to: 680 };
@@ -57,30 +55,5 @@ export function architectureDrawing(label) {
 ${luminous("blue", html`<path class="line--faint" d="${hexagon(x, y, 112)}"/><path d="${hexagon(x, y, 74)}"/>${spokes.filter((spoke) => !spoke.isBlocked).map(link)}`)}
 ${luminous("gold", html`<path class="ray" d="${hexagon(x, y, 36)}"/>`)}
 ${luminous("bad", html`${link(blocked)}<path class="line--strong" d="M${stopX - 9} ${stopY - 9}l18 18m0-18-18 18"/>`)}`,
-  });
-}
-
-export function signalDrawing(tone) {
-  const random = seededRandom(DEMO_SEED);
-  const signal = sample(0, 432, 8, (x) => 48 + (random() - 0.5) * 92 * Math.sin((x / 432) * Math.PI));
-  return svg({ box: "0 0 432 96", name: "signal", body: luminous(tone, html`<path d="${polyline(signal)}"/>`) });
-}
-
-export function peopleDrawing(label) {
-  const random = seededRandom(DRAWING_SEED);
-  const stops = [90, 270, 450, 640];
-  const proposals = stops.slice(1).flatMap((end, index) => {
-    const start = stops[index];
-    return range(14, () => {
-      const lift = 130 + (random() - 0.5) * 250;
-      return `M${start} 130C${start + 60} ${round(lift)} ${end - 60} ${round(lift)} ${end} 130`;
-    });
-  });
-  return svg({
-    box: "0 0 720 260",
-    label,
-    body: html`${strands("cool", proposals, 6)}
-${luminous("gold", html`<path class="ray" d="M90 130H640"/>`)}
-${stops.map((x, index) => html`<g class="drawn-node"><circle cx="${x}" cy="130" r="${index === stops.length - 1 ? 21 : 15}"/><circle class="drawn-node-heart" cx="${x}" cy="130" r="${index === stops.length - 1 ? 12 : 8}"/></g>`)}`,
   });
 }

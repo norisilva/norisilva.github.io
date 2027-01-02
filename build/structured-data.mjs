@@ -13,7 +13,7 @@ const person = ({ meta }) => ({
   jobTitle: meta.jobTitle,
   address: { "@type": "PostalAddress", addressLocality: "Uberlândia", addressRegion: "MG", addressCountry: "BR" },
   knowsAbout: meta.knowsAbout,
-  sameAs: [EXTERNAL.linkedin, EXTERNAL.github, EXTERNAL.medium, EXTERNAL.youtube, EXTERNAL.hackerrank],
+  sameAs: [EXTERNAL.linkedin, EXTERNAL.github, EXTERNAL.medium, EXTERNAL.youtube],
 });
 
 const profile = (t) => ({

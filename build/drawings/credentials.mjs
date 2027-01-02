@@ -9,13 +9,6 @@ const rays = (count, from, to) => html`<path class="seal-rays" d="${range(count,
   return polyline([at(from), at(to)]);
 }).join("")}"/>`;
 
-export const registrySeal = () =>
-  svg({
-    box: "-42 -42 84 84",
-    name: "seal",
-    body: html`${rays(36, 34, 40)}<circle class="seal-face" r="30"/><path class="seal-check" d="M-12 1l8 8 16-17"/>`,
-  });
-
 export const awsSeal = () =>
   svg({
     box: "-72 -72 144 144",

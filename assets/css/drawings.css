@@ -103,11 +103,6 @@
   object-fit: contain;
 }
 
-.logo--large {
-  width: 3.25rem;
-  height: 3.25rem;
-}
-
 .logo--small {
   width: 2.35rem;
   height: 2.35rem;
@@ -290,21 +285,6 @@
   opacity: 0.45;
 }
 
-.drawn-node {
-  filter: drop-shadow(0 0 8px var(--glow));
-}
-
-.drawn-node circle {
-  fill: var(--lens-mid);
-  stroke: var(--accent-pale);
-  stroke-width: 2.4;
-}
-
-.drawn-node .drawn-node-heart {
-  fill: var(--lens-light);
-  stroke: none;
-}
-
 .bar--deep {
   fill: color-mix(in oklab, var(--cool-glow) 80%, var(--cool));
 }
@@ -338,11 +318,6 @@
   stroke-width: 1.6;
   stroke-opacity: 0.7;
   stroke-dasharray: 3 5;
-}
-
-.contrast-ring {
-  stroke: var(--ink);
-  stroke-width: 3;
 }
 
 :root[data-contrast="more"] .glow-halo {

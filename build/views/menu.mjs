@@ -1,9 +1,9 @@
 import { html, raw } from "../html.mjs";
 
 const GROUPS = {
-  people: ["career", "people", "community", "accessibility"],
-  work: ["method", "pace", "insight", "agents"],
-  creations: ["projects", "book", "content", "partnership"],
+  people: ["career", "people", "partnership"],
+  work: ["agents", "pace", "method"],
+  creations: ["projects", "book", "content"],
 };
 
 const menuIcon = raw('<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path class="menu-lines" d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/><path class="menu-cross" d="m4 4 8 8m0-8-8 8"/></svg>');

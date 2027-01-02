@@ -1,8 +1,6 @@
 import { clock } from "../../../assets/js/clock.js";
-import { GIANTS } from "../../../content/giants.mjs";
 import film from "../../../content/talk.mjs";
 import { personDrawing, reachDrawing } from "../../drawings/people.mjs";
-import { rootsDrawing } from "../../drawings/roots.mjs";
 import { lightSource } from "../../drawings/svg.mjs";
 import { html, raw } from "../../html.mjs";
 import { figureCard, section, sectionHead, way } from "../components.mjs";
@@ -21,19 +19,9 @@ const linkedSummary = ({ summary, link }, target) => html`${summary} <a class="i
 
 const fact = (item, target) => figureCard({ title: item.title, drawing: personDrawing(item.drawing), summary: item.link ? linkedSummary(item, target) : item.summary });
 
-const giant = ({ name, field }, turn) => html`<span class="giant giant--${field}" style="--turn: ${turn}">${name}</span>`;
-
-const giants = () => html`<p class="giants" aria-hidden="true">${GIANTS.map(giant)}</p>`;
-
-const roots = (content) => html`<div class="roots">
-  ${giants()}
-  ${way("roots-in")}
-  <h3 class="subhead">${content.title}</h3>
-  ${rootsDrawing(content)}
-  ${way("roots-out")}
-</div>`;
-
 const talk = (content, language) => html`<figure class="talk" data-talk="idle">
+  ${way("talk-drop", "drop")}
+  ${way("talk-turn", "corner")}
   ${way("talk-in")}
   ${way("talk-out", "start")}
   <video class="talk-scene" aria-label="${content.label}" poster="${CLEAR_POSTER}" width="${film.width}" height="${film.height}" preload="none" controls playsinline data-action="toggle-talk">
@@ -70,11 +58,10 @@ export const people = ({ t, other }) =>
     </ul>
   </div>
 </div>
-${roots(t.people.roots)}
 <h3 class="subhead">${t.people.person.title}</h3>
 <div class="trio-area">
   <ul class="rail rail--narrow trio" aria-label="${t.people.person.title}" data-rail>
-    ${t.people.person.facts.map((item) => fact(item, t.accessibility.id))}
+    ${t.people.person.facts.map((item) => fact(item, t.projects.id))}
   </ul>
   ${way("person-in")}
   ${way("person-out", "start")}

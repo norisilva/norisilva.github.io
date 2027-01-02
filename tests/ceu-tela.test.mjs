@@ -107,16 +107,17 @@ const closestToGoldenLine = async (seconds) => {
 describe("o céu do topo na tela, com o Chrome", { skip: !chromePath && "Chrome não encontrado", concurrency: PAGES_AT_ONCE }, () => {
   let chrome;
   let server;
-  let origin;
+  let port;
+  let visits = 0;
 
   before(async () => {
     chrome = await startChrome();
     server = createServer((request, response) => {
-      const { pathname } = new URL(request.url, origin);
+      const { pathname } = new URL(request.url, "http://localhost");
       sendContent(response, pathname, readSite(pathname));
     });
     await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-    origin = `http://localhost:${server.address().port}`;
+    port = server.address().port;
   });
 
   after(async () => {
@@ -124,8 +125,10 @@ describe("o céu do topo na tela, com o Chrome", { skip: !chromePath && "Chrome 
     server.close();
   });
 
+  const ownOrigin = () => `http://page${(visits += 1)}.localhost:${port}`;
+
   async function visit(path = "/", screen) {
-    const page = await chrome.open(`${origin}${path}`, screen);
+    const page = await chrome.open(`${ownOrigin()}${path}`, screen);
     const until = async (check) => {
       for (const limit = Date.now() + PATIENCE_MS; Date.now() < limit; await wait(40)) if (await page.run(check)) return;
       throw new Error(`nunca aconteceu: ${check}`);

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { digest, seededRandom } from "../assets/js/random.js";
+import { seededRandom } from "../assets/js/random.js";
 
 test("a mesma semente repete a mesma sequência", () => {
   const first = seededRandom(7);
@@ -14,9 +14,4 @@ test("os sorteios ficam entre 0 e 1", () => {
     const value = random();
     assert.ok(value >= 0 && value < 1);
   }
-});
-
-test("o resumo publicado é o da semente publicada", () => {
-  assert.equal(digest(20261221), "9b7ce033");
-  assert.notEqual(digest(20261222), "9b7ce033");
 });

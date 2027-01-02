@@ -7,9 +7,9 @@ import { readSite, sendContent } from "./site-server.mjs";
 
 const PHONE = { width: 390, height: 844 };
 const TABLET = { width: 820, height: 1100 };
-const SCREENS_ON_COMPUTER = 15.5;
-const SCREENS_ON_PHONE = 18;
-const STACK_TAB = "#conteudo [role=tab]:last-child";
+const SCREENS_ON_COMPUTER = 13;
+const SCREENS_ON_PHONE = 15;
+const RESEARCH_TAB = "#entrega [role=tab]:last-child";
 
 const isReady = () => document.documentElement.dataset.js === "on";
 const isVisible = (selector) => document.querySelector(selector).getClientRects().length > 0;
@@ -59,11 +59,11 @@ describe("menos rolagem na tela, com o Chrome", { skip: !chromePath && "Chrome n
 
   test("a aba troca o painel com clique e com as setas do teclado", async () => {
     const page = await open("/");
-    await page.click(STACK_TAB);
-    assert.deepEqual(await page.run(() => [...document.querySelectorAll("#conteudo [role=tabpanel]")].map((panel) => panel.getClientRects().length > 0)), [false, true]);
+    await page.click(RESEARCH_TAB);
+    assert.deepEqual(await page.run(() => [...document.querySelectorAll("#entrega [role=tabpanel]")].map((panel) => panel.getClientRects().length > 0)), [false, true]);
     await page.press("left");
     assert.deepEqual(await page.run(() => [document.activeElement.getAttribute("aria-selected"), document.activeElement.matches(":first-child")]), ["true", true]);
-    assert.deepEqual(await page.run(() => [...document.querySelectorAll("#conteudo [role=tab]")].map(({ tabIndex }) => tabIndex)), [0, -1]);
+    assert.deepEqual(await page.run(() => [...document.querySelectorAll("#entrega [role=tab]")].map(({ tabIndex }) => tabIndex)), [0, -1]);
   });
 
   test("o número dentro da aba também troca o painel", async () => {
@@ -74,20 +74,22 @@ describe("menos rolagem na tela, com o Chrome", { skip: !chromePath && "Chrome n
 
   test("a seta com Alt continua sendo o voltar do navegador", async () => {
     const page = await open("/");
-    await page.click(STACK_TAB);
-    const isKept = await page.run((selector) => document.querySelector(selector).dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", altKey: true, bubbles: true, cancelable: true })), STACK_TAB);
+    await page.click(RESEARCH_TAB);
+    const isKept = await page.run((selector) => document.querySelector(selector).dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", altKey: true, bubbles: true, cancelable: true })), RESEARCH_TAB);
     assert.equal(isKept, true);
-    assert.equal(await page.run(isVisible, "#conteudo [role=tabpanel]:last-child"), true);
+    assert.equal(await page.run(isVisible, "#entrega [role=tabpanel]:last-child"), true);
   });
 
-  test("a busca acha uma palestra com a outra aba aberta", async () => {
+  test("a busca acha uma palestra", async () => {
     const page = await open("/");
-    await page.click(STACK_TAB);
     await page.click('[data-action="open-palette"]');
     await until(page, () => document.querySelector("dialog[data-palette]").open);
     await page.type("Java Streams e Clean Code");
     await page.press("enter");
-    await until(page, isVisible, "#conteudo-palestras");
+    await until(page, () => {
+      const box = document.querySelector("#conteudo .reference").getBoundingClientRect();
+      return box.top >= 0 && box.bottom <= innerHeight;
+    });
   });
 
   const hiddenTexts = () => [...document.querySelectorAll(".tab-panel, .tab-panel > h3, .cycles, .foldable")].filter((item) => !item.checkVisibility({ contentVisibilityAuto: true })).map(({ className, textContent }) => `${className}: ${textContent.slice(0, 40)}`);
@@ -110,9 +112,9 @@ describe("menos rolagem na tela, com o Chrome", { skip: !chromePath && "Chrome n
     const page = await open("/");
     await page.click('[data-action="open-palette"]');
     await until(page, () => document.querySelector("dialog[data-palette]").open);
-    await page.type("tecnologias e ciência");
+    await page.type("pesquisa e desenvolvimento");
     await page.press("enter");
-    await until(page, isVisible, "#conteudo [role=tabpanel]:last-child");
+    await until(page, isVisible, "#entrega-pesquisa");
   });
 
   test("o endereço antigo da observabilidade mostra o cartão dela", async () => {
@@ -134,45 +136,14 @@ describe("menos rolagem na tela, com o Chrome", { skip: !chromePath && "Chrome n
     await until(page, () => document.querySelector("#metodo [data-slide='1']").getAttribute("aria-disabled") === "true");
   });
 
-  test("no celular, o começo da carreira abre com um toque", async () => {
-    const page = await open("/", PHONE);
-    assert.equal(await page.run(isVisible, ".role:last-child"), false);
-    await page.click("#trajetoria [data-action='toggle-fold']");
-    assert.equal(await page.run(isVisible, ".role:last-child"), true);
-    assert.equal(await page.run(() => document.querySelector("#trajetoria [data-action]").getAttribute("aria-expanded")), "true");
-  });
-
-  test("no computador, a carreira inteira está à vista", async () => {
-    const page = await open("/");
-    assert.equal(await page.run(isVisible, ".role:last-child"), true);
-    assert.equal(await page.run(isVisible, "#trajetoria [data-action='toggle-fold']"), false);
-  });
-
-  test("os gigantes passam um por vez, e todos têm a sua vez", async () => {
-    const page = await open("/");
-    const seen = await page.run(() => {
-      const giants = [...document.querySelectorAll(".giant")];
-      const motions = giants.map((giant) => giant.getAnimations()[0]);
-      const turns = [];
-      for (let second = 0; second < 360; second += 1) {
-        for (const motion of motions) motion.currentTime = second * 1000;
-        turns.push(giants.filter((giant) => Number(getComputedStyle(giant).opacity) > 0.01).map(({ textContent }) => textContent));
-      }
-      return { most: Math.max(...turns.map(({ length }) => length)), names: new Set(turns.flat()).size, total: giants.length };
-    });
-    assert.deepEqual(seen, { most: 1, names: seen.total, total: seen.total });
-  });
-
-  test("os nomes dos gigantes não encostam no título nem nos textos", async () => {
-    for (const screen of [undefined, { width: 1280, height: 800 }, TABLET, PHONE]) {
+  test("quatro marcos da carreira ficam à vista, e o começo abre com um toque, no computador e no celular", async () => {
+    for (const screen of [undefined, PHONE]) {
       const page = await open("/", screen);
-      const touching = await page.run(() => {
-        const boxes = (selector) => [...document.querySelectorAll(selector)].filter((item) => item.getClientRects().length > 0).map((item) => [item.textContent, item.getBoundingClientRect()]);
-        const meets = (first, second) => first.left < second.right && first.right > second.left && first.top < second.bottom && first.bottom > second.top;
-        const texts = boxes(".roots .roots-label, .roots .subhead");
-        return boxes(".giant").flatMap(([name, box]) => texts.filter(([, text]) => meets(box, text)).map(([text]) => `${name} × ${text}`));
-      });
-      assert.deepEqual(touching, [], JSON.stringify(screen));
+      const shown = () => [...document.querySelectorAll(".role")].filter((role) => role.getClientRects().length > 0).length;
+      assert.equal(await page.run(shown), 4);
+      await page.click("#trajetoria [data-action='toggle-fold']");
+      assert.equal(await page.run(shown), 6);
+      assert.equal(await page.run(() => document.querySelector("#trajetoria [data-action]").getAttribute("aria-expanded")), "true");
     }
   });
 });

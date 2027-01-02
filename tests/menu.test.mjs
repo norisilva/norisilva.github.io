@@ -14,13 +14,13 @@ for (const [language, copy] of LANGUAGES) {
   const html = home[language];
 
   test(`o menu leva a todas as seções da página inicial em ${language}`, () => {
-    const sections = [...html.matchAll(/<section\b[^>]*\sid="([^"]+)"/g)].map(([, id]) => id).filter((id) => id !== copy.hero.id).concat(copy.insight.id);
+    const sections = [...html.matchAll(/<section\b[^>]*\sid="([^"]+)"/g)].map(([, id]) => id).filter((id) => id !== copy.hero.id);
     assert.match(menuOf(html, copy), /^<nav\b[^>]*\spopover\b/);
     assert.deepEqual(targetsOf(menuOf(html, copy)).sort(), sections.sort());
   });
 
-  test(`a barra do topo mostra carreira, livro, times, projetos e colaboração em ${language}`, () => {
-    const expected = ["career", "book", "agents", "projects", "partnership"].map((name) => copy[name].id);
+  test(`a barra do topo mostra carreira, projetos, times, livro e colaboração, na ordem da página, em ${language}`, () => {
+    const expected = ["career", "projects", "agents", "book", "partnership"].map((name) => copy[name].id);
     assert.deepEqual(targetsOf(barOf(html)), expected);
   });
 

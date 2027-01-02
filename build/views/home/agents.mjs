@@ -62,8 +62,6 @@ export function agents({ t, other, projects }) {
     name: "agents",
     body: html`${sectionHead(t.agents)}
 <div class="evolution">
-  ${way("evolution-drop", "drop")}
-  ${way("evolution-turn", "corner")}
   ${way("evolution-level", "corner")}
   <div class="rail rail--narrow phases" role="group" aria-label="${t.agents.title}" data-rail>
     ${phases.map((project, index) => phase(project, t, PHASES[index]))}

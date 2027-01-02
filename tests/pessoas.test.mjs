@@ -82,7 +82,11 @@ for (const [language, content] of LANGUAGES) {
   test(`a cena mostra três valores e três traços da pessoa em ${language}`, () => {
     assert.equal(content.people.values.length, 3);
     assert.equal(content.people.person.facts.length, 3);
-    assert.ok(attributeValues(section, "href").includes(`#${content.accessibility.id}`));
+    assert.deepEqual(attributeValues(section.match(/<a\b[^>]*>/g).join(" "), "href"), [`#${content.projects.id}`]);
+  });
+
+  test(`a mentoria voluntária aparece nos valores em ${language}`, () => {
+    assert.match(content.people.values.map(({ summary }) => summary).join(" "), { pt: /mentoria voluntária/, en: /volunteer mentoring/ }[language]);
   });
 
   test(`os botões do topo têm nome mesmo quando só o ícone aparece em ${language}`, () => {

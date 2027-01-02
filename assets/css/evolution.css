@@ -288,8 +288,6 @@
     margin-top: 6.6rem;
   }
 
-  .way--evolution-drop,
-  .way--evolution-turn,
   .way--evolution-level,
   .way--phase-in,
   .way--phase-out,
@@ -299,17 +297,8 @@
     display: block;
   }
 
-  .way--evolution-drop,
-  .way--evolution-turn {
-    top: 3.6rem;
-  }
-
-  .way--evolution-turn,
   .way--evolution-level {
-    left: calc(-1 * var(--beam-edge-gap));
-  }
-
-  .way--evolution-level {
+    left: var(--margin-lane);
     top: 21.2rem;
   }
 

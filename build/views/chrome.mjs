@@ -3,8 +3,8 @@ import { brandMark } from "../drawings/brand.mjs";
 import { html, raw } from "../html.mjs";
 import { menu, menuButton, sectionLink } from "./menu.mjs";
 
-const NAVIGATION = ["career", "book", "agents", "projects", "partnership"];
-const SEARCHABLE = ["career", "book", "people", "pace", "method", "insight", "agents", "community", "accessibility", "projects", "content", "partnership"];
+const NAVIGATION = ["career", "projects", "agents", "book", "partnership"];
+const SEARCHABLE = ["career", "projects", "agents", "book", "pace", "method", "people", "content", "partnership"];
 
 const personIcon = raw('<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="3" r="1.4"/><path d="M3 6h10M8 6v4M8 10l-2.5 4.5M8 10l2.5 4.5"/></svg>');
 const searchIcon = raw('<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>');
@@ -46,7 +46,6 @@ export const footer = ({ t }) => html`<footer class="site-footer">
         <li><a href="${EXTERNAL.medium}">Medium</a></li>
         <li><a href="${EXTERNAL.youtube}">YouTube</a></li>
         <li><a href="${EXTERNAL.linkedin}">LinkedIn</a></li>
-        <li><a href="${EXTERNAL.hackerrank}">HackerRank</a></li>
         <li><a href="${sectionLink(t, "partnership")}">${t.partnership.nav}</a></li>
       </ul>
     </nav>

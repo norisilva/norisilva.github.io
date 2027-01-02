@@ -12,7 +12,7 @@ import { DOCUMENTS, EVERY_PAGE, HOME, PAGES, attributeValues, externalLinks, pro
 
 const PUBLISHED_LINKS = JSON.parse(read("tests/fixtures/enderecos-publicados.json"));
 const PROTECTED_NAMES = new Set(JSON.parse(read("tests/fixtures/nomes-protegidos.json")));
-const PORTUGUESE_SECTIONS = ["inicio", "trajetoria", "livro", "pessoas", "entrega", "metodo", "agentes", "comunidade", "acessibilidade", "projetos", "conteudo", "parceria"];
+const PORTUGUESE_SECTIONS = ["inicio", "trajetoria", "projetos", "agentes", "livro", "entrega", "metodo", "pessoas", "conteudo", "parceria"];
 const PHONE = /(?:\+55|wa\.me|whatsapp\.com|\(?\b34\)?[\s-]?9\d{4}[\s-]?\d{4})/i;
 const EMAIL = /mailto:|&#(?:64|x40);|[\w.+-]+@[\w-]+\.[a-z]{2,}/i;
 const SERVED_TEXT = ["sitemap.xml", "robots.txt", ...["js", "css"].flatMap((folder) => readdirSync(new URL(`../assets/${folder}`, import.meta.url)).map((file) => `assets/${folder}/${file}`))];
@@ -44,9 +44,36 @@ test("nenhum e-mail nos scripts, nos estilos, no mapa do site nem no robots.txt"
   assert.deepEqual(SERVED_TEXT.filter((file) => EMAIL.test(read(file))), []);
 });
 
-test("a carreira vem antes dos projetos", () => {
-  const order = [...home.pt.matchAll(/<section\b[^>]*\sid="([^"]+)"/g)].map((match) => match[1]);
-  assert.deepEqual(order, PORTUGUESE_SECTIONS);
+const sectionIds = (html) => attributeValues(html.match(/<section\b[^>]*>/g).join(" "), "id");
+
+test("o início tem dez seções, e a carreira vem antes dos projetos", () => {
+  assert.deepEqual(sectionIds(home.pt), PORTUGUESE_SECTIONS);
+  assert.deepEqual(attributeValues(home.en.match(/<section\b[^>]*>/g).join(" "), "data-alt"), PORTUGUESE_SECTIONS);
+});
+
+test("nenhum ponto público leva ao currículo nem ao HackerRank", () => {
+  const files = [...DOCUMENTS.map(({ file }) => file), "sitemap.xml", "build/structured-data.mjs", "build/views/chrome.mjs", "content/links.mjs"];
+  assert.deepEqual(files.filter((file) => /\/curriculo|hackerrank/i.test(read(file))), []);
+});
+
+test("a abertura tem quatro números e duas ações: os projetos e a trajetória", () => {
+  for (const [language, copy] of [["pt", pt], ["en", en]]) {
+    const [opening] = sectionsOf(home[language]);
+    assert.equal(opening.match(/<dd>/g).length, 4);
+    assert.deepEqual(attributeValues(opening, "href"), [`#${copy.projects.id}`, `#${copy.career.id}`]);
+  }
+});
+
+test("o início não traz ficha de tecnologias nem o que saiu dele", () => {
+  const removed = /Tecnologias e ciência|Technology and science|Ver tecnologias|See technologies|E antes disso|And before that|CarePulse Hub|SQL Server|Node\.js/;
+  for (const language of ["pt", "en"]) assert.doesNotMatch(visibleText(home[language]), removed);
+});
+
+test("o conteúdo mostra duas palestras e três artigos, e os outros projetos são dois", () => {
+  for (const { content, projects: section } of [pt, en]) {
+    assert.deepEqual(content.items.map(({ group }) => group), ["talk", "talk", "content", "content", "content"]);
+    assert.deepEqual(section.openSource.items.map(({ repository }) => repository), ["tychoscope", "data-platform"]);
+  }
 });
 
 test("o motor de decisão aparece em uma só seção do início", () => {
@@ -81,7 +108,7 @@ const valuesIn = (content) =>
 for (const [language, content] of [["português", pt], ["inglês", en]]) {
   test(`toda quantidade da carreira leva o sinal de mais em ${language}`, () => {
     const values = [...valuesIn(content.hero), ...valuesIn(content.pace)];
-    assert.ok(values.length > 10);
+    assert.equal(values.length, 10);
     assert.deepEqual(values.filter((value) => !/^\d+\+$/.test(value)), []);
   });
 }
@@ -154,39 +181,12 @@ test("cada circuito do motor mantém os números publicados", () => {
   assert.deepEqual(rows, expected);
 });
 
-test("toda lista de tecnologias termina com o sinal de mais, sem deixar o sinal sozinho na linha", () => {
-  for (const { content } of [pt, en]) for (const { name, summary } of content.stack.items) assert.match(summary, / \+$/, name);
-  for (const language of ["pt", "en"]) assert.equal(read(HOME[language]).match(/\u00a0\+<\/dd>/g).length, pt.content.stack.items.length);
-});
-
-test("a ciência estudada por ele tem linha própria e aparece no título da lista", () => {
-  const expected = [
-    [pt, "Tecnologias e ciência", "Física e astronomia", ["Relatividade restrita e geral", "cosmologia", "aeronáutica", "mecânica quântica"]],
-    [en, "Technology and science", "Physics and astronomy", ["Special and general relativity", "cosmology", "aeronautics", "quantum mechanics"]],
-  ];
-  for (const [{ content }, title, name, subjects] of expected) {
-    const { summary } = content.stack.items.find((item) => item.name === name) ?? { summary: "" };
-    assert.equal(content.stack.title, title);
-    assert.deepEqual(subjects.filter((subject) => !summary.includes(subject)), []);
-    assert.doesNotMatch(summary, /UFSC/);
-  }
-});
-
-test("a linha de dados é a mesma nas duas línguas e traz os bancos e fluxos do dia a dia", () => {
-  const dataOf = ({ content }, name) => content.stack.items.find((item) => item.name === name).summary;
-  const missing = ["PostgreSQL", "Aurora", "DynamoDB", "Kinesis", "Athena"].filter((item) => !dataOf(pt, "Dados").includes(item));
-  assert.deepEqual(missing, []);
-  assert.equal(dataOf(en, "Data"), dataOf(pt, "Dados"));
-});
-
-test("os artigos vêm em ordem: a série no blog do Bradesco, os do LinkedIn e o Medium", () => {
-  const { strategyDiagnosis, strategyTurn, resilience, dataWithCqrs, medium } = EXTERNAL;
-  const expected = [strategyDiagnosis, strategyTurn, resilience, dataWithCqrs, medium];
+test("os artigos vêm em ordem: a série no blog do Bradesco e o do LinkedIn", () => {
+  const { strategyDiagnosis, strategyTurn, resilience } = EXTERNAL;
+  const expected = [strategyDiagnosis, strategyTurn, resilience];
   assert.ok(expected.every(Boolean));
   for (const { content } of [pt, en]) {
-    const urls = content.talks.items.map(({ url }) => url);
-    const start = urls.indexOf(strategyDiagnosis);
-    assert.deepEqual(urls.slice(start, start + expected.length), expected);
+    assert.deepEqual(content.items.filter(({ url }) => url).map(({ url }) => url), expected);
   }
 });
 
@@ -195,16 +195,15 @@ const accessLinks = (html, { accessPath }) =>
     .filter(([, href]) => href.startsWith(accessPath))
     .map(([, href, label]) => [href.slice(accessPath.length + 1), visibleText(label)]);
 
-test("todo repositório com acesso leva ao próprio fonte, e só o Norwright mostra o selo de código fechado", () => {
-  const { openapex, ...shownAtHome } = REPOSITORIES;
-  assert.ok(openapex);
+test("todo repositório mostrado no início leva ao próprio fonte, e só o Norwright mostra o selo de código fechado", () => {
+  const shownAtHome = ["data-platform", "evolutionary-architecture", "java-streams", "kalmetra", "squad-engine", "tychoscope", "vic-squad-builder"];
   const talks = { pt: "Arquitetura como Código", en: "Architecture as Code" };
   for (const [language, copy] of [["pt", pt], ["en", en]]) {
     const links = accessLinks(home[language], copy);
-    assert.deepEqual([...new Set(links.map(([item]) => item))].sort(), Object.keys(shownAtHome).sort(), language);
+    assert.deepEqual([...new Set(links.map(([item]) => item))].sort(), shownAtHome, language);
     assert.equal(home[language].match(/<span class="badge">/g).length, 1, language);
     assert.ok(links.every(([, label]) => !label.includes("Norwright")), language);
-    const names = [...Object.values(shownAtHome).map((repository) => repository[language].name), talks[language]];
+    const names = shownAtHome.map((item) => (item === "evolutionary-architecture" ? talks[language] : REPOSITORIES[item][language].name));
     assert.deepEqual(links.map(([, label]) => label).sort(), names.map((name) => `${copy.ui.lookAtSource} ${name} →`).sort(), language);
     assert.doesNotMatch(home[language], /role="tooltip"/);
   }

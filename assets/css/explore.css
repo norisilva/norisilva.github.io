@@ -167,7 +167,8 @@
     margin-top: 0;
   }
 
-  :root[data-scripted] .tab-panel:not([data-current]) {
+  :root[data-scripted] .tab-panel:not([data-current]),
+  :root[data-scripted] [data-foldable]:not([data-unfolded]) .foldable {
     display: none;
   }
 }
@@ -179,12 +180,6 @@
 
   .tab-list {
     margin-inline-end: calc(-1 * var(--gutter));
-  }
-
-  @media screen {
-    :root[data-scripted] [data-foldable]:not([data-unfolded]) .foldable {
-      display: none;
-    }
   }
 }
 
@@ -206,10 +201,6 @@
     padding: 0;
     overflow: visible;
   }
-
-  .fold-button {
-    display: none;
-  }
 }
 
 @media print {
@@ -223,10 +214,6 @@
   .fold-button,
   .drawer > summary .button {
     display: none;
-  }
-
-  :root .tab-panel > h3.without-script {
-    display: block;
   }
 
   .drawer::details-content {
