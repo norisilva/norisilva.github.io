@@ -714,14 +714,39 @@ kbd {
   display: inline-block;
 }
 
-.manifesto {
+.footnote {
   margin-top: 1rem;
   color: var(--ink-3);
 }
 
-.manifesto a {
+.footnote + .footnote {
+  margin-top: 0.6rem;
+}
+
+.footnote a {
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+.footnote a:hover {
+  color: var(--accent-text);
+}
+
+.mountain {
+  display: inline-block;
+  width: 1.9em;
+  height: 1.27em;
+  margin-right: 0.25em;
+  vertical-align: -0.1em;
+  fill: color-mix(in oklab, var(--cool) 20%, transparent);
+  stroke: var(--cool);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.mountain circle {
+  fill: var(--accent-line);
+  stroke: none;
 }
 
 .panel,

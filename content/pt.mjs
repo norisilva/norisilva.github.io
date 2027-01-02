@@ -36,6 +36,7 @@ export default {
     next: "Próximos",
     soon: "Em breve",
     manifesto: { before: "Signatário do", name: "Manifesto for Software Craftsmanship" },
+    arcticVault: { before: "Código preservado no", name: "Arctic Code Vault", after: ", em Svalbard" },
     links: "Links",
   },
   menu: {

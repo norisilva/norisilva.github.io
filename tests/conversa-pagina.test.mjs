@@ -58,6 +58,15 @@ for (const language of Object.keys(HOME)) {
   });
 }
 
+test("o rodapé de toda página conta do Arctic Code Vault e leva ao programa oficial", () => {
+  const sentences = { pt: "Código preservado no Arctic Code Vault, em Svalbard", en: "Code preserved in the Arctic Code Vault, in Svalbard" };
+  for (const { name, language, html } of DOCUMENTS) {
+    const footer = html.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)[0];
+    assert.ok(footer.replace(/<[^>]+>/g, "").includes(sentences[language]), name);
+    assert.ok(attributeValues(footer, "href").includes("https://archiveprogram.github.com/arctic-vault/"), name);
+  }
+});
+
 test("o rodapé de toda página leva à parceria", () => {
   for (const { name, language, html } of DOCUMENTS) {
     const footer = html.match(/<footer[\s\S]*?<\/footer>/)[0];

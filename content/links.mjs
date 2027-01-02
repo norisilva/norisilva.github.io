@@ -20,6 +20,7 @@ export const EXTERNAL = Object.freeze({
   book: "https://buildingblocksbook.online/",
   bookCode: `${GITHUB}/building-blocks-book`,
   manifesto: "https://manifesto.softwarecraftsmanship.org/",
+  arcticVault: "https://archiveprogram.github.com/arctic-vault/",
   apacheLicense: "https://www.apache.org/licenses/LICENSE-2.0",
   dataPlatform: `${SITE}/open-agnostic-data-platform/`,
 });

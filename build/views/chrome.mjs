@@ -8,6 +8,7 @@ const SEARCHABLE = ["career", "projects", "agents", "book", "pace", "method", "p
 
 const personIcon = raw('<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="3" r="1.4"/><path d="M3 6h10M8 6v4M8 10l-2.5 4.5M8 10l2.5 4.5"/></svg>');
 const searchIcon = raw('<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>');
+const mountainIcon = raw('<svg class="mountain" viewBox="0 0 30 20" aria-hidden="true"><path d="M1.5 18.5 9 9.5l3.5 4 5.5-12 10.5 17Z"/><circle cx="16.5" cy="14" r="2.3"/></svg>');
 
 function languageLinks({ t, paths }) {
   const isPortuguese = t.lang === "pt-BR";
@@ -49,7 +50,8 @@ export const footer = ({ t }) => html`<footer class="site-footer">
         <li><a href="${sectionLink(t, "partnership")}">${t.partnership.nav}</a></li>
       </ul>
     </nav>
-    <p class="manifesto">${t.ui.manifesto.before} <a href="${EXTERNAL.manifesto}" lang="en">${t.ui.manifesto.name}</a></p>
+    <p class="footnote">${t.ui.manifesto.before} <a href="${EXTERNAL.manifesto}" lang="en">${t.ui.manifesto.name}</a></p>
+    <p class="footnote">${mountainIcon} ${t.ui.arcticVault.before} <a href="${EXTERNAL.arcticVault}" lang="en">${t.ui.arcticVault.name}</a>${t.ui.arcticVault.after}</p>
   </div>
 </footer>`;
 
