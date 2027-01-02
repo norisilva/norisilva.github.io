@@ -164,11 +164,12 @@ export default {
     },
     roots: {
       title: "I learned from giants. I pass it on.",
-      steps: [
-        { drawing: "inspiration", labels: ["Family", "Mentors", "Science"], title: "Inspiration", summary: "Many lights, one direction." },
-        { drawing: "drive", title: "Drive", summary: "Curiosity that became a craft." },
-        { drawing: "legacy", title: "Legacy", summary: "Knowledge that moves forward." },
-      ],
+      diagram: "Family, mentors and science inspire; inspiration becomes drive, and drive becomes legacy",
+      inspirations: ["Family", "Mentors", "Science"],
+      steps: ["Inspiration", "Drive", "Legacy"],
+      fruits: ["Portals", "3k+ posts", "Mentoring", "Book and articles"],
+      vault: "Arctic code",
+      vaultName: "Arctic code: about the Arctic Code Vault, in Svalbard",
     },
     person: {
       title: "The person before the title",

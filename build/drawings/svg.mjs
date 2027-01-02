@@ -1,8 +1,8 @@
 import { classes, html } from "../html.mjs";
 import { round } from "./geometry.mjs";
 
-export function svg({ box, label, name = "", body }) {
-  const naming = label ? html`role="img" aria-label="${label}"` : html`aria-hidden="true"`;
+export function svg({ box, label, role = "img", name = "", body }) {
+  const naming = label ? html`role="${role}" aria-label="${label}"` : html`aria-hidden="true"`;
   return html`<svg class="${classes("drawing", name)}" viewBox="${box}" ${naming}>${body}</svg>`;
 }
 

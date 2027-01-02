@@ -25,19 +25,11 @@ const giant = ({ name, field }, turn) => html`<span class="giant giant--${field}
 
 const giants = () => html`<p class="giants" aria-hidden="true">${GIANTS.map(giant)}</p>`;
 
-const rootsStep = ({ title, summary, ...picture }) => html`<li>
-  ${rootsDrawing(picture)}
-  <h4>${title}</h4>
-  <p>${summary}</p>
-</li>`;
-
-const roots = ({ title, steps }) => html`<div class="roots">
+const roots = (content) => html`<div class="roots">
   ${giants()}
   ${way("roots-in")}
-  <h3 class="subhead">${title}</h3>
-  <ol class="rail rail--narrow roots-path" aria-label="${title}" data-rail>
-    ${steps.map(rootsStep)}
-  </ol>
+  <h3 class="subhead">${content.title}</h3>
+  ${rootsDrawing(content)}
   ${way("roots-out")}
 </div>`;
 

@@ -166,11 +166,12 @@ export default {
     },
     roots: {
       title: "Aprendi com gigantes. Passo adiante.",
-      steps: [
-        { drawing: "inspiration", labels: ["Família", "Mestres", "Ciência"], title: "Inspiração", summary: "Muitas luzes, uma direção." },
-        { drawing: "drive", title: "Impulso", summary: "Curiosidade que virou ofício." },
-        { drawing: "legacy", title: "Legado", summary: "Conhecimento que segue em frente." },
-      ],
+      diagram: "Família, mestres e ciência inspiram; a inspiração vira impulso, e o impulso vira legado",
+      inspirations: ["Família", "Mestres", "Ciência"],
+      steps: ["Inspiração", "Impulso", "Legado"],
+      fruits: ["Portais", "3 mil+ posts", "Mentoria", "Livro e artigos"],
+      vault: "Código no Ártico",
+      vaultName: "Código no Ártico: conheça o Arctic Code Vault, em Svalbard",
     },
     person: {
       title: "A pessoa antes do cargo",

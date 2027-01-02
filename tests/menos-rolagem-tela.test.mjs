@@ -169,7 +169,7 @@ describe("menos rolagem na tela, com o Chrome", { skip: !chromePath && "Chrome n
       const touching = await page.run(() => {
         const boxes = (selector) => [...document.querySelectorAll(selector)].filter((item) => item.getClientRects().length > 0).map((item) => [item.textContent, item.getBoundingClientRect()]);
         const meets = (first, second) => first.left < second.right && first.right > second.left && first.top < second.bottom && first.bottom > second.top;
-        const texts = boxes(".roots h4, .roots .roots-label, .roots .subhead, .roots-path p");
+        const texts = boxes(".roots .roots-label, .roots .subhead");
         return boxes(".giant").flatMap(([name, box]) => texts.filter(([, text]) => meets(box, text)).map(([text]) => `${name} × ${text}`));
       });
       assert.deepEqual(touching, [], JSON.stringify(screen));
